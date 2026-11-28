@@ -3,17 +3,22 @@
 //    verinin içinden siler. Böylece reklamın yerinde boş kutu kalmaz.
 //  - "Reklam engelleyiciler YouTube'da yasak" uyarısını veriden siler.
 //
-// ÖNEMLİ: Oynatıcının reklam alanlarına (adPlacements, adSlots, playerAds) dokunulmaz.
-// Ölçümlerde bunları silmek YouTube'un videoyu 5-14 sn bekletmesine yol açtı (sunucu,
-// reklam süresi kadar bekleme talimatı gönderiyor). Video reklamları oynatıcıda
-// youtube-ui.js tarafından sessize alınıp perdeyle gizlenir ve atlanır.
+// İki yöntem (Ayarlar → YouTube reklam yöntemi):
+//  - Klasik (varsayılan, PRUNE_PLAYER = true): oynatıcının reklam alanlarını (adPlacements,
+//    adSlots, playerAds) da siler; reklam hiç başlamaz. Bu dosyanın klasik kopyası
+//    youtube-main-prune.js'dir (tools/build-youtube.mjs üretir, elle düzenleme).
+//  - Oynatıcıda atla (PRUNE_PLAYER = false): oynatıcı verisine dokunmaz; reklam oynatıcıda
+//    sessize alınıp perdeyle gizlenir ve atlanır (youtube-ui.js). Temiz tarayıcıyla yapılan
+//    ölçümlerde klasik yöntem bazı videolarda YouTube'un 5-14 sn bekletmesine yol açmıştı.
 //
 // Gizli çalışır: sayfaya global değişken bırakmaz; değiştirilen fonksiyonların
 // toString() çıktısı orijinaliyle aynıdır.
 (() => {
   const ENFORCEMENT = 'enforcementMessageViewModel';
   const STRIPPED_EVENT = 'zqpr'; // youtube-ui.js ile aynı olmalı
-  const PLAYER_AD_KEYS = new Set(['adPlacements', 'adSlots', 'playerAds']); // dokunma!
+  const PRUNE_PLAYER = false;
+  const PLAYER_AD_KEYS = new Set(['adPlacements', 'adSlots', 'playerAds']);
+  const QUICK_PLAYER = /"(?:adPlacements|adSlots|playerAds)"/;
   const FEED_AD_KEYS = new Set([
     'adSlotRenderer', 'inFeedAdLayoutRenderer', 'promotedSparklesWebRenderer', 'searchPyvRenderer',
     'promotedVideoRenderer', 'compactPromotedVideoRenderer', 'displayAdRenderer', 'bannerPromoRenderer',
@@ -53,7 +58,13 @@
         continue;
       }
       for (const k of Object.keys(o)) {
-        if (PLAYER_AD_KEYS.has(k)) continue;
+        if (PLAYER_AD_KEYS.has(k)) {
+          if (PRUNE_PLAYER) {
+            if (Array.isArray(o[k]) && o[k].length) removed++;
+            delete o[k];
+          }
+          continue;
+        }
         if (k === ENFORCEMENT) { delete o[k]; continue; }
         const v = o[k];
         if (!v || typeof v !== 'object') continue;
@@ -90,7 +101,8 @@
       const result = Reflect.apply(target, thisArg, args);
       try {
         const text = args[0];
-        if (typeof text === 'string' && text.length > 200 && QUICK.test(text)) prune(result, true);
+        if (typeof text === 'string' && text.length > 200
+          && (QUICK.test(text) || (PRUNE_PLAYER && QUICK_PLAYER.test(text)))) prune(result, true);
       } catch { /* yok say */ }
       return result;
     },

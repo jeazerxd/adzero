@@ -10,6 +10,7 @@ importScripts('shared/abp.js');
 const DEFAULTS = {
   enabled: true,
   youtube: true,
+  ytMode: 'classic', // YouTube reklam yöntemi: 'classic' (veriden sil) | 'skip' (oynatıcıda atla)
   allowlist: [], // kalıcı durdurulan siteler
   pauses: {}, // süreli durdurulan siteler: { host: bitiş zamanı (ms) }
   trackers: true, // Takipçi engelleme: varsayılan açık
@@ -33,7 +34,7 @@ const STATS_DEFAULT = {
   installedAt: 0,
 };
 // Chrome hesabıyla senkronlanan ayarlar (sayaçlar ve büyük veriler hariç)
-const SYNC_KEYS = ['trackers', 'cookies', 'sponsor', 'sponsorCats', 'dislikes', 'hideShorts', 'hideComments',
+const SYNC_KEYS = ['ytMode', 'trackers', 'cookies', 'sponsor', 'sponsorCats', 'dislikes', 'hideShorts', 'hideComments',
   'hideEndscreen', 'hideHome', 'theme', 'accent', 'lang', 'allowlist'];
 
 const YT_MAIN_ID = 'adzero-yt-main';
@@ -116,20 +117,25 @@ async function doApply() {
   }
   await addDynamicRules(remove, add);
 
-  // 3) YouTube oynatıcısına reklam verisi ulaşmadan ayıklayan script
+  // 3) YouTube verisinden reklamı ayıklayan script (sayfanın kendi dünyasında).
+  //    Yöntem: klasik = oynatıcının reklam verisini de siler; skip = sadece akış kartlarını siler,
+  //    video reklamını oynatıcıda atlar (youtube-ui.js).
   const ytOn = enabled && youtube && !isPaused(s, 'youtube.com');
+  const ytFile = s.ytMode === 'skip' ? 'content/youtube-main.js' : 'content/youtube-main-prune.js';
   const registered = await chrome.scripting.getRegisteredContentScripts({ ids: [YT_MAIN_ID] });
-  if (ytOn && registered.length === 0) {
+  const current = registered[0]?.js?.[0];
+  if (registered.length && (!ytOn || current !== ytFile)) {
+    await chrome.scripting.unregisterContentScripts({ ids: [YT_MAIN_ID] });
+  }
+  if (ytOn && (!registered.length || current !== ytFile)) {
     await chrome.scripting.registerContentScripts([{
       id: YT_MAIN_ID,
       matches: ['*://*.youtube.com/*'],
-      js: ['content/youtube-main.js'],
+      js: [ytFile],
       runAt: 'document_start',
       world: 'MAIN',
       allFrames: true,
     }]);
-  } else if (!ytOn && registered.length > 0) {
-    await chrome.scripting.unregisterContentScripts({ ids: [YT_MAIN_ID] });
   }
 
   // 4) İkon üstündeki sayaç
@@ -191,7 +197,7 @@ chrome.runtime.onStartup.addListener(() => {
 chrome.storage.onChanged.addListener((changes, area) => {
   if (area === 'sync') return pullSync(changes);
   if (area !== 'local') return;
-  if (['enabled', 'youtube', 'trackers', 'allowlist', 'pauses', 'listsDynamic'].some((k) => k in changes)) applySettings();
+  if (['enabled', 'youtube', 'ytMode', 'trackers', 'allowlist', 'pauses', 'listsDynamic'].some((k) => k in changes)) applySettings();
   if ('customHides' in changes) cssCache.clear();
   if ('accent' in changes) applyBadgeColor();
   pushSync(changes);

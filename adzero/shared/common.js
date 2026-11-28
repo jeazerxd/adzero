@@ -12,6 +12,7 @@ const DEFAULTS = {
   enabled: true,
   trackers: true,
   cookies: true,
+  ytMode: 'classic',
   allowlist: [],
   pauses: {},
   customHides: {},

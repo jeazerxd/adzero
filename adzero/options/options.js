@@ -76,7 +76,7 @@ function renderListsStatus(s) {
 }
 
 // Dışa/içe aktarılan ayarlar (sayaçlar hariç)
-const BACKUP_KEYS = ['trackers', 'cookies', 'sponsor', 'sponsorCats', 'dislikes', 'hideShorts', 'hideComments',
+const BACKUP_KEYS = ['ytMode', 'trackers', 'cookies', 'sponsor', 'sponsorCats', 'dislikes', 'hideShorts', 'hideComments',
   'hideEndscreen', 'hideHome', 'theme', 'accent', 'lang', 'allowlist', 'customHides'];
 
 async function exportSettings() {
@@ -183,7 +183,7 @@ async function init() {
     });
   });
 
-  for (const name of ['theme', 'accent']) {
+  for (const name of ['ytMode', 'theme', 'accent']) {
     document.querySelectorAll(`input[name="${name}"]`).forEach((r) => {
       r.checked = r.value === s[name];
       r.addEventListener('change', async () => {

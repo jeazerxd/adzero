@@ -121,6 +121,7 @@ Requires Node.js 18+ (no npm dependencies) and Google Chrome for the test/screen
 |---|---|
 | `node tools/build-lists.mjs --update` | Downloads EasyList/EasyPrivacy and compiles the bundled rulesets |
 | `node tools/build-rules.mjs` | Builds AdZero's own ad/tracker lists |
+| `node tools/build-youtube.mjs` | Regenerates `content/youtube-main-prune.js` (classic YouTube method) from `youtube-main.js` |
 | `node tools/build-locales.mjs` | Compiles `tools/locales/*.json` (14 languages), checks store title/description limits |
 | `node tools/yt-bench.mjs` | YouTube benchmark with vs without the extension (start time, ad/stall time, empty cards, screenshots) |
 | `node tools/package.mjs` | Builds the store zip in `dist/` (excludes `_metadata`, validates the manifest) |
