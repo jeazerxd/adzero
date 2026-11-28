@@ -6,7 +6,7 @@ Bu klasörde mağaza için gereken her şey var:
 |---|---|
 | `listing-en.md` | İngilizce mağaza metni, tek amaç ve izin gerekçeleri (inceleme ekibi bunu okur) |
 | `listing-<dil>.md` | Diğer 13 dilin mağaza metni (tr, es, pt, fr, de, it, ru, ar, hi, id, ja, ko, zh) |
-| `privacy-policy.html` | İki dilli gizlilik politikası (internette yayınlanmalı) |
+| `../privacy-policy.html` | İki dilli gizlilik politikası. Deponun kökünde durur, GitHub Pages ile yayında: https://jeazerxd.github.io/adzero/privacy-policy.html |
 | `images/` | Ekran görüntüleri, tanıtım kareleri, logolar |
 | `../tools/package.mjs` | Mağazaya yüklenecek zip'i üretir |
 | `../tools/store-assets.mjs` | `images/` içindeki görselleri yeniden üretir |
@@ -16,9 +16,9 @@ Bu klasörde mağaza için gereken her şey var:
 
 ## 0. Yayından önce yapılacaklar (bir kez)
 
-1. **İletişim e-postası:** `privacy-policy.html` içinde sarı kutuyla işaretli `[CONTACT EMAIL — fill in before publishing]` ve `[İLETİŞİM E-POSTASI — yayından önce doldur]` yerlerine (toplam 4 yer) gerçek bir e-posta adresi yaz. Mağazanın göreceği bu adresin çalışması gerekiyor.
+1. **İletişim e-postası:** ✅ `berke@jzr.dev` (gizlilik politikasında ve mağaza ayarlarında).
 2. **Gizlilik politikasını yayınla:** Mağazalar bir **web adresi (URL)** ister, dosya kabul etmez. En kolay yollar:
-   - **GitHub Pages:** Ücretsiz. Bir depo aç, `privacy-policy.html` dosyasını yükle, *Settings → Pages* ile yayınla. Adres `https://<kullanıcı-adın>.github.io/<depo>/privacy-policy.html` olur.
+   - ✅ **GitHub Pages:** `jeazerxd/adzero` deposu, *Settings → Pages → main / (root)*. Adres: https://jeazerxd.github.io/adzero/privacy-policy.html. Politikayı değiştirince sadece commit + push yeter.
    - **Netlify Drop** (app.netlify.com/drop): `store` klasörünü sürükle-bırak, anında adres verir.
    - Kendi alan adın varsa oraya koy.
    Adresi tarayıcıda açıp çalıştığını kontrol et.

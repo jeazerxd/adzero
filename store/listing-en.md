@@ -169,9 +169,9 @@ No, I am not using remote code.
 ### Privacy policy URL
 
 ```
-https://<your-domain-or-github-pages>/privacy-policy.html
+https://jeazerxd.github.io/adzero/privacy-policy.html
 ```
-(Host `store/privacy-policy.html` publicly first — see `PUBLISHING.md`.)
+(`privacy-policy.html` at the repository root, served by GitHub Pages.)
 
 ---
 

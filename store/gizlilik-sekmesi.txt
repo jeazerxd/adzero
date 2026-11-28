@@ -65,5 +65,5 @@ GİZLİLİK POLİTİKASI URL'Sİ
 ==================================================================
 https://jeazerxd.github.io/adzero/privacy-policy.html
 
-(Sayfa GitHub'da jeazerxd/adzero deposunda; projedeki site/ klasöründen gönderiliyor.
- Politika değişirse: store/privacy-policy.html → site/ içine kopyala → git commit + push.)
+(Sayfa deponun kökündeki privacy-policy.html; GitHub Pages ile yayında.
+ Politika değişirse: privacy-policy.html dosyasını düzenle → git commit + push.)
