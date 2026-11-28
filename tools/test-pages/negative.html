@@ -1,0 +1,28 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Negative test</title><script src="common.js"></script>
+<style>
+  header{position:fixed;top:0;left:0;right:0;background:#eee;padding:8px;z-index:50}
+  .news{position:fixed;right:16px;bottom:16px;width:320px;background:#fff;border:1px solid #999;padding:12px;z-index:60}
+  main{margin-top:60px}
+</style></head>
+<body>
+<header id="hdr">My Site <nav><a href="/a">Home</a> <a href="/b">News</a> <a href="/cookie-policy">Cookie settings</a> <button id="hok">OK</button></nav></header>
+<main>
+  <article>
+    <h2>How cookies work</h2>
+    <p>This article explains cookies and consent. You can reject cookies in your browser. Click below for a demo.</p>
+    <button id="artrej">Reject</button> <button id="artacc">Accept</button>
+  </article>
+</main>
+<div class="news" id="news">
+  <p>Subscribe to our newsletter! Read our privacy policy for details.</p>
+  <button id="sub">Subscribe</button> <button id="nothx">No thanks</button>
+</div>
+<script>
+for (const id of ['hok', 'artrej', 'artacc', 'sub', 'nothx']) document.getElementById(id).onclick = () => { __result = 'clicked:' + id; log(id); };
+window.__check = () => Object.assign(__state('#news'), {
+  headerShown: isShown(document.getElementById('hdr')),
+  articleShown: isShown(document.querySelector('article')),
+});
+</script>
+</body></html>

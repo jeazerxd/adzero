@@ -1,0 +1,27 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Cookiebot test</title><script src="common.js"></script>
+<style>
+  #CybotCookiebotDialog{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:600px;background:#fff;border:2px solid #333;padding:24px;z-index:9999}
+  #CybotCookiebotDialogBodyUnderlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9998}
+</style></head>
+<body>
+<h1>Cookiebot mimic</h1>
+<script>
+lock();
+later(500, () => {
+  const u = document.createElement('div'); u.id = 'CybotCookiebotDialogBodyUnderlay'; document.body.appendChild(u);
+  const d = document.createElement('div');
+  d.id = 'CybotCookiebotDialog'; d.setAttribute('role', 'dialog');
+  d.innerHTML = `<h2>This website uses cookies</h2>
+    <p>We use cookies to personalise content and ads, to provide social media features and to analyse our traffic.</p>
+    <button id="CybotCookiebotDialogBodyButtonDecline">Deny</button>
+    <button id="CybotCookiebotDialogBodyLevelButtonCustomize">Customize</button>
+    <button id="CybotCookiebotDialogBodyLevelButtonLevelOptinAllowAll">Allow all</button>`;
+  document.body.appendChild(d);
+  const close = (r) => { __result = r; log(r); d.remove(); u.remove(); unlock(); };
+  d.querySelector('#CybotCookiebotDialogBodyButtonDecline').onclick = () => close('rejected');
+  d.querySelector('#CybotCookiebotDialogBodyLevelButtonLevelOptinAllowAll').onclick = () => close('accepted');
+});
+window.__check = () => __state('#CybotCookiebotDialog');
+</script>
+</body></html>

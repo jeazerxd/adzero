@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><title>Pay-or-OK test</title><script src="common.js"></script>
+<style>
+  .wall{position:fixed;inset:0;background:rgba(255,255,255,.97);z-index:999;padding:60px}
+</style></head>
+<body>
+<h1>Pay-or-OK wall ("Rifiuta e abbonati" must NOT be clicked; wall gets hidden)</h1>
+<script>
+later(700, () => {
+  const w = document.createElement('div');
+  w.className = 'wall';
+  w.innerHTML = `<p>Questo sito utilizza cookie di profilazione, propri e di terze parti. Puoi accettare oppure rifiutare e abbonarti.</p>
+    <button id="sub">Rifiuta e abbonati</button> <button id="acc">Accetta e continua</button>`;
+  document.body.appendChild(w);
+  lock();
+  w.querySelector('#sub').onclick = () => { __result = 'subscribe-clicked'; };
+  w.querySelector('#acc').onclick = () => { __result = 'accepted'; w.remove(); unlock(); };
+});
+window.__check = () => __state('.wall');
+</script>
+</body></html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><title>TR yalnızca kabul testi</title><script src="common.js"></script>
+<style>
+  .perde{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:998}
+  .kutu{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:520px;background:#fff;padding:24px;z-index:999}
+  .bar2{position:fixed;top:0;left:0;right:0;background:#ffd;padding:10px;z-index:997}
+  .bar2 .tm{display:inline-block;padding:4px 10px;background:#0a0;color:#fff}
+  body.kilit{overflow:hidden}
+</style></head>
+<body>
+<h1>Yalnızca "Kabul Et" sunan banner</h1>
+<script>
+// ?v=a : nötr sınıflı modal + tam ekran perde, <button>Kabul Et</button>, body kaydırma kilidi
+// ?v=b : sınıfı "kvkk-cerez" olan üst şerit, "düğme" bir <span> (addEventListener), kilit yok
+const v = new URLSearchParams(location.search).get('v') || 'a';
+later(600, () => {
+  if (v === 'a') {
+    const wrap = document.createElement('div');
+    wrap.innerHTML = `<div class="perde"></div><div class="kutu" role="dialog">
+      <h3>Çerez Bildirimi</h3>
+      <p>6698 sayılı KVKK kapsamında, internet sitemizde çerezler kullanılmaktadır. Siteyi kullanmaya devam ederek çerez kullanımını kabul etmiş olursunuz.</p>
+      <button id="ok">Kabul Et</button></div>`;
+    document.body.appendChild(wrap);
+    document.body.classList.add('kilit');
+    wrap.querySelector('#ok').onclick = () => { __result = 'accepted'; wrap.remove(); document.body.classList.remove('kilit'); };
+  } else {
+    const bar = document.createElement('div');
+    bar.className = 'bar2 kvkk-cerez';
+    bar.innerHTML = `Bu web sitesi deneyiminizi iyileştirmek için çerez kullanır. <span class="tm">Tamam</span>`;
+    document.body.appendChild(bar);
+    bar.querySelector('.tm').addEventListener('click', () => { __result = 'accepted'; bar.remove(); });
+  }
+});
+window.__check = () => Object.assign(__state(v === 'a' ? '.kutu' : '.bar2'), {
+  backdropShown: isShown(document.querySelector('.perde')),
+});
+</script>
+</body></html>

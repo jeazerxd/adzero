@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><title>TR reddet testi</title><script src="common.js"></script>
+<style>
+  .alt-bar{position:fixed;bottom:0;left:0;right:0;background:#222;color:#fff;padding:16px;z-index:999}
+  .alt-bar .x{display:inline-block;padding:6px 12px;margin:0 4px;background:#08f;cursor:pointer}
+</style></head>
+<body>
+<h1>Genel Türkçe banner (nötr sınıf adları, geç eklenir)</h1>
+<script>
+later(2500, () => {
+  const b = document.createElement('div');
+  b.className = 'alt-bar';
+  b.innerHTML = `Sitemizde size daha iyi hizmet sunabilmek için çerezler kullanılmaktadır.
+    Detaylı bilgi için <a href="/cerez-politikasi.html">Çerez Politikası</a> sayfamızı inceleyebilirsiniz.
+    <a class="x" href="#" id="acc">KABUL ET</a> <a class="x" href="#" id="rej">TÜMÜNÜ REDDET</a>`;
+  document.body.appendChild(b);
+  b.querySelector('#acc').onclick = (e) => { e.preventDefault(); __result = 'accepted'; b.remove(); };
+  b.querySelector('#rej').onclick = (e) => { e.preventDefault(); __result = 'rejected'; b.remove(); };
+});
+window.__check = () => __state('.alt-bar');
+</script>
+</body></html>

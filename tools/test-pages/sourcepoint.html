@@ -1,0 +1,29 @@
+<!doctype html>
+<html class="sp-message-open"><head><meta charset="utf-8"><title>Sourcepoint test</title><script src="common.js"></script>
+<style>
+  html.sp-message-open{overflow:hidden!important}
+  [id^="sp_message_container_"]{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:2147483647;display:flex;align-items:center;justify-content:center}
+  [id^="sp_message_container_"] iframe{width:600px;height:320px;border:0;background:#fff}
+</style></head>
+<body>
+<h1>Sourcepoint mimic (message in iframe)</h1>
+<script>
+// ?mode=reject  : frame has "Reject all" (sp_choice_type_13)
+// ?mode=pm      : frame has only Accept + Settings; Settings shows a PM with REJECT_ALL + SAVE_AND_EXIT
+// ?mode=payorok : frame has only Accept (+ Subscribe link) -> top frame must hide container
+const mode = new URLSearchParams(location.search).get('mode') || 'reject';
+later(500, () => {
+  const c = document.createElement('div');
+  c.id = 'sp_message_container_1234';
+  c.innerHTML = `<iframe id="sp_message_iframe_1234" title="SP Consent Message" src="sp-frame.html?mode=${mode}"></iframe>`;
+  document.body.appendChild(c);
+});
+addEventListener('message', (e) => {
+  if (!e.data || e.data.sp === undefined) return;
+  __result = e.data.sp; log(e.data.sp);
+  document.querySelector('[id^="sp_message_container_"]')?.remove();
+  document.documentElement.classList.remove('sp-message-open');
+});
+window.__check = () => __state('[id^="sp_message_container_"]');
+</script>
+</body></html>

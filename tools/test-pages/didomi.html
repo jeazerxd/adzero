@@ -1,0 +1,45 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Didomi test</title><script src="common.js"></script>
+<style>
+  #didomi-notice{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:2px solid #333;padding:20px;z-index:9999}
+  #didomi-popup{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:10000;display:none}
+  #didomi-popup .didomi-popup-container{background:#fff;margin:10% auto;width:600px;padding:20px}
+  body.didomi-popup-open{overflow:hidden!important}
+</style></head>
+<body>
+<h1>Didomi mimic (two-step, French)</h1>
+<script>
+// Notice has no "disagree" button: must open preferences, "Tout refuser", then "Enregistrer".
+later(700, () => {
+  const host = document.createElement('div'); host.id = 'didomi-host';
+  host.innerHTML = `
+    <div id="didomi-notice" role="region">
+      <p>Avec votre accord, nos partenaires et nous utilisons des cookies ou technologies similaires.</p>
+      <button id="didomi-notice-learn-more-button">Paramétrer</button>
+      <button id="didomi-notice-agree-button">Accepter &amp; Fermer</button>
+    </div>
+    <div id="didomi-popup"><div class="didomi-popup-container" role="dialog">
+      <h3>Vos choix concernant les cookies</h3>
+      <label><input type="checkbox" class="p" id="p1"> Mesure d'audience</label>
+      <label><input type="checkbox" class="p" id="p2"> Publicité personnalisée</label>
+      <div class="didomi-consent-popup-actions">
+        <button id="all-yes" class="didomi-components-button">Tout accepter</button>
+        <button id="all-no" class="didomi-components-button">Tout refuser</button>
+        <button id="save" class="didomi-button didomi-button-highlight">Enregistrer</button>
+      </div>
+    </div></div>`;
+  document.body.appendChild(host);
+  document.body.classList.add('didomi-popup-open');
+  const $ = (s) => host.querySelector(s);
+  // Bazı CMP'ler gibi başlangıçta "meşru menfaat" açık gelsin
+  $('#p1').checked = true;
+  const close = (r) => { __result = r; log(r); host.remove(); document.body.classList.remove('didomi-popup-open'); };
+  $('#didomi-notice-agree-button').onclick = () => close('accepted');
+  $('#didomi-notice-learn-more-button').onclick = () => { log('settings'); $('#didomi-notice').style.display = 'none'; $('#didomi-popup').style.display = 'block'; };
+  $('#all-yes').onclick = () => { host.querySelectorAll('.p').forEach((c) => (c.checked = true)); log('all-yes'); };
+  $('#all-no').onclick = () => { host.querySelectorAll('.p').forEach((c) => (c.checked = false)); log('all-no'); };
+  $('#save').onclick = () => close(`saved:p1=${$('#p1').checked},p2=${$('#p2').checked}`);
+});
+window.__check = () => __state('#didomi-notice, #didomi-popup');
+</script>
+</body></html>

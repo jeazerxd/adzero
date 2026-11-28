@@ -1,0 +1,54 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>OneTrust test</title><script src="common.js"></script>
+<style>
+  #onetrust-banner-sdk{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:2px solid #333;padding:20px;z-index:9999}
+  #onetrust-pc-sdk{position:fixed;top:10%;left:20%;right:20%;background:#fff;border:2px solid #333;padding:20px;z-index:10000}
+  .onetrust-pc-dark-filter{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:9998}
+  .ot-hide{display:none!important}
+</style></head>
+<body>
+<h1>OneTrust mimic</h1>
+<script>
+// ?mode=direct  : banner has "Reject All"
+// ?mode=twostep : banner has no reject; preference center has "Reject All"
+// ?mode=save    : preference center has only toggles + "Confirm My Choices"
+const mode = new URLSearchParams(location.search).get('mode') || 'direct';
+later(800, () => {
+  const sdk = document.createElement('div');
+  sdk.id = 'onetrust-consent-sdk';
+  sdk.innerHTML = `
+    <div class="onetrust-pc-dark-filter ot-hide"></div>
+    <div id="onetrust-banner-sdk" role="region" aria-label="Cookie banner">
+      <p>We and our partners use cookies to personalise content and ads and to analyse our traffic.</p>
+      <button id="onetrust-pc-btn-handler">Cookies Settings</button>
+      ${mode === 'direct' ? '<button id="onetrust-reject-all-handler">Reject All</button>' : ''}
+      <button id="onetrust-accept-btn-handler">Accept All Cookies</button>
+    </div>
+    <div id="onetrust-pc-sdk" class="ot-hide" role="dialog">
+      <h3>Privacy Preference Center</h3>
+      <label><input type="checkbox" checked disabled> Strictly Necessary Cookies</label><br>
+      <label><input type="checkbox" id="perf" checked> Performance Cookies</label><br>
+      <label><input type="checkbox" id="ads"> Targeting Cookies</label><br>
+      <button id="accept-recommended-btn-handler">Allow All</button>
+      ${mode === 'twostep' ? '<button class="ot-pc-refuse-all-handler">Reject All</button>' : ''}
+      <button class="save-preference-btn-handler">Confirm My Choices</button>
+    </div>`;
+  document.body.appendChild(sdk);
+  const $ = (s) => sdk.querySelector(s);
+  const close = (r) => { __result = r; $('#onetrust-banner-sdk').classList.add('ot-hide'); $('#onetrust-pc-sdk').classList.add('ot-hide'); $('.onetrust-pc-dark-filter').classList.add('ot-hide'); log(r); };
+  $('#onetrust-accept-btn-handler').onclick = () => close('accepted');
+  $('#accept-recommended-btn-handler').onclick = () => close('accepted');
+  if ($('#onetrust-reject-all-handler')) $('#onetrust-reject-all-handler').onclick = () => close('rejected');
+  if ($('.ot-pc-refuse-all-handler')) $('.ot-pc-refuse-all-handler').onclick = () => close('rejected');
+  $('.save-preference-btn-handler').onclick = () => close(`saved:perf=${$('#perf').checked},ads=${$('#ads').checked}`);
+  $('#onetrust-pc-btn-handler').onclick = () => {
+    log('settings');
+    $('#onetrust-banner-sdk').classList.add('ot-hide');
+    $('.onetrust-pc-dark-filter').classList.remove('ot-hide');
+    // panel biraz gecikmeyle açılsın (animasyon benzetimi)
+    later(400, () => $('#onetrust-pc-sdk').classList.remove('ot-hide'));
+  };
+});
+window.__check = () => __state('#onetrust-banner-sdk, #onetrust-pc-sdk:not(.ot-hide)');
+</script>
+</body></html>

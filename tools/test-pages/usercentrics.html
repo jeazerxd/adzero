@@ -1,0 +1,26 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Usercentrics test</title><script src="common.js"></script></head>
+<body>
+<h1>Usercentrics mimic (open shadow DOM, German)</h1>
+<div id="usercentrics-root"></div>
+<script>
+lock();
+later(900, () => {
+  const root = document.getElementById('usercentrics-root').attachShadow({ mode: 'open' });
+  root.innerHTML = `<style>.b{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:2px solid #333;padding:20px;z-index:9999}</style>
+    <div class="b" data-testid="uc-default-banner" role="dialog">
+      <p>Wir verwenden Cookies und ähnliche Technologien. Ihre Einwilligung ist freiwillig.</p>
+      <button data-testid="uc-more-button">Einstellungen</button>
+      <button data-testid="uc-deny-all-button">Ablehnen</button>
+      <button data-testid="uc-accept-all-button">Alle akzeptieren</button>
+    </div>`;
+  const close = (r) => { __result = r; log(r); root.innerHTML = '<button data-testid="uc-privacy-button" style="position:fixed;left:8px;bottom:8px">Privatsphäre-Einstellungen</button>'; unlock(); };
+  root.querySelector('[data-testid="uc-deny-all-button"]').onclick = () => close('rejected');
+  root.querySelector('[data-testid="uc-accept-all-button"]').onclick = () => close('accepted');
+  root.querySelector('[data-testid="uc-more-button"]').onclick = () => log('settings');
+});
+window.__check = () => Object.assign(__state('#nope'), {
+  bannerShown: isShown(document.getElementById('usercentrics-root').shadowRoot?.querySelector('.b')),
+});
+</script>
+</body></html>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>SP message</title>
+<style>body{font:14px sans-serif;margin:16px}.message-button{margin:4px;padding:6px 12px}</style></head>
+<body>
+<div class="message-container" id="mc"></div>
+<script>
+const mode = new URLSearchParams(location.search).get('mode') || 'reject';
+const mc = document.getElementById('mc');
+const send = (r) => parent.postMessage({ sp: r }, '*');
+function first() {
+  mc.innerHTML = `<p>We and our partners use cookies and similar technologies to store and access information on your device.</p>
+    <button class="message-component message-button no-children sp_choice_type_11" title="Accept">Accept</button>
+    ${mode !== 'payorok' ? '<button class="message-component message-button no-children sp_choice_type_12" title="Settings">Settings</button>' : '<a href="#">Subscribe</a>'}
+    ${mode === 'reject' ? '<button class="message-component message-button no-children sp_choice_type_13" title="Reject all">Reject all</button>' : ''}`;
+  mc.querySelector('.sp_choice_type_11').onclick = () => send('accepted');
+  const s = mc.querySelector('.sp_choice_type_12');
+  if (s) s.onclick = pm;
+  const r = mc.querySelector('.sp_choice_type_13');
+  if (r) r.onclick = () => send('rejected');
+}
+function pm() {
+  mc.innerHTML = `<h3>Privacy Manager</h3>
+    <label><input type="checkbox" id="li" checked> Legitimate interest: measure ad performance</label><br>
+    <button class="message-component message-button sp_choice_type_ACCEPT_ALL">Accept All</button>
+    <button class="message-component message-button sp_choice_type_REJECT_ALL">Reject All</button>
+    <button class="message-component message-button sp_choice_type_SAVE_AND_EXIT">Save &amp; Exit</button>`;
+  let rejected = false;
+  mc.querySelector('.sp_choice_type_ACCEPT_ALL').onclick = () => send('accepted');
+  mc.querySelector('.sp_choice_type_REJECT_ALL').onclick = () => { rejected = true; mc.querySelector('#li').checked = false; };
+  mc.querySelector('.sp_choice_type_SAVE_AND_EXIT').onclick = () => send(`saved:rejectAll=${rejected},li=${mc.querySelector('#li').checked}`);
+}
+setTimeout(first, 300);
+</script>
+</body></html>

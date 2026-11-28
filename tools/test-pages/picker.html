@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Picker test page</title>
+<style>
+  /* Düşmanca sayfa CSS'i: bilinmeyen öğeleri gizlemeye/bozmaya çalışır */
+  html > :not(head):not(body) { display: none !important; opacity: 0 !important; }
+  * { font-family: Georgia, serif !important; }
+  div { box-sizing: content-box; }
+  body { margin: 0; padding: 20px; background: #f3efe6; }
+  #hero-box { width: 300px; height: 120px; background: #ffd166; margin-bottom: 20px; }
+  .feed { width: 600px; }
+  .card { height: 60px; margin: 8px 0; background: #fff; border: 1px solid #ccc; padding: 8px; }
+  .card .note { background: #cde; height: 40px; }
+  .pinbar { position: fixed; left: 0; right: 0; bottom: 0; height: 90px; background: #345; color: #fff; z-index: 2147483647; }
+  iframe { width: 300px; height: 100px; border: 1px solid #999; }
+</style>
+</head>
+<body>
+  <div id="hero-box"><span id="hero-text">Big yellow box</span></div>
+  <div class="feed">
+    <div class="card">Card 1 <div class="note">inner 1</div></div>
+    <div class="card css-1x2y3z _a8f3k2 featured">Card 2 featured <div class="note blurb">inner 2</div></div>
+    <div class="card">Card 3 <div class="note">inner 3</div></div>
+  </div>
+  <iframe id="side-frame" srcdoc="<body style='background:#9c6'>iframe box</body>"></iframe>
+  <div class="pinbar">sticky footer with max z-index</div>
+  <p id="out">clicks: 0</p>
+<script>
+  // Sayfanın kendi tıklama dinleyicileri: seçici açıkken tetiklenmemeli.
+  window.pageClicks = 0; window.pageKeys = 0;
+  document.addEventListener('click', () => { window.pageClicks++; out.textContent = 'clicks: ' + pageClicks; }, true);
+  document.addEventListener('keydown', () => { window.pageKeys++; }, true);
+</script>
+</body>
+</html>
