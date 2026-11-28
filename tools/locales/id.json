@@ -154,5 +154,7 @@
   "welcome_pin_desc": "Klik ikon puzzle 🧩 di kanan atas browser, lalu klik pin 📌 di samping AdZero.",
   "welcome_choose": "2. Aktifkan yang kamu suka",
   "welcome_done": "Aku siap",
-  "welcome_later": "Semua bisa kamu ubah nanti di ⚙️ Setelan."
+  "welcome_later": "Semua bisa kamu ubah nanti di ⚙️ Setelan.",
+  "yt_ad_hidden": "🛡 Iklan disembunyikan",
+  "yt_ad_wait": "YouTube membuat Anda menunggu durasi iklan · {n} dtk"
 }

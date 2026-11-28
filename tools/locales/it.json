@@ -210,5 +210,11 @@
   "welcome_pin_desc": "Clicca sull'icona 🧩 del puzzle in alto a destra nel browser, poi sulla 📌 puntina accanto ad AdZero.",
   "welcome_choose": "2. Attiva quello che ti piace",
   "welcome_done": "Tutto pronto",
-  "welcome_later": "Puoi cambiare tutto in seguito da ⚙️ Impostazioni."
+  "welcome_later": "Puoi cambiare tutto in seguito da ⚙️ Impostazioni.",
+  "yt_ad_hidden": "🛡 Annuncio nascosto",
+  "yt_ad_wait": {
+    "one": "YouTube ti fa attendere la durata dell'annuncio · {n} s",
+    "many": "YouTube ti fa attendere la durata dell'annuncio · {n} s",
+    "other": "YouTube ti fa attendere la durata dell'annuncio · {n} s"
+  }
 }

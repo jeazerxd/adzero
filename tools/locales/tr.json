@@ -154,5 +154,7 @@
   "welcome_pin_desc": "Tarayıcının sağ üstündeki 🧩 yapboz simgesine, sonra AdZero yanındaki 📌 iğneye tıkla.",
   "welcome_choose": "2. İstediklerini aç",
   "welcome_done": "Hazırım",
-  "welcome_later": "Her şeyi daha sonra ⚙️ Ayarlar'dan değiştirebilirsin."
+  "welcome_later": "Her şeyi daha sonra ⚙️ Ayarlar'dan değiştirebilirsin.",
+  "yt_ad_hidden": "🛡 Reklam gizlendi",
+  "yt_ad_wait": "YouTube reklam süresini bekletiyor · {n} sn"
 }

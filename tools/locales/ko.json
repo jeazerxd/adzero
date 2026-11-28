@@ -154,5 +154,7 @@
   "welcome_pin_desc": "브라우저 오른쪽 위의 🧩 퍼즐 아이콘을 클릭한 다음, AdZero 옆의 📌 핀을 클릭하세요.",
   "welcome_choose": "2. 원하는 기능 켜기",
   "welcome_done": "준비됐어요",
-  "welcome_later": "나중에 ⚙️ 설정에서 언제든 바꿀 수 있어요."
+  "welcome_later": "나중에 ⚙️ 설정에서 언제든 바꿀 수 있어요.",
+  "yt_ad_hidden": "🛡 광고를 숨겼어요",
+  "yt_ad_wait": "YouTube가 광고 시간만큼 기다리게 해요 · {n}초"
 }

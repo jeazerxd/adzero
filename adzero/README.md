@@ -19,7 +19,8 @@ Güncellemeden sonra: `chrome://extensions` → AdZero kartındaki **↻** → t
 | Listelerin haftalık kendiliğinden güncellenmesi (mağaza güncellemesi beklemeden) | Açık | `background.js`, `shared/abp.js` |
 | Kendi ek listemiz (Türkiye'de yaygın reklam ağları dahil) | Açık | `rules/ads.json`, `rules/trackers.json` |
 | Engellenen reklamın bıraktığı boş kutuyu kapatma | Açık | `content/cosmetic.js` |
-| YouTube reklamları + "reklam engelleyici yasak" uyarısını kaldırma | Hep açık | `content/youtube-main.js`, `content/youtube-ui.js` |
+| YouTube video reklamları (perdeyle gizlenir, sessize alınır, atlanır) | Hep açık | `content/youtube-ui.js` |
+| YouTube ana sayfa/arama reklam kartları (veriden silinir, boşluk kalmaz) + "yasak" uyarısı | Hep açık | `content/youtube-main.js` |
 | Çerez pencerelerini otomatik reddetme | Açık | `content/cookies.js` |
 | "Bu öğeyi gizle" seçici | | `content/picker.js` |
 | Süreli durdurma (1 saat / her zaman) ve "Site bozuk mu?" | | `popup/` |
@@ -29,6 +30,15 @@ Güncellemeden sonra: `chrome://extensions` → AdZero kartındaki **↻** → t
 | Sayaçlar, aylık rapor, paylaşma | | `background.js`, `popup/`, `report/` |
 | Tema, 14 dil (otomatik), hoş geldin sayfası | | `shared/`, `welcome/` |
 | Ayar yedekleme (dışa/içe aktar) ve Chrome hesabıyla senkron | Senkron kapalı | `options/`, `background.js` |
+
+## YouTube: neden oynatıcı verisine dokunmuyoruz?
+
+Ölçümler (`node tools/yt-bench.mjs`, Kasım 2026):
+
+- Oynatıcı verisindeki reklam alanlarını (`adPlacements`, `adSlots`, `playerAds`) silmek, YouTube'un videoyu **5-14 sn boş/siyah ekranda bekletmesine** yol açıyor. Sunucu ilk cevabında "şu kadar bekle" talimatı veriyor, oynatıcı da hiç istek göndermeden bekliyor. Bu ceza reklamı olmayan videolarda bile geliyordu.
+- Bu yüzden video reklamları oynatıcıda yakalanıyor: ses kapatılıyor, 16x hızlanıp sona sarılıyor, "Atla"ya basılıyor. Bu sırada oynatıcının üstünde "Reklam gizlendi · YouTube bekletiyor · N sn" perdesi duruyor.
+- Sonuç: reklamsız videolar eklentisiz kadar hızlı açılıyor (≈1,2 sn). Reklamlı videolarda medyan ≈5,7 sn (eklentisiz ≈16+ sn reklam). YouTube reklam süresini sunucu tarafında zorunlu tuttuğu için bu bekleme tamamen sıfırlanamıyor.
+- Ana sayfa, arama ve yan önerilerdeki reklam kartları ise verinin içinden siliniyor. Bu ceza tetiklemiyor ve kartlar silindiği için ızgarada boş kutu kalmıyor.
 
 ## Gizli çalışma
 
@@ -47,6 +57,7 @@ Ağ engellemeleri tarayıcının kendi engelleme kaydından okunur, bu yüzden i
 | `node tools/build-locales.mjs` | `tools/locales/*.json` çevirilerini derler |
 | `node tools/package.mjs` | Mağaza için `dist/adzero-<sürüm>.zip` üretir (`_metadata` hariç) |
 | `node tools/store-assets.mjs` | Mağaza ekran görüntülerini üretir (`--lang tr`) |
+| `node tools/yt-bench.mjs` | YouTube'u eklentili/eklentisiz ölçer: video başlama süresi, reklam/takılma, boş kutular (ekran görüntülü) |
 
 Mağazaya yükleme adımları: `../store/PUBLISHING.md`.
 

@@ -154,5 +154,7 @@
   "welcome_pin_desc": "点击浏览器右上角的 🧩 拼图图标，然后点击 AdZero 旁边的 📌 图钉。",
   "welcome_choose": "2. 开启你想要的功能",
   "welcome_done": "我准备好了",
-  "welcome_later": "之后可以随时在 ⚙️ 设置中更改所有选项。"
+  "welcome_later": "之后可以随时在 ⚙️ 设置中更改所有选项。",
+  "yt_ad_hidden": "🛡 已隐藏广告",
+  "yt_ad_wait": "YouTube 强制等待广告时长 · {n} 秒"
 }

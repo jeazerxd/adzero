@@ -210,5 +210,11 @@
   "welcome_pin_desc": "Cliquez sur l'icône puzzle 🧩 en haut à droite du navigateur, puis sur l'épingle 📌 à côté d'AdZero.",
   "welcome_choose": "2. Activez ce qui vous plaît",
   "welcome_done": "C'est parti",
-  "welcome_later": "Vous pourrez tout modifier plus tard dans ⚙️ Paramètres."
+  "welcome_later": "Vous pourrez tout modifier plus tard dans ⚙️ Paramètres.",
+  "yt_ad_hidden": "🛡 Publicité masquée",
+  "yt_ad_wait": {
+    "one": "YouTube vous fait attendre la pub · {n} s",
+    "many": "YouTube vous fait attendre la pub · {n} s",
+    "other": "YouTube vous fait attendre la pub · {n} s"
+  }
 }

@@ -210,5 +210,11 @@
   "welcome_pin_desc": "Clique no ícone de quebra-cabeça 🧩 no canto superior direito do navegador e depois no alfinete 📌 ao lado do AdZero.",
   "welcome_choose": "2. Ative o que quiser",
   "welcome_done": "Tudo pronto",
-  "welcome_later": "Você pode mudar tudo depois em ⚙️ Configurações."
+  "welcome_later": "Você pode mudar tudo depois em ⚙️ Configurações.",
+  "yt_ad_hidden": "🛡 Anúncio oculto",
+  "yt_ad_wait": {
+    "one": "O YouTube faz você esperar o anúncio · {n} s",
+    "many": "O YouTube faz você esperar o anúncio · {n} s",
+    "other": "O YouTube faz você esperar o anúncio · {n} s"
+  }
 }

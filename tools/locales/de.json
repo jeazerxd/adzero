@@ -196,5 +196,10 @@
   "welcome_pin_desc": "Klicke oben rechts im Browser auf das Puzzle-Symbol 🧩 und dann auf die Stecknadel 📌 neben AdZero.",
   "welcome_choose": "2. Schalte ein, was du magst",
   "welcome_done": "Los geht's",
-  "welcome_later": "Du kannst alles später unter ⚙️ Einstellungen ändern."
+  "welcome_later": "Du kannst alles später unter ⚙️ Einstellungen ändern.",
+  "yt_ad_hidden": "🛡 Werbung ausgeblendet",
+  "yt_ad_wait": {
+    "one": "YouTube lässt dich die Werbezeit abwarten · {n} s",
+    "other": "YouTube lässt dich die Werbezeit abwarten · {n} s"
+  }
 }

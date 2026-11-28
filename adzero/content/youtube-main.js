@@ -1,49 +1,74 @@
 // AdZero: YouTube sayfasının kendi dünyasında (MAIN world) çalışır.
-// Oynatıcı verisindeki reklam bilgisini ve "reklam engelleyiciler yasak" uyarısını,
-// YouTube onları görmeden siler.
-// Gizli çalışır: sayfaya global değişken bırakmaz; değiştirilen fonksiyonlar
-// Proxy ile sarıldığı için toString() hâlâ "[native code]" döndürür.
+//  - Ana sayfa / arama / yan önerilerdeki reklam kartlarını, YouTube onları çizmeden
+//    verinin içinden siler. Böylece reklamın yerinde boş kutu kalmaz.
+//  - "Reklam engelleyiciler YouTube'da yasak" uyarısını veriden siler.
+//
+// ÖNEMLİ: Oynatıcının reklam alanlarına (adPlacements, adSlots, playerAds) dokunulmaz.
+// Ölçümlerde bunları silmek YouTube'un videoyu 5-14 sn bekletmesine yol açtı (sunucu,
+// reklam süresi kadar bekleme talimatı gönderiyor). Video reklamları oynatıcıda
+// youtube-ui.js tarafından sessize alınıp perdeyle gizlenir ve atlanır.
+//
+// Gizli çalışır: sayfaya global değişken bırakmaz; değiştirilen fonksiyonların
+// toString() çıktısı orijinaliyle aynıdır.
 (() => {
-  const AD_KEYS = ['adPlacements', 'adSlots', 'playerAds'];
   const ENFORCEMENT = 'enforcementMessageViewModel';
   const STRIPPED_EVENT = 'zqpr'; // youtube-ui.js ile aynı olmalı
+  const PLAYER_AD_KEYS = new Set(['adPlacements', 'adSlots', 'playerAds']); // dokunma!
+  const FEED_AD_KEYS = new Set([
+    'adSlotRenderer', 'inFeedAdLayoutRenderer', 'promotedSparklesWebRenderer', 'searchPyvRenderer',
+    'promotedVideoRenderer', 'compactPromotedVideoRenderer', 'displayAdRenderer', 'bannerPromoRenderer',
+    'statementBannerRenderer', 'actionCompanionAdRenderer', 'playerLegacyDesktopWatchAdsRenderer',
+  ]);
+  // Metinde bunlardan biri yoksa veriyi hiç gezmeye gerek yok (hızlı ön kontrol).
+  const QUICK = /adSlotRenderer|inFeedAdLayoutRenderer|promotedSparklesWebRenderer|searchPyvRenderer|PromotedVideoRenderer|promotedVideoRenderer|displayAdRenderer|bannerPromoRenderer|statementBannerRenderer|actionCompanionAdRenderer|playerLegacyDesktopWatchAdsRenderer|enforcementMessageViewModel/;
 
-  function pruneAds(o) {
-    if (!o || typeof o !== 'object') return false;
-    let hit = false;
-    for (const k of AD_KEYS) {
-      if (k in o) {
-        if (Array.isArray(o[k]) && o[k].length) hit = true;
-        delete o[k];
+  // Liste öğesi bir reklam kartı mı? (ör. { richItemRenderer: { content: { adSlotRenderer } } })
+  function isAdItem(x) {
+    if (!x || typeof x !== 'object' || Array.isArray(x)) return false;
+    for (const k in x) {
+      if (FEED_AD_KEYS.has(k)) return true;
+      const inner = x[k] && x[k].content;
+      if ((k === 'richItemRenderer' || k === 'richSectionRenderer') && inner && typeof inner === 'object') {
+        for (const k2 in inner) if (FEED_AD_KEYS.has(k2)) return true;
       }
     }
-    return hit;
+    return false;
   }
 
-  // Uyarı, verinin derinlerinde bir "enforcementMessageViewModel" anahtarı olarak gelir.
-  function pruneEnforcement(o, depth = 0) {
-    if (!o || typeof o !== 'object' || depth > 14) return;
-    if (Array.isArray(o)) {
-      for (const x of o) pruneEnforcement(x, depth + 1);
-      return;
+  // Veriyi gez: reklam kartlarını ve uyarıyı sil. feed=false iken (oynatıcı verisi)
+  // sadece uyarı silinir. Oynatıcının reklam alanlarına hiç girilmez.
+  function clean(root, feed) {
+    let removed = 0;
+    const stack = [[root, feed, 0]];
+    while (stack.length) {
+      const [o, f, depth] = stack.pop();
+      if (depth > 64) continue;
+      if (Array.isArray(o)) {
+        if (f) {
+          for (let i = o.length - 1; i >= 0; i--) {
+            if (isAdItem(o[i])) { o.splice(i, 1); removed++; }
+          }
+        }
+        for (const x of o) if (x && typeof x === 'object') stack.push([x, f, depth + 1]);
+        continue;
+      }
+      for (const k of Object.keys(o)) {
+        if (PLAYER_AD_KEYS.has(k)) continue;
+        if (k === ENFORCEMENT) { delete o[k]; continue; }
+        const v = o[k];
+        if (!v || typeof v !== 'object') continue;
+        if (f && !Array.isArray(v) && FEED_AD_KEYS.has(k)) { delete o[k]; removed++; continue; }
+        stack.push([v, f && k !== 'playerResponse', depth + 1]);
+      }
     }
-    for (const k of Object.keys(o)) {
-      if (k === ENFORCEMENT) delete o[k];
-      else if (o[k] && typeof o[k] === 'object') pruneEnforcement(o[k], depth + 1);
-    }
+    return removed;
   }
 
-  function prune(data, deep) {
+  function prune(data, feed) {
     if (!data || typeof data !== 'object') return data;
-    const items = Array.isArray(data) ? (data.length <= 20 ? data : []) : [data];
-    let hit = false;
-    for (const item of items) {
-      if (!item || typeof item !== 'object') continue;
-      if (pruneAds(item)) hit = true;
-      if (pruneAds(item.playerResponse)) hit = true;
-    }
-    if (deep) pruneEnforcement(data);
-    if (hit) window.dispatchEvent(new Event(STRIPPED_EVENT));
+    // Oynatıcı cevabı (playabilityStatus içerir) akış verisi değildir.
+    const removed = clean(data, feed && !('playabilityStatus' in data));
+    for (let i = 0; i < Math.min(removed, 20); i++) window.dispatchEvent(new Event(STRIPPED_EVENT));
     return data;
   }
 
@@ -65,7 +90,7 @@
       const result = Reflect.apply(target, thisArg, args);
       try {
         const text = args[0];
-        prune(result, typeof text === 'string' && text.includes(ENFORCEMENT));
+        if (typeof text === 'string' && text.length > 200 && QUICK.test(text)) prune(result, true);
       } catch { /* yok say */ }
       return result;
     },
@@ -81,14 +106,14 @@
   }), nativeJson);
 
   // 3) Sayfa ilk açılırken HTML'e gömülü gelen veriler
-  for (const name of ['ytInitialPlayerResponse', 'ytInitialData']) {
+  for (const [name, feed] of [['ytInitialPlayerResponse', false], ['ytInitialData', true]]) {
     let value;
     try {
       Object.defineProperty(window, name, {
         configurable: true,
         enumerable: true,
         get: () => value,
-        set: (v) => { value = prune(v, true); },
+        set: (v) => { value = prune(v, feed); },
       });
     } catch { /* yok say */ }
   }

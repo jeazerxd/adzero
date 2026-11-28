@@ -18,7 +18,7 @@
   const catName = (c) => t(`cat_${CATS.includes(c) ? c : 'sponsor'}`);
   const isYouTube = (h) => h === 'youtube.com' || h.endsWith('.youtube.com');
   // Sayfaya eklediğimiz öğelerin sınıf adları (nötr, eklentiyi ele vermesin)
-  const C = { dl: 'zq-dl', dlBtn: 'zq-dlb', toast: 'zq-t', show: 'zq-on' };
+  const C = { dl: 'zq-dl', dlBtn: 'zq-dlb', toast: 'zq-t', show: 'zq-on', ov: 'zq-ov' };
   const STRIPPED_EVENT = 'zqpr'; // youtube-main.js ile aynı olmalı
 
   let s = null; // ayarlar
@@ -66,7 +66,11 @@
     .${C.toast}.${C.show}{opacity:1;transform:none}
     .${C.toast} b{color:#e63946}
     .${C.toast} button{border:0;border-radius:6px;padding:5px 9px;background:#3a3a42;color:#fff;font:inherit;font-weight:600;cursor:pointer}
-    .${C.toast} button:hover{background:#4a4a54}`;
+    .${C.toast} button:hover{background:#4a4a54}
+    .${C.ov}{position:absolute;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;
+      gap:6px;padding:16px;background:#0f0f0f;color:#f1f1f1;font:500 15px/1.4 Roboto,Arial,sans-serif;text-align:center;pointer-events:none}
+    .${C.ov} b{font-size:18px;font-weight:600}
+    .${C.ov} span{opacity:.72;font-size:13px;font-variant-numeric:tabular-nums}`;
   const FOCUS_CSS = {
     hideShorts: `:is(ytd-reel-shelf-renderer, ytd-rich-shelf-renderer[is-shorts],
       ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]),
@@ -101,22 +105,43 @@
   // --- Video reklamı yedek planı -----------------------------------------
   const SKIP_BTN = '.ytp-skip-ad-button, .ytp-ad-skip-button, .ytp-ad-skip-button-modern, .videoAdUiSkipButton';
 
+  // Reklam süresince oynatıcının üstünü kapatan perde: reklam görünmez, ne olduğu yazar.
+  // (YouTube reklam süresini sunucu tarafında zorunlu tuttuğu için bekleme tamamen
+  // kaldırılamıyor; en azından reklam ya da boş siyah ekran yerine bu görünür.)
+  function showCurtain(player) {
+    let ov = player.querySelector(`.${C.ov}`);
+    if (!ov) {
+      ov = document.createElement('div');
+      ov.className = C.ov;
+      ov.append(document.createElement('b'), document.createElement('span'));
+      player.appendChild(ov);
+    }
+    const secs = Math.max(0, Math.round((Date.now() - st.adStart) / 1000));
+    ov.firstChild.textContent = t('yt_ad_hidden');
+    const line = t('yt_ad_wait', { n: secs, count: secs });
+    if (ov.lastChild.textContent !== line) ov.lastChild.textContent = line;
+  }
+  const hideCurtain = () => document.querySelectorAll(`.${C.ov}`).forEach((el) => el.remove());
+
   function handleAds(player, video) {
     const adShowing = !!(player && video && player.classList.contains('ad-showing'));
     if (adShowing && adblockOn()) {
       if (!st.inAd) {
         st.inAd = true;
+        st.adStart = Date.now();
         st.saved = { muted: video.muted, rate: video.playbackRate };
         report('youtube');
       }
+      showCurtain(player);
       video.muted = true;
       video.playbackRate = 16;
-      if (Number.isFinite(video.duration) && video.duration > 0.5 && video.currentTime < video.duration - 0.3) {
-        video.currentTime = video.duration - 0.1;
-      }
+      // Sadece kısa reklam videolarını sona sar (asıl videoyu yanlışlıkla atlamamak için).
+      const d = video.duration;
+      if (Number.isFinite(d) && d > 0.5 && d < 300 && video.currentTime < d - 0.3) video.currentTime = d - 0.1;
       document.querySelectorAll(SKIP_BTN).forEach((b) => b.click());
     } else if (!adShowing && st.inAd) {
-      st.inAd = false; // reklam bitti: ses ve hız ayarını geri ver
+      st.inAd = false; // reklam bitti: perdeyi kaldır, ses ve hız ayarını geri ver
+      hideCurtain();
       if (video && st.saved) {
         video.muted = st.saved.muted;
         video.playbackRate = st.saved.rate;

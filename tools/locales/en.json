@@ -196,5 +196,10 @@
   "welcome_pin_desc": "Click the 🧩 puzzle icon at the top right of your browser, then the 📌 pin next to AdZero.",
   "welcome_choose": "2. Turn on what you like",
   "welcome_done": "I'm ready",
-  "welcome_later": "You can change everything later in ⚙️ Settings."
+  "welcome_later": "You can change everything later in ⚙️ Settings.",
+  "yt_ad_hidden": "🛡 Ad hidden",
+  "yt_ad_wait": {
+    "one": "YouTube makes you wait out the ad · {n} s",
+    "other": "YouTube makes you wait out the ad · {n} s"
+  }
 }

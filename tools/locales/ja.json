@@ -154,5 +154,7 @@
   "welcome_pin_desc": "ブラウザ右上の 🧩 パズルアイコンをクリックし、AdZero の横にある 📌 ピンをクリックしてください。",
   "welcome_choose": "2. 使いたい機能をオンにする",
   "welcome_done": "準備できました",
-  "welcome_later": "あとから ⚙️ 設定でいつでも変更できます。"
+  "welcome_later": "あとから ⚙️ 設定でいつでも変更できます。",
+  "yt_ad_hidden": "🛡 広告を非表示にしました",
+  "yt_ad_wait": "YouTube が広告の時間ぶん待たせています · {n} 秒"
 }

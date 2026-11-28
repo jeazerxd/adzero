@@ -210,5 +210,11 @@
   "welcome_pin_desc": "Haz clic en el icono de puzle 🧩 arriba a la derecha del navegador y luego en el pin 📌 junto a AdZero.",
   "welcome_choose": "2. Activa lo que quieras",
   "welcome_done": "¡Listo!",
-  "welcome_later": "Puedes cambiarlo todo más tarde en ⚙️ Ajustes."
+  "welcome_later": "Puedes cambiarlo todo más tarde en ⚙️ Ajustes.",
+  "yt_ad_hidden": "🛡 Anuncio oculto",
+  "yt_ad_wait": {
+    "one": "YouTube te hace esperar el anuncio · {n} s",
+    "many": "YouTube te hace esperar el anuncio · {n} s",
+    "other": "YouTube te hace esperar el anuncio · {n} s"
+  }
 }
