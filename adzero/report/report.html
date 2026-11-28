@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AdZero</title>
+  <link rel="stylesheet" href="../shared/theme.css">
+  <link rel="stylesheet" href="report.css">
+</head>
+<body>
+  <main>
+    <nav class="months">
+      <button type="button" id="prev" data-i18n-aria="prev_month">‹</button>
+      <h1 id="month"></h1>
+      <button type="button" id="next" data-i18n-aria="next_month">›</button>
+    </nav>
+
+    <section class="hero" id="card">
+      <div class="brand">
+        <img src="../icons/icon48.png" alt="">
+        <span data-i18n="report_brand"></span>
+      </div>
+      <p class="label" id="heroLabel"></p>
+      <strong id="total">0</strong>
+      <p class="sub" id="saved"></p>
+      <p class="delta" id="delta"></p>
+    </section>
+
+    <section class="grid">
+      <div class="stat"><span class="ico">🛑</span><strong id="ads">0</strong><span id="adsLabel"></span></div>
+      <div class="stat"><span class="ico">👁️</span><strong id="trackers">0</strong><span id="trackersLabel"></span></div>
+      <div class="stat"><span class="ico">▶️</span><strong id="yt">0</strong><span id="ytLabel"></span></div>
+      <div class="stat"><span class="ico">⏭️</span><strong id="sponsor">0</strong><span id="sponsorLabel"></span></div>
+    </section>
+
+    <section class="facts" id="facts"></section>
+
+    <section class="share">
+      <button type="button" id="copy" class="primary" data-i18n="btn_copy"></button>
+      <span id="copied" class="muted" hidden data-i18n="copied"></span>
+    </section>
+
+    <p class="empty muted" id="empty" hidden data-i18n="report_empty"></p>
+  </main>
+
+  <script src="../shared/locales.js"></script>
+  <script src="../shared/i18n.js"></script>
+  <script src="../shared/common.js"></script>
+  <script src="report.js"></script>
+</body>
+</html>

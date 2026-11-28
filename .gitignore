@@ -1,0 +1,7 @@
+# Chrome/Edge eklenti klasörüne kendisi oluşturur, mağaza paketine girmemeli
+_metadata/
+
+# Paketler ve indirilen listeler
+dist/
+tools/lists/
+node_modules/

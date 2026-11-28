@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>AdZero</title>
+  <link rel="stylesheet" href="../shared/theme.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="../icons/icon48.png" alt="" class="logo">
+    <div class="brand">
+      <h1>AdZero</h1>
+      <p id="status"></p>
+    </div>
+    <label class="switch">
+      <input type="checkbox" id="enabled" data-i18n-aria="protection">
+      <span></span>
+    </label>
+  </header>
+
+  <section class="hero">
+    <span class="label" data-i18n="today_blocked"></span>
+    <strong id="todayCount">0</strong>
+    <p id="todayTime"></p>
+  </section>
+
+  <section class="page">
+    <div class="page-head">
+      <div class="page-title">
+        <b id="site"></b>
+        <small id="siteState"></small>
+      </div>
+      <button id="siteBtn" type="button"></button>
+    </div>
+    <div id="pageStats" class="chips"></div>
+  </section>
+
+  <section class="stats">
+    <div class="stat"><strong id="ads">0</strong><span id="adsLabel"></span></div>
+    <div class="stat"><strong id="trackers">0</strong><span id="trackersLabel"></span></div>
+    <div class="stat"><strong id="yt">0</strong><span id="ytLabel"></span></div>
+    <div class="stat"><strong id="saved">0</strong><span data-i18n="stat_time_saved"></span></div>
+  </section>
+
+  <section class="extras">
+    <div class="row">
+      <span><b data-i18n="extra_sponsor"></b><small data-i18n="extra_sponsor_desc"></small></span>
+      <label class="switch sm"><input type="checkbox" id="sponsor" data-i18n-aria="extra_sponsor"><span></span></label>
+    </div>
+    <div class="row">
+      <span><b data-i18n="extra_dislikes"></b><small data-i18n="extra_dislikes_desc"></small></span>
+      <label class="switch sm"><input type="checkbox" id="dislikes" data-i18n-aria="extra_dislikes"><span></span></label>
+    </div>
+  </section>
+
+  <footer id="reloadBar" class="reload" hidden>
+    <span data-i18n="reload_hint"></span>
+    <button id="reload" type="button" class="primary" data-i18n="btn_reload"></button>
+  </footer>
+
+  <nav class="actions">
+    <button type="button" id="openReport" data-i18n="btn_report"></button>
+    <button type="button" id="openOptions" data-i18n="btn_settings"></button>
+    <button type="button" id="donate" data-i18n="btn_donate"></button>
+  </nav>
+  <p id="donateNote" class="note" hidden data-i18n="donate_soon"></p>
+
+  <script src="../shared/locales.js"></script>
+  <script src="../shared/i18n.js"></script>
+  <script src="../shared/common.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
