@@ -7,9 +7,11 @@
 //   node tools/store-assets.mjs --chrome "C:/.../chrome.exe" --no-marquee --keep-raw
 //
 // Çıktı (store/images/):
-//   screenshot-1-popup-<dil>.png      1280x800
-//   screenshot-2-report-<dil>.png     1280x800
-//   screenshot-3-options-<dil>.png    1280x800
+//   screenshot-1-youtube-<dil>.png    1280x800  (YouTube: reklamsız, sponsor, dislike)
+//   screenshot-2-popup-<dil>.png      1280x800
+//   screenshot-3-cookies-<dil>.png    1280x800  (çerez penceresi reddi)
+//   screenshot-4-report-<dil>.png     1280x800
+//   screenshot-5-options-<dil>.png    1280x800
 //   promo-small-440x280-<dil>.png     440x280
 //   promo-marquee-1400x560-<dil>.png  1400x560   (--no-marquee ile atlanır)
 //   logo-300x300.png, store-icon-128.png         Edge logosu ve mağaza ikonu (şeffaf, dilden bağımsız)
@@ -44,51 +46,84 @@ const CHROME_CANDIDATES = [
 ].filter(Boolean);
 
 // --- Metinler ---------------------------------------------------------------
+// Görseller arama niyetine göre sıralı: YouTube (en çok aranan) → menü → çerez → rapor → ayarlar.
 const COPY = {
   en: {
-    shots: [
-      {
+    shots: {
+      youtube: {
+        headline: 'YouTube.<br><em>Without the ads.</em>',
+        sub: 'Video ads are hidden and skipped automatically. Skip sponsor segments, see the dislike count again and hide Shorts if you like.',
+        chips: ['Ad-free videos', 'Sponsor skipping', 'Dislike count', 'Hide Shorts'],
+      },
+      popup: {
         headline: 'Ads gone.<br><em>Pages faster.</em>',
         sub: 'Blocks ads and trackers on every site with the browser\'s built-in engine — and shows you exactly what it stopped.',
-        chips: ['EasyList + EasyPrivacy', 'YouTube ads removed', 'Pause any site in one click'],
+        chips: ['EasyList + EasyPrivacy', 'Blocks trackers', 'Pause any site in one click'],
       },
-      {
+      cookies: {
+        headline: 'Cookie pop-ups?<br><em>Rejected for you.</em>',
+        sub: 'AdZero clicks "Reject" on cookie consent banners automatically — and never accepts anything on your behalf.',
+        chips: ['40+ consent tools', 'Never accepts', 'Works in 14 languages'],
+      },
+      report: {
         headline: 'See what you<br><em>didn\'t</em> have to watch.',
         sub: 'A monthly report of blocked ads, trackers and the time you saved. Your stats never leave your device.',
         chips: ['Monthly report', 'Shareable summary', 'No data collected'],
       },
-      {
-        headline: 'YouTube,<br><em>your way.</em>',
-        sub: 'Skip sponsor segments, bring back the dislike count and hide Shorts, comments or the home feed.',
-        chips: ['SponsorBlock', 'Return YouTube Dislike', 'Focus mode', 'Themes · 14 languages'],
+      options: {
+        headline: 'Your rules.<br><em>14 languages.</em>',
+        sub: 'Dark or light theme, focus mode for YouTube, paused sites, hidden elements and settings backup.',
+        chips: ['Themes', 'Focus mode', '14 languages', 'Settings backup'],
       },
-    ],
-    promo: 'Ads, trackers and YouTube ads — gone.',
+    },
+    mock: {
+      toast: 'Sponsor segment skipped · 42 s', undo: 'Undo', videoTitle: 'Your favourite video, without interruptions',
+      channel: 'Channel name', likes: '36K', dislikes: '1.8K', adsBlocked: '0 ads',
+      site: 'daily-news.example', cookieText: 'We use cookies to improve your experience and show you personalised ads.',
+      accept: 'Accept all', reject: 'Reject all', settings: 'Settings', rejected: 'AdZero rejected the cookies',
+    },
+    promo: 'Ad blocker for YouTube & the web.',
     promoChips: ['Free', 'No data collected'],
-    marquee: { headline: 'A cleaner, faster,<br><em>calmer web.</em>', sub: 'Ad & tracker blocking, YouTube ad removal, sponsor skipping and cookie-banner rejection in one light extension.' },
+    marquee: { headline: 'Ad blocker for<br><em>YouTube & the web.</em>', sub: 'Blocks ads and trackers, hides YouTube ads, skips sponsors and rejects cookie pop-ups — free, light and private.' },
     win: ['Monthly report', 'Settings'],
   },
   tr: {
-    shots: [
-      {
+    shots: {
+      youtube: {
+        headline: 'YouTube.<br><em>Reklamsız.</em>',
+        sub: 'Video reklamları kendiliğinden gizlenir ve atlanır. Sponsor kısımlarını atla, dislike sayısını gör, istersen Shorts\'u gizle.',
+        chips: ['Reklamsız video', 'Sponsor atlama', 'Dislike sayısı', 'Shorts gizleme'],
+      },
+      popup: {
         headline: 'Reklamlar gitti.<br><em>Sayfalar hızlandı.</em>',
         sub: 'Tarayıcının yerleşik motoruyla her sitede reklam ve takipçileri engeller, neyi durdurduğunu da gösterir.',
-        chips: ['EasyList + EasyPrivacy', 'YouTube reklamları yok', 'Tek tıkla sitede durdur'],
+        chips: ['EasyList + EasyPrivacy', 'Takipçi engelleme', 'Tek tıkla sitede durdur'],
       },
-      {
+      cookies: {
+        headline: 'Çerez pencereleri?<br><em>Senin yerine reddedildi.</em>',
+        sub: 'Çerez izin pencerelerinde "Reddet"e kendiliğinden basar; senin adına asla bir şeyi kabul etmez.',
+        chips: ['40+ çerez sistemi', 'Asla kabul etmez', '14 dilde çalışır'],
+      },
+      report: {
         headline: 'Nelerden<br><em>kurtulduğunu</em> gör.',
         sub: 'Engellenen reklamlar, takipçiler ve kazandığın süre her ay raporda. İstatistiklerin cihazından çıkmaz.',
         chips: ['Aylık rapor', 'Paylaşılabilir özet', 'Veri toplanmaz'],
       },
-      {
-        headline: 'YouTube,<br><em>senin kuralınla.</em>',
-        sub: 'Sponsor kısımlarını atla, dislike sayısını geri getir; Shorts\'u, yorumları ya da ana sayfayı gizle.',
-        chips: ['SponsorBlock', 'Return YouTube Dislike', 'Odak modu', 'Temalar · 14 dil'],
+      options: {
+        headline: 'Kurallar senin.<br><em>14 dilde.</em>',
+        sub: 'Koyu ya da açık tema, YouTube odak modu, durdurulan siteler, gizlenen öğeler ve ayar yedekleme.',
+        chips: ['Temalar', 'Odak modu', '14 dil', 'Ayar yedekleme'],
       },
-    ],
-    promo: 'Reklamsız, hızlı ve temiz internet.',
+    },
+    mock: {
+      toast: 'Sponsor kısmı atlandı · 42 sn', undo: 'Geri al', videoTitle: 'En sevdiğin video, kesintisiz',
+      channel: 'Kanal adı', likes: '36 B', dislikes: '1,8 B', adsBlocked: '0 reklam',
+      site: 'gunluk-haber.example', cookieText: 'Deneyiminizi iyileştirmek ve size özel reklamlar göstermek için çerezler kullanıyoruz.',
+      accept: 'Tümünü kabul et', reject: 'Tümünü reddet', settings: 'Ayarlar', rejected: 'AdZero çerezleri reddetti',
+    },
+    promo: 'YouTube ve web için reklam engelleyici.',
     promoChips: ['Ücretsiz', 'Veri toplamaz'],
-    marquee: { headline: 'Daha temiz, daha hızlı,<br><em>daha sakin internet.</em>', sub: 'Reklam ve takipçi engelleme, YouTube reklamı kaldırma, sponsor atlama ve çerez uyarısı reddetme tek hafif eklentide.' },
+    marquee: { headline: 'YouTube ve web için<br><em>reklam engelleyici.</em>', sub: 'Reklam ve takipçileri engeller, YouTube reklamlarını gizler, sponsorları atlar, çerez pencerelerini reddeder. Ücretsiz ve hafif.' },
     win: ['Aylık rapor', 'Ayarlar'],
   },
 };
@@ -303,14 +338,114 @@ const DARK_BG = `
     linear-gradient(160deg, #18181c 0%, #0e0e10 100%);
 `;
 
+// YouTube sahnesi: sade bir oynatıcı çizimi (marka/telifli görsel yok) + AdZero'nun gerçek
+// sponsor bildirimi ve dislike sayısı.
+function youtubeMockHtml() {
+  const M = T.mock;
+  return `<div class="card ytm">
+    <div class="player">
+      <div class="art"></div>
+      <div class="badge">🛡 ${M.adsBlocked}</div>
+      <div class="toast"><span><b>⏭</b> ${M.toast}</span><button>${M.undo}</button></div>
+      <div class="ctrl">
+        <div class="prog"><i style="width:41%"></i><s style="left:22%;width:12%"></s></div>
+        <div class="btns"><span class="play"></span><span class="time">4:12 / 10:08</span></div>
+      </div>
+    </div>
+    <div class="meta">
+      <div class="title">${M.videoTitle}</div>
+      <div class="row">
+        <div class="ch"><span class="av"></span><span>${M.channel}</span></div>
+        <div class="ld"><span>👍 ${M.likes}</span><span class="dl">👎 ${M.dislikes}</span></div>
+      </div>
+    </div>
+  </div>`;
+}
+const YT_CSS = `
+  .ytm { width: 640px; background: #0f0f0f; }
+  .ytm .player { position: relative; height: 360px; overflow: hidden; }
+  .ytm .art { position: absolute; inset: 0; background:
+      radial-gradient(420px 260px at 72% 30%, rgba(255,196,120,.85), transparent 60%),
+      radial-gradient(520px 300px at 20% 110%, rgba(40,90,170,.95), transparent 65%),
+      linear-gradient(170deg, #f39a5b 0%, #c24d68 40%, #3a2a6e 75%, #10162e 100%); }
+  .ytm .art::after { content: ""; position: absolute; left: -10%; right: -10%; bottom: -40px; height: 170px;
+      background: #141933; border-radius: 50% 50% 0 0 / 70% 70% 0 0; box-shadow: 0 -30px 0 -10px rgba(20,25,51,.6); }
+  .ytm .badge { position: absolute; top: 16px; right: 16px; padding: 7px 13px; border-radius: 999px;
+      background: rgba(18,18,20,.82); color: #fff; font-size: 15px; font-weight: 700; }
+  .ytm .toast { position: absolute; left: 16px; bottom: 74px; display: flex; align-items: center; gap: 12px;
+      padding: 10px 10px 10px 14px; border-radius: 12px; background: rgba(18,18,20,.92); color: #fff;
+      font-size: 16px; font-weight: 600; box-shadow: 0 6px 20px rgba(0,0,0,.4); }
+  .ytm .toast b { color: #ff4d5a; }
+  .ytm .toast button { border: 0; border-radius: 8px; padding: 6px 12px; background: #3a3a42; color: #fff; font: inherit; font-size: 14px; }
+  .ytm .ctrl { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 16px 12px;
+      background: linear-gradient(transparent, rgba(0,0,0,.65)); }
+  .ytm .prog { position: relative; height: 5px; border-radius: 3px; background: rgba(255,255,255,.3); margin-bottom: 12px; }
+  .ytm .prog i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; background: #e63946; }
+  .ytm .prog s { position: absolute; top: 0; bottom: 0; background: #2fd06b; }
+  .ytm .btns { display: flex; align-items: center; gap: 16px; color: #fff; font-size: 14px; }
+  .ytm .play { width: 0; height: 0; border-left: 15px solid #fff; border-top: 9px solid transparent; border-bottom: 9px solid transparent; }
+  .ytm .meta { padding: 16px 18px 18px; color: #f1f1f1; }
+  .ytm .title { font-size: 20px; font-weight: 700; margin-bottom: 12px; }
+  .ytm .row { display: flex; align-items: center; justify-content: space-between; }
+  .ytm .ch { display: flex; align-items: center; gap: 10px; font-size: 15px; color: #cfcfd6; }
+  .ytm .av { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, #e63946, #f39a5b); }
+  .ytm .ld { display: flex; border-radius: 999px; background: #272727; overflow: hidden; font-size: 15px; font-weight: 600; }
+  .ytm .ld span { padding: 8px 16px; }
+  .ytm .ld .dl { border-left: 1px solid #3f3f3f; box-shadow: inset 0 0 0 2px #e63946; border-radius: 0 999px 999px 0; }
+`;
+
+// Çerez sahnesi: örnek haber sitesi, altta çerez penceresi, "Tümünü reddet" seçilmiş.
+function cookieMockHtml() {
+  const M = T.mock;
+  return `<div class="card win light ckm">
+    <div class="bar"><i></i><i></i><i></i><span>🔒 ${M.site}</span></div>
+    <div class="view">
+      <div class="done">✓ ${M.rejected}</div>
+      <div class="page">
+        <div class="h1"></div><div class="h1 s"></div>
+        <div class="hero"></div>
+        <div class="p"></div><div class="p"></div><div class="p s"></div>
+      </div>
+      <div class="banner">
+        <div class="txt">🍪 ${M.cookieText}</div>
+        <div class="acts"><button>${M.settings}</button><button class="rej">${M.reject}<span class="cur"></span></button><button class="acc">${M.accept}</button></div>
+      </div>
+    </div>
+  </div>`;
+}
+const COOKIE_CSS = `
+  .ckm { width: 640px; }
+  .ckm .view { position: relative; height: 470px; background: #fff; }
+  .ckm .view::after { display: none; }
+  .ckm .page { padding: 26px 30px; }
+  .ckm .h1 { height: 26px; width: 82%; border-radius: 6px; background: #1f2330; margin-bottom: 10px; }
+  .ckm .h1.s { width: 55%; }
+  .ckm .hero { height: 150px; border-radius: 12px; margin: 18px 0; background: linear-gradient(135deg, #c9d6ff, #e2e2e2); }
+  .ckm .p { height: 12px; width: 100%; border-radius: 6px; background: #e6e6ec; margin-bottom: 10px; }
+  .ckm .p.s { width: 70%; }
+  .ckm .banner { position: absolute; left: 16px; right: 16px; bottom: 16px; padding: 16px 18px; border-radius: 14px;
+      background: #fff; color: #23232b; box-shadow: 0 10px 40px rgba(0,0,0,.22), 0 0 0 1px rgba(0,0,0,.06); opacity: .97; }
+  .ckm .txt { font-size: 15px; line-height: 1.45; margin-bottom: 14px; }
+  .ckm .acts { display: flex; gap: 10px; justify-content: flex-end; }
+  .ckm button { position: relative; border: 1px solid #d4d4dc; background: #fff; color: #23232b; border-radius: 9px;
+      padding: 9px 16px; font: inherit; font-size: 14px; font-weight: 700; }
+  .ckm button.acc { background: #2b2b33; color: #fff; border-color: #2b2b33; opacity: .45; }
+  .ckm button.rej { border: 2px solid #e63946; color: #e63946; box-shadow: 0 0 0 5px rgba(230,57,70,.15); }
+  .ckm .cur { position: absolute; right: -14px; bottom: -18px; width: 0; height: 0;
+      border-left: 11px solid transparent; border-right: 11px solid transparent; border-bottom: 22px solid #111;
+      transform: rotate(-35deg); filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff); }
+  .ckm .done { position: absolute; top: 16px; right: 16px; z-index: 2; padding: 9px 15px; border-radius: 999px;
+      background: #16a34a; color: #fff; font-size: 15px; font-weight: 700; box-shadow: 0 8px 22px rgba(22,163,74,.35); }
+`;
+
 function shotHtml({ headline, sub, chips }, shot) {
-  const right = shot.kind === 'popup'
+  const right = shot.kind === 'html' ? shot.html : shot.kind === 'popup'
     ? `<div class="card popup" style="width:${shot.w}px"><img src="${shot.src}" style="width:${shot.w}px"></div>`
     : `<div class="card win ${shot.light ? 'light' : ''}" style="width:${shot.w}px; --fade:${shot.light ? '#f5f5f7' : '#121214'}">
          <div class="bar"><i></i><i></i><i></i><span><img src="${LOGO}">AdZero · ${shot.title}</span></div>
          <div class="view" style="height:${shot.viewH}px"><img src="${shot.src}" style="width:${shot.w}px"></div>
        </div>`;
-  return `<!doctype html><html lang="${LANG}"><head><meta charset="utf-8"><style>${BASE_CSS}
+  return `<!doctype html><html lang="${LANG}"><head><meta charset="utf-8"><style>${BASE_CSS}${YT_CSS}${COOKIE_CSS}
     body { width: 1280px; height: 800px; ${DARK_BG} }
     .left { position: absolute; left: 84px; top: 0; bottom: 0; width: ${shot.kind === 'popup' ? 560 : 470}px;
       display: flex; flex-direction: column; justify-content: center; }
@@ -524,9 +659,12 @@ async function main() {
       kind: 'win', title, light, src: dataUri(r.png), w: 600, viewH: Math.min(Math.round(r.h * 600 / r.w), 640),
     });
 
-    await render(chrome, shotHtml(T.shots[0], popupShot), 1280, 800, 'screenshot-1-popup', tmp);
-    await render(chrome, shotHtml(T.shots[1], winShot(raw.report, T.win[0], false)), 1280, 800, 'screenshot-2-report', tmp);
-    await render(chrome, shotHtml(T.shots[2], winShot(raw.options, T.win[1], true)), 1280, 800, 'screenshot-3-options', tmp);
+    const htmlShot = (html) => ({ kind: 'html', html });
+    await render(chrome, shotHtml(T.shots.youtube, htmlShot(youtubeMockHtml())), 1280, 800, 'screenshot-1-youtube', tmp);
+    await render(chrome, shotHtml(T.shots.popup, popupShot), 1280, 800, 'screenshot-2-popup', tmp);
+    await render(chrome, shotHtml(T.shots.cookies, htmlShot(cookieMockHtml())), 1280, 800, 'screenshot-3-cookies', tmp);
+    await render(chrome, shotHtml(T.shots.report, winShot(raw.report, T.win[0], false)), 1280, 800, 'screenshot-4-report', tmp);
+    await render(chrome, shotHtml(T.shots.options, winShot(raw.options, T.win[1], true)), 1280, 800, 'screenshot-5-options', tmp);
     await render(chrome, promoHtml(), 440, 280, 'promo-small-440x280', tmp);
     if (MARQUEE) {
       const mScale = Math.min(1, 480 / raw.popup.h);

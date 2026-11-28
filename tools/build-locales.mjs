@@ -33,11 +33,16 @@ for (const file of fs.readdirSync(srcDir).filter((f) => f.endsWith('.json')).sor
     problems++;
     console.log(`! ${code}: eksik ${missing.join(', ') || '-'} | fazla ${extra.join(', ') || '-'} | yer tutucu ${badVars.join(', ') || '-'}`);
   }
+  for (const [k, max] of [['ext_name', 75], ['ext_desc', 132]]) {
+    const len = [...(data[k] || '')].length;
+    if (len > max) { problems++; console.log(`! ${code}: ${k} ${len} karakter (en fazla ${max})`); }
+  }
   all[code] = data;
 
   const dir = path.join(ext, '_locales', CHROME_CODE[code] || code);
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, 'messages.json'), JSON.stringify({
+    ext_name: { message: data.ext_name || en.ext_name },
     ext_desc: { message: data.ext_desc || en.ext_desc },
   }, null, 2));
 }

@@ -1,5 +1,6 @@
 {
-  "ext_desc": "Ad-free, fast and clean web. Blocks ads and trackers, removes YouTube ads, skips sponsors and shows dislikes.",
+  "ext_name": "AdZero – Ad Blocker for YouTube & Web",
+  "ext_desc": "Free ad blocker for YouTube and every site. Blocks ads, trackers and cookie popups, skips sponsors, shows dislikes. No data kept.",
   "status_on": "Protection on",
   "status_off": "Protection off",
   "protection": "Protection",

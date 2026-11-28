@@ -4,74 +4,104 @@ Copy each block into the matching field of the Chrome Web Store Developer Dashbo
 
 ---
 
-## Name
+## Title (store name)
 
 ```
-AdZero
+AdZero – Ad Blocker for YouTube & Web
 ```
 
-> The store shows the `name` from `manifest.json`. If you want a more searchable title, change it there to e.g. `AdZero – Ad Blocker for YouTube & the Web` (max 75 characters) before packaging.
+> The store title comes from the manifest `name` (`__MSG_ext_name__` → `_locales/<lang>/messages.json`), written per language with the phrase people actually search for (e.g. German "Werbeblocker", Spanish "bloqueador de anuncios"). The toolbar shows the short name `AdZero` (`short_name`). Edit `tools/locales/<lang>.json` → `ext_name`, then run `node tools/build-locales.mjs`.
 
-## Short description (summary, max 132 characters)
+## Short description (max 132 characters)
 
 ```
-Blocks ads and trackers, removes YouTube ads, skips sponsors and rejects cookie banners. Free, light and collects no data.
+Free ad blocker for YouTube and every site. Blocks ads, trackers and cookie popups, skips sponsors, shows dislikes. No data kept.
 ```
 
-(122 characters.) The Chrome Web Store takes this from the manifest `description` (`ext_desc` in `_locales`), which is currently: *"Ad-free, fast and clean web. Blocks ads and trackers, removes YouTube ads, skips sponsors and shows dislikes."* (108 characters) — either text works.
+(129 characters — same as the manifest `ext_desc`, which the store uses.)
 
 ## Category
 
-- **Chrome Web Store:** Make Chrome Yours → **Privacy & Security**
-- **Edge Add-ons:** **Productivity**
+- **Chrome Web Store:** Privacy & Security
+- **Edge Add-ons:** Productivity
 
-## Language
+## Images (upload in this order)
 
-English (default). Add the Turkish listing from `listing-tr.md` as a second language.
+| # | File | Why this order |
+|---|---|---|
+| 1 | `images/screenshot-1-youtube-en.png` | Top search intent: ad-free YouTube. The first image gets the most attention. |
+| 2 | `images/screenshot-2-popup-en.png` | Ad & tracker blocking on every site, live counters |
+| 3 | `images/screenshot-3-cookies-en.png` | Cookie banner rejection (most competitors lack it) |
+| 4 | `images/screenshot-4-report-en.png` | Monthly report |
+| 5 | `images/screenshot-5-options-en.png` | Themes, 14 languages, focus mode |
+| Small promo tile | `images/promo-small-440x280-en.png` | Card shown in store lists |
+| Marquee | `images/promo-marquee-1400x560-en.png` | Used if the item is featured |
+
+Regenerate with: `node tools/store-assets.mjs --lang en`
 
 ---
 
 ## Detailed description
 
 ```
-AdZero gives you a cleaner, faster and calmer web. It blocks ads and the trackers that follow you from site to site, removes YouTube ads and adds a few small things that make YouTube nicer — all without accounts, analytics or "Go Premium" pop-ups.
+AdZero is a free, lightweight ad blocker for YouTube and every website. It blocks ads, the trackers that follow you from site to site and cookie consent pop-ups; on YouTube it hides video ads, skips sponsor segments and brings back the hidden dislike count. No account, no data collection, no "Go Premium" pop-ups.
 
-🛡️ ADS & TRACKERS
-• Blocks ad and tracking requests using the well-known EasyList and EasyPrivacy filter lists plus AdZero's own rules
-• Hides ad boxes and closes the empty gaps they leave behind
-• Stops analytics and ad-tracking scripts such as Google Analytics, Facebook Pixel and Yandex Metrica (can be turned off)
-• Uses the browser's built-in, fast blocking engine (Manifest V3), so pages load quicker and use less data
-
-▶️ YOUTUBE
-• Removes video ads and ad banners on YouTube
-• Sponsor skipping: automatically skips sponsor segments, self-promotion and "don't forget to subscribe" reminders inside videos — with an "Undo" button. Uses community data from SponsorBlock. Off by default; turn it on with one click
-• Dislike count: shows the estimated dislike count YouTube hides, from Return YouTube Dislike
+▶️ YOUTUBE AD BLOCKER
+• Video ads are muted, hidden and skipped automatically
+• Ad cards on the home page, in search and in recommendations are removed — no empty gaps left behind
+• Hides the "Ad blockers are not allowed on YouTube" warning
+• Sponsor skipping: skips sponsor segments, self-promotion and "don't forget to subscribe" reminders inside videos, with an "Undo" button. Uses SponsorBlock community data. Off by default
+• Dislike count: shows the dislike count YouTube hides (estimate from Return YouTube Dislike)
 • Focus mode: hide Shorts, comments, end-screen suggestions or the whole home feed — only what you choose
 
-🍪 COOKIE BANNERS
-• Automatically clicks "Reject" on supported cookie consent banners, or hides them, so you can get straight to the page
+🛡️ AD & TRACKER BLOCKING ON EVERY SITE
+• Uses the EasyList and EasyPrivacy filter lists trusted by millions, plus AdZero's own rules
+• Filter lists update themselves weekly, without waiting for an extension update
+• Hides ad boxes and closes the empty gaps they leave
+• Stops tracking scripts such as Google Analytics, Facebook Pixel and Yandex Metrica
+• Built on the browser's fast, native blocking engine (Manifest V3): pages load quicker and use less data
 
-🎯 YOUR CONTROL
-• "Hide this element": point at anything annoying on a page and make it disappear for good
-• Pause AdZero on a site with one click — permanently or for a set time
-• Live counters in the menu: blocked today, on this page, in total and the time you didn't spend watching ads
-• Monthly report with a shareable summary
+🍪 COOKIE POP-UP BLOCKER
+• Automatically clicks "Reject" on more than 40 consent tools, including OneTrust, Cookiebot, Didomi and Usercentrics
+• Banners that only offer "Accept" are hidden without accepting anything. AdZero never consents on your behalf
+
+🎯 YOU'RE IN CONTROL
+• "Hide an element": click anything annoying on a page and make it disappear for good
+• Pause AdZero on a site for 1 hour or always; if a site looks broken, fix it in one click with "Site broken?"
+• Live counters: blocked today, on this page and in total, plus the time you didn't spend watching ads
+• Shareable monthly report
 • Dark, light or system theme with four accent colors
-• Available in 14 languages: English, Türkçe, Español, Português, Français, Deutsch, Italiano, Русский, العربية, हिन्दी, Bahasa Indonesia, 日本語, 한국어, 简体中文
+• Export/import your settings or sync them with your Chrome account
+• 14 languages: English, Türkçe, Español, Português, Français, Deutsch, Italiano, Русский, العربية, हिन्दी, Bahasa Indonesia, 日本語, 한국어, 简体中文
 
 🔒 PRIVACY FIRST
-• AdZero collects no personal data. No accounts, no analytics, no telemetry
-• Your settings and counters are stored only in your browser, on your device
+• AdZero collects no personal data: no accounts, no analytics, no telemetry
+• Settings and counters stay in your browser, on your device
 • We never take money from ad companies to show "acceptable ads"
-• To fetch sponsor segments, only a 4-character hash prefix is sent to SponsorBlock — not the video ID itself
+• For sponsor segments, only a 4-character hash prefix is sent to SponsorBlock — never the video ID
+
+❓ FAQ
+How do I block YouTube ads?
+Install AdZero — that's it. Video ads on YouTube are hidden and skipped automatically.
+
+Why do some videos still wait a few seconds?
+YouTube now enforces the ad length on its own servers and may hold a video for a while when an ad is skipped. During that time AdZero shows an "Ad hidden" screen instead of playing the ad and its sound. Videos without ads open at normal speed.
+
+Does it work in Edge, Brave or Opera?
+Yes — it works in Chrome and other Chromium-based browsers.
+
+Is it free?
+Yes, completely. If you like it, you can buy the developer a coffee from the menu ☕
+
+What if a site breaks?
+Click "Site broken?" in the menu: AdZero pauses on that site for an hour and reloads the page.
 
 ℹ️ GOOD TO KNOW
-• YouTube changes its ad system often. If an ad gets through, an update usually fixes it soon
-• Dislike counts are estimates provided by the Return YouTube Dislike project
+• YouTube changes its ad system often; if an ad gets through, an update usually fixes it soon
+• Dislike counts are estimates from the Return YouTube Dislike project
 • "Time saved" is an estimate (about 15 seconds per YouTube ad plus skipped sponsor time)
-• Sponsor data © SponsorBlock contributors, licensed CC BY-NC-SA 4.0. Filter lists by the EasyList authors (easylist.to)
-
-AdZero is free. If you like it, you can buy the developer a coffee from the menu ☕
+• Sponsor data © SponsorBlock contributors, CC BY-NC-SA 4.0. Filter lists by the EasyList authors (easylist.to, GPLv3 / CC BY-SA 3.0)
+• YouTube is a trademark of Google LLC. AdZero is not affiliated with or endorsed by YouTube or Google.
 ```
 
 ---
@@ -108,12 +138,17 @@ Used to register AdZero's own bundled content script for YouTube ad removal in t
 
 **alarms**
 ```
-Used for a once-per-minute timer that refreshes the block counters from the declarativeNetRequest match log, and to automatically resume protection when a user-set timed pause ends.
+Used for a once-per-minute timer that refreshes the block counters from the declarativeNetRequest match log, a daily check that refreshes the EasyList/EasyPrivacy filter lists once a week, and to automatically resume protection when a user-set timed pause ends.
+```
+
+**unlimitedStorage**
+```
+The weekly-updated EasyList/EasyPrivacy filter lists (converted to blocking rules and element-hiding data, a few MB) are stored locally in chrome.storage.local so blocking stays current without an extension update. The default 10 MB quota is too tight for this plus the user's settings and statistics. Nothing is transmitted.
 ```
 
 **Host permission (<all_urls>)**
 ```
-Ads, trackers and cookie banners appear on almost every website, so AdZero's content scripts must run on all sites to hide ad containers, reject cookie banners and apply user-created element-hiding rules. Host access is also needed to apply blocking rules to all sites and to contact the two optional APIs used for YouTube features (sponsor.ajay.app for SponsorBlock segments and returnyoutubedislikeapi.com for dislike counts). Page content is processed locally and never collected or transmitted.
+Ads, trackers and cookie banners appear on almost every website, so AdZero's content scripts must run on all sites to hide ad containers, reject cookie banners and apply user-created element-hiding rules. Host access is also needed to apply blocking rules to all sites and to contact the two optional APIs used for YouTube features (sponsor.ajay.app for SponsorBlock segments and returnyoutubedislikeapi.com for dislike counts) and to download the public EasyList/EasyPrivacy filter lists from easylist.to once a week. Page content is processed locally and never collected or transmitted.
 ```
 
 ### Remote code
@@ -121,7 +156,7 @@ Ads, trackers and cookie banners appear on almost every website, so AdZero's con
 ```
 No, I am not using remote code.
 ```
-(All JavaScript is inside the package. Filter lists and API responses are data only.)
+(All JavaScript is inside the package. The weekly EasyList/EasyPrivacy downloads are plain-text filter lists that are converted to declarativeNetRequest rules and CSS selectors — data only, never executed. API responses are data only.)
 
 ### Data usage
 
@@ -143,7 +178,7 @@ https://<your-domain-or-github-pages>/privacy-policy.html
 ## Edge Add-ons extras
 
 - **Search terms** (max 7, each ≤ 30 characters, 21 words total):
-  `ad blocker`, `youtube ad blocker`, `sponsorblock`, `tracker blocker`, `cookie banner`, `return youtube dislike`, `privacy`
+  `ad blocker`, `adblock for youtube`, `youtube ad blocker`, `cookie popup blocker`, `sponsorblock`, `return youtube dislike`, `tracker blocker`
 - **Notes for certification:**
 ```
 AdZero is a Manifest V3 ad blocker. No account or login is needed to test. Open any news site to see ad blocking (counter in the popup), open a YouTube video to see ad removal and the dislike count, and enable "Sponsor skipping" in the popup to test SponsorBlock segment skipping. All code is bundled; no data is collected.

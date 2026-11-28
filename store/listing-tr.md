@@ -1,110 +1,118 @@
 # AdZero — Mağaza sayfası (Türkçe)
 
-Her bloğu Chrome Web Store Geliştirici Paneli / Microsoft Partner Center'daki ilgili alana kopyala. Mağazada Türkçe sayfa "ek dil" olarak eklenir; varsayılan dil İngilizcedir (`listing-en.md`).
+Her bloğu Chrome Web Store Geliştirici Panosu / Microsoft Partner Center'daki ilgili alana kopyala.
 
 ---
 
-## Ad
+## Başlık (mağazada görünen ad)
 
 ```
-AdZero
+AdZero – YouTube ve Web için Reklam Engelleyici
 ```
 
-> Mağaza adı `manifest.json` içindeki `name` alanından gelir. Aramada daha kolay bulunmak istersen paketlemeden önce orada `AdZero – Ad Blocker for YouTube & the Web` gibi bir ad kullanabilirsin (en fazla 75 karakter).
+> Mağaza başlığı manifest'teki `name` alanından gelir (`__MSG_ext_name__` → `_locales/tr/messages.json`). Her dil için ayrı, o dilde en çok aranan ifadeyle yazıldı (ör. Almanca "Werbeblocker", İspanyolca "bloqueador de anuncios"). Araç çubuğunda kısa ad `AdZero` görünür (`short_name`). Değiştirmek için `tools/locales/<dil>.json` → `ext_name`, sonra `node tools/build-locales.mjs`.
 
-## Kısa açıklama (özet, en fazla 132 karakter)
+## Kısa açıklama (en fazla 132 karakter)
 
 ```
-Reklam ve takipçileri engeller, YouTube reklamlarını kaldırır, sponsorları atlar, çerez uyarılarını reddeder. Veri toplamaz.
+YouTube ve tüm siteler için ücretsiz reklam engelleyici. Reklam, takipçi ve çerez pencerelerini engeller, sponsorları atlar.
 ```
 
-(124 karakter.)
-
-> ⚠️ **Önemli:** Chrome Web Store kısa açıklamayı manifest'teki `description` alanından (`_locales/tr/messages.json` → `ext_desc`) alır ve 132 karakteri geçmesine izin vermez. Şu anki Türkçe metin **148 karakter**, Hintçe (`hi`) metin **134 karakter**. Yüklemeden önce `tools/locales/tr.json` ve `tools/locales/hi.json` içindeki `ext_desc` kısaltılıp `node tools/build-locales.mjs` çalıştırılmalı. Türkçe için yukarıdaki metin kullanılabilir.
+(124 karakter. Manifest'teki `ext_desc` ile aynı; mağaza bunu oradan alır.)
 
 ## Kategori
 
-- **Chrome Web Store:** Make Chrome Yours → **Privacy & Security** (Gizlilik ve Güvenlik)
-- **Edge Eklentileri:** **Productivity** (Verimlilik)
+- **Chrome Web Store:** Gizlilik ve Güvenlik (Privacy & Security)
+- **Edge Eklentileri:** Verimlilik (Productivity)
+
+## Görseller (bu sırayla yükle)
+
+| Sıra | Dosya | Neden bu sırada |
+|---|---|---|
+| 1 | `images/screenshot-1-youtube-tr.png` | En çok aranan özellik: YouTube reklamsız. Mağazada ilk görsel en çok tıklanan. |
+| 2 | `images/screenshot-2-popup-tr.png` | Her sitede reklam/takipçi engelleme ve sayaçlar |
+| 3 | `images/screenshot-3-cookies-tr.png` | Çerez pencerelerini reddetme (rakiplerin çoğunda yok) |
+| 4 | `images/screenshot-4-report-tr.png` | Aylık rapor |
+| 5 | `images/screenshot-5-options-tr.png` | Tema, 14 dil, odak modu |
+| Küçük tanıtım | `images/promo-small-440x280-tr.png` | Mağaza listelerinde görünen kart |
+| Büyük tanıtım | `images/promo-marquee-1400x560-tr.png` | Öne çıkarılırsa kullanılır |
+
+Görselleri yeniden üretmek için: `node tools/store-assets.mjs --lang tr`
 
 ---
 
 ## Ayrıntılı açıklama
 
 ```
-AdZero ile internet daha temiz, daha hızlı ve daha sakin. Reklamları ve seni siteden siteye izleyen takipçileri engeller, YouTube reklamlarını kaldırır ve YouTube'u daha keyifli yapan birkaç küçük özellik ekler — hesap yok, analiz yok, "Premium'a geç" pencereleri yok.
+AdZero, YouTube ve tüm siteler için ücretsiz, hafif bir reklam engelleyicidir. Reklamları, seni siteden siteye izleyen takipçileri ve çerez izin pencerelerini engeller; YouTube'da video reklamlarını gizler, sponsor kısımlarını atlar ve gizlenen dislike sayısını geri getirir. Hesap yok, veri toplama yok, "Premium'a geç" pencereleri yok.
 
-🛡️ REKLAM VE TAKİPÇİLER
-• Bilinen EasyList ve EasyPrivacy filtre listeleri ve AdZero'nun kendi kurallarıyla reklam ve takip isteklerini engeller
-• Reklam kutularını gizler, arkalarında kalan boşlukları kapatır
-• Google Analytics, Facebook Pixel, Yandex Metrica gibi analiz ve reklam takip scriptlerini durdurur (kapatılabilir)
-• Tarayıcının yerleşik, hızlı engelleme motorunu kullanır (Manifest V3); sayfalar daha hızlı açılır, daha az veri harcanır
+▶️ YOUTUBE REKLAM ENGELLEYİCİ
+• Video reklamları kendiliğinden sessize alınır, gizlenir ve atlanır
+• Ana sayfa, arama ve yan önerilerdeki reklam kartları kaldırılır; yerinde boş kutu kalmaz
+• "Reklam engelleyiciler yasak" uyarısı gizlenir
+• Sponsor atlama: YouTuber'ın video içine koyduğu sponsor kısımlarını, kendi tanıtımını ve "abone olmayı unutmayın" hatırlatmalarını atlar, "Geri al" düğmesiyle. SponsorBlock topluluk verisini kullanır, varsayılan olarak kapalıdır
+• Dislike sayısı: YouTube'un gizlediği beğenmeme sayısını gösterir (Return YouTube Dislike tahmini)
+• Odak modu: Shorts'u, yorumları, video sonu önerilerini ya da ana sayfa akışını gizle; sadece seçtiklerin
 
-▶️ YOUTUBE
-• YouTube'daki video reklamlarını ve reklam bantlarını kaldırır
-• Sponsor atlama: videoların içindeki sponsor kısımlarını, kendi ürün tanıtımlarını ve "abone olmayı unutmayın" hatırlatmalarını otomatik atlar — "Geri al" düğmesiyle. SponsorBlock topluluk verilerini kullanır. Varsayılan olarak kapalı, tek tıkla açılır
-• Dislike sayısı: YouTube'un gizlediği tahmini beğenmeme sayısını Return YouTube Dislike'tan alıp gösterir
-• Odak modu: Shorts'u, yorumları, video sonu önerilerini ya da tüm ana sayfa akışını gizle — sadece seçtiklerini
+🛡️ HER SİTEDE REKLAM VE TAKİPÇİ ENGELLEME
+• Milyonlarca kişinin kullandığı EasyList ve EasyPrivacy listeleri ve AdZero'nun kendi kuralları (Türkiye'de yaygın reklam ağları dahil)
+• Listeler haftada bir kendiliğinden güncellenir, eklenti güncellemesini beklemez
+• Reklam kutularını gizler, bıraktıkları boşlukları kapatır
+• Google Analytics, Facebook Pixel, Yandex Metrica gibi takip scriptlerini durdurur
+• Tarayıcının yerleşik, hızlı engelleme motorunu (Manifest V3) kullanır; sayfalar daha hızlı açılır, daha az internet harcar
 
-🍪 ÇEREZ UYARILARI
-• Desteklenen çerez onay pencerelerinde "Reddet"e otomatik basar ya da pencereyi gizler, doğrudan sayfaya geçersin
+🍪 ÇEREZ PENCERESİ ENGELLEYİCİ
+• OneTrust, Cookiebot, Didomi, Usercentrics gibi 40'tan fazla çerez izin sisteminde "Reddet"e kendiliğinden basar
+• Sadece "Kabul Et" sunan pencereleri hiçbir şeyi kabul etmeden gizler. AdZero senin adına asla izin vermez
 
 🎯 KONTROL SENDE
-• "Bu öğeyi gizle": sayfada seni rahatsız eden herhangi bir şeyi göster, kalıcı olarak kaybolsun
-• AdZero'yu bir sitede tek tıkla durdur — kalıcı olarak ya da belirli bir süre için
-• Menüde canlı sayaçlar: bugün, bu sayfada, toplamda engellenenler ve reklam izlemeden kazandığın süre
-• Paylaşılabilir özetli aylık rapor
-• Koyu, açık ya da sistem teması ve dört vurgu rengi
-• 14 dil: English, Türkçe, Español, Português, Français, Deutsch, Italiano, Русский, العربية, हिन्दी, Bahasa Indonesia, 日本語, 한국어, 简体中文
+• "Öğe gizle": sayfada seni rahatsız eden herhangi bir şeye tıkla, kalıcı olarak kaybolsun
+• Bir sitede 1 saat ya da her zaman durdur; bir site bozuk görünürse "Site bozuk mu?" ile tek tıkla çöz
+• Menüde canlı sayaçlar: bugün, bu sayfada ve toplam engellenen, reklam izlemekten kurtulduğun süre
+• Paylaşılabilir aylık rapor
+• Koyu, açık ya da sistem teması; dört vurgu rengi
+• Ayarları dışa/içe aktar ya da Chrome hesabınla senkronla
+• 14 dilde: Türkçe, English, Español, Português, Français, Deutsch, Italiano, Русский, العربية, हिन्दी, Bahasa Indonesia, 日本語, 한국어, 简体中文
 
 🔒 ÖNCE GİZLİLİK
-• AdZero hiçbir kişisel veri toplamaz. Hesap yok, analiz yok, telemetri yok
-• Ayarların ve sayaçların sadece tarayıcında, kendi cihazında tutulur
-• Reklam şirketlerinden para alıp "izin verilen reklam" göstermeyiz
-• Sponsor kısımlarını almak için SponsorBlock'a video kimliği değil, sadece 4 karakterlik bir özet ön eki gönderilir
+• AdZero hiçbir kişisel veri toplamaz: hesap yok, analiz yok, telemetri yok
+• Ayarların ve sayaçların sadece senin tarayıcında, senin cihazında tutulur
+• Reklam şirketlerinden para alıp "kabul edilebilir reklam" göstermeyiz
+• Sponsor verisi için SponsorBlock'a videonun kimliği değil, sadece 4 karakterlik bir özet öneki gönderilir
+
+❓ SIK SORULANLAR
+YouTube reklamlarını nasıl engellerim?
+AdZero'yu kur, başka bir şey yapmana gerek yok. YouTube'da video reklamları kendiliğinden gizlenir ve atlanır.
+
+Bazı videolar neden yine birkaç saniye bekliyor?
+YouTube artık reklam süresini kendi sunucusunda zorunlu tutuyor: reklam atlanınca videoyu bir süre bekletebiliyor. Bu sırada AdZero reklamı gösterip sesini çaldırmak yerine "Reklam gizlendi" perdesi gösterir. Reklamı olmayan videolar normal hızda açılır.
+
+Edge'de çalışır mı?
+Evet. Chrome, Edge, Brave, Opera gibi Chromium tabanlı tarayıcılarda çalışır.
+
+Ücretsiz mi?
+Evet, tamamen ücretsiz. Beğenirsen menüden geliştiriciye kahve ısmarlayabilirsin ☕
+
+Bir site bozulursa ne yapmalıyım?
+Menüde "Site bozuk mu?"ya bas: AdZero o sitede 1 saat durur ve sayfa yenilenir.
 
 ℹ️ BİLMENDE FAYDA VAR
-• YouTube reklam sistemini sık değiştirir. Bir reklam arada kaçarsa genelde kısa sürede bir güncelleme düzeltir
+• YouTube reklam sistemini sık değiştirir; bir reklam geçerse genellikle kısa sürede bir güncelleme düzeltir
 • Dislike sayıları Return YouTube Dislike projesinin tahminleridir
 • "Kazanılan süre" tahminidir (YouTube reklamı başına yaklaşık 15 saniye + atlanan sponsor süresi)
-• Sponsor verileri © SponsorBlock katkıcıları, CC BY-NC-SA 4.0 lisanslı. Filtre listeleri EasyList yazarlarına aittir (easylist.to)
-
-AdZero ücretsizdir. Beğendiysen menüden geliştiriciye bir kahve ısmarlayabilirsin ☕
+• Sponsor verisi © SponsorBlock katkıcıları, CC BY-NC-SA 4.0. Filtre listeleri EasyList yazarlarına aittir (easylist.to, GPLv3 / CC BY-SA 3.0)
+• YouTube, Google LLC'nin ticari markasıdır. AdZero, YouTube ya da Google ile bağlantılı değildir ve onlar tarafından onaylanmamıştır.
 ```
 
 ---
 
-## Gizlilik sekmesi
+## Gizlilik sekmesi ve izin gerekçeleri
 
-> Chrome Web Store'un Gizlilik sekmesi (tek amaç, izin gerekçeleri) **İngilizce** doldurulmalı; inceleme ekibi İngilizce okur. Metinler `listing-en.md` içinde. Aşağıdaki Türkçe karşılıklar sadece ne yazdığını anlaman için.
-
-### Tek amaç (Single purpose)
-
-AdZero'nun tek bir amacı var: web sayfalarındaki istenmeyen içeriği — reklamları, takipçileri ve benzeri kalabalığı — kaldırıp sayfaları daha temiz, hızlı ve gizli hale getirmek. YouTube özellikleri (reklam kaldırma, video içi sponsorları atlama, gizlenen dislike sayısını gösterme, dikkat dağıtan bölümleri gizleme) ve çerez uyarılarını otomatik reddetme de bu aynı amaca, ziyaret edilen sayfaları temizlemeye hizmet eder.
-
-### İzin gerekçeleri
-
-| İzin | Gerekçe (özet) |
-|---|---|
-| `declarativeNetRequest` | Reklam ve takip sunucularına giden istekleri tarayıcının yerleşik motoruyla, paketle gelen kural setleriyle (EasyList, EasyPrivacy, AdZero kuralları) engellemek; kullanıcının seçtiği sitelerde durdurmak için dinamik kurallar. Eklentinin ana işi. |
-| `declarativeNetRequestFeedback` | Sadece AdZero'nun kendi kurallarından hangilerinin eşleştiğini okuyup menüde ve rozette kaç reklam/takipçi engellendiğini göstermek. Sadece sayılar, yerelde tutulur. |
-| `storage` | Ayarlar, durdurulan siteler, öğe seçiciyle gizlenen öğeler ve sayaçlar. Hepsi cihazda kalır. |
-| `scripting` | YouTube reklam kaldırma scriptini (paketin içinden) sadece gerektiğinde sayfaya kaydetmek ve kullanıcı başlatınca "Bu öğeyi gizle" seçicisini açık sekmeye eklemek. Uzaktan kod yok. |
-| `alarms` | Sayaçları dakikada bir güncellemek ve süreli durdurma bitince korumayı geri açmak. |
-| Site izni (`<all_urls>`) | Reklam, takipçi ve çerez uyarıları neredeyse her sitede var; reklam kutularını gizlemek, çerez uyarılarını reddetmek ve kullanıcının gizleme kurallarını uygulamak için her sitede çalışmak gerekir. Ayrıca iki isteğe bağlı API'ye (sponsor.ajay.app, returnyoutubedislikeapi.com) bağlanmak için. Sayfa içeriği toplanmaz, gönderilmez. |
-
-### Uzaktan kod
-
-"No, I am not using remote code." (Tüm JavaScript paketin içinde; filtre listeleri ve API cevapları sadece veri.)
-
-### Veri kullanımı
-
-Hiçbir kutuyu işaretleme (geliştiriciye veri gitmiyor). Üç taahhüdün üçünü de işaretle. Ayrıntı `PUBLISHING.md` içinde.
+İnceleme ekibi bu alanları İngilizce okur. `listing-en.md` içindeki **Privacy tab** bölümünü olduğu gibi kullan.
 
 ---
 
-## Edge Eklentileri için ekler
+## Edge Eklentileri ek alanlar
 
-- **Arama terimleri** (en fazla 7):
-  `reklam engelleyici`, `youtube reklam engelleme`, `sponsorblock`, `takipçi engelleme`, `çerez uyarısı`, `dislike`, `gizlilik`
-- **Sertifikasyon notu:** İngilizce metni `listing-en.md` içinden kullan.
+- **Arama terimleri** (en fazla 7, her biri ≤ 30 karakter, toplam 21 kelime):
+  `reklam engelleyici`, `youtube reklam engelleyici`, `adblock`, `çerez engelleyici`, `sponsor atlama`, `dislike gösterme`, `takipçi engelleme`

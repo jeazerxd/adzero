@@ -1,5 +1,6 @@
 {
-  "ext_desc": "Web rápida y sin anuncios. Bloquea anuncios y rastreadores, quita los de YouTube, salta patrocinios y muestra los \"No me gusta\".",
+  "ext_name": "AdZero – Bloqueador de anuncios web y YouTube",
+  "ext_desc": "Bloqueador de anuncios gratis para YouTube y todas las webs. Bloquea anuncios, rastreadores y avisos de cookies y salta patrocinios.",
   "status_on": "Protección activada",
   "status_off": "Protección desactivada",
   "protection": "Protección",

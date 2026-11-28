@@ -1,5 +1,8 @@
 {
+  "ext_name": {
+    "message": "AdZero – Blocco pubblicità per YouTube e Web"
+  },
   "ext_desc": {
-    "message": "Web pulito e veloce, senza pubblicità. Blocca annunci e tracker, anche su YouTube, salta gli sponsor e mostra i Non mi piace."
+    "message": "Blocco pubblicità gratuito per YouTube e tutti i siti. Blocca annunci, tracker e banner dei cookie e salta gli sponsor."
   }
 }

@@ -1,5 +1,6 @@
 {
-  "ext_desc": "Schnell und werbefrei surfen. Blockiert Werbung und Tracker, entfernt YouTube-Werbung, überspringt Sponsoren, zeigt Dislikes.",
+  "ext_name": "AdZero – Werbeblocker für YouTube & Web",
+  "ext_desc": "Kostenloser Werbeblocker für YouTube und alle Websites. Blockiert Werbung, Tracker und Cookie-Banner und überspringt Sponsoren.",
   "status_on": "Schutz aktiv",
   "status_off": "Schutz aus",
   "protection": "Schutz",

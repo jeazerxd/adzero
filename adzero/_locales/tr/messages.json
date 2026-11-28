@@ -1,5 +1,8 @@
 {
+  "ext_name": {
+    "message": "AdZero – YouTube ve Web için Reklam Engelleyici"
+  },
   "ext_desc": {
-    "message": "Reklamsız, hızlı internet. Reklam ve takipçileri engeller, YouTube reklamlarını kaldırır, sponsorları atlar, dislike gösterir."
+    "message": "YouTube ve tüm siteler için ücretsiz reklam engelleyici. Reklam, takipçi ve çerez pencerelerini engeller, sponsorları atlar."
   }
 }

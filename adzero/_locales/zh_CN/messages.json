@@ -1,5 +1,8 @@
 {
+  "ext_name": {
+    "message": "AdZero – YouTube 和网页广告拦截"
+  },
   "ext_desc": {
-    "message": "无广告、快速、清爽的网页体验。拦截广告和跟踪器，去除 YouTube 广告，跳过赞助片段，显示“不喜欢”数。"
+    "message": "免费的 YouTube 和全网广告拦截工具。拦截广告、跟踪器和 Cookie 弹窗，跳过赞助片段，显示“不喜欢”数，不收集任何数据。"
   }
 }
