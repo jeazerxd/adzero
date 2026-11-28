@@ -1,0 +1,58 @@
+AdZero, YouTube ve tüm siteler için ücretsiz, hafif bir reklam engelleyicidir. Reklamları, seni siteden siteye izleyen takipçileri ve çerez izin pencerelerini engeller; YouTube'da video reklamlarını gizler, sponsor kısımlarını atlar ve gizlenen dislike sayısını geri getirir. Hesap yok, veri toplama yok, "Premium'a geç" pencereleri yok.
+
+▶️ YOUTUBE REKLAM ENGELLEYİCİ
+• Video reklamları kendiliğinden sessize alınır, gizlenir ve atlanır
+• Ana sayfa, arama ve yan önerilerdeki reklam kartları kaldırılır; yerinde boş kutu kalmaz
+• "Reklam engelleyiciler yasak" uyarısı gizlenir
+• Sponsor atlama: YouTuber'ın video içine koyduğu sponsor kısımlarını, kendi tanıtımını ve "abone olmayı unutmayın" hatırlatmalarını atlar, "Geri al" düğmesiyle. SponsorBlock topluluk verisini kullanır, varsayılan olarak kapalıdır
+• Dislike sayısı: YouTube'un gizlediği beğenmeme sayısını gösterir (Return YouTube Dislike tahmini)
+• Odak modu: Shorts'u, yorumları, video sonu önerilerini ya da ana sayfa akışını gizle; sadece seçtiklerin
+
+🛡️ HER SİTEDE REKLAM VE TAKİPÇİ ENGELLEME
+• Milyonlarca kişinin kullandığı EasyList ve EasyPrivacy listeleri ve AdZero'nun kendi kuralları (Türkiye'de yaygın reklam ağları dahil)
+• Listeler haftada bir kendiliğinden güncellenir, eklenti güncellemesini beklemez
+• Reklam kutularını gizler, bıraktıkları boşlukları kapatır
+• Google Analytics, Facebook Pixel, Yandex Metrica gibi takip scriptlerini durdurur
+• Tarayıcının yerleşik, hızlı engelleme motorunu (Manifest V3) kullanır; sayfalar daha hızlı açılır, daha az internet harcar
+
+🍪 ÇEREZ PENCERESİ ENGELLEYİCİ
+• OneTrust, Cookiebot, Didomi, Usercentrics gibi 40'tan fazla çerez izin sisteminde "Reddet"e kendiliğinden basar
+• Sadece "Kabul Et" sunan pencereleri hiçbir şeyi kabul etmeden gizler. AdZero senin adına asla izin vermez
+
+🎯 KONTROL SENDE
+• "Öğe gizle": sayfada seni rahatsız eden herhangi bir şeye tıkla, kalıcı olarak kaybolsun
+• Bir sitede 1 saat ya da her zaman durdur; bir site bozuk görünürse "Site bozuk mu?" ile tek tıkla çöz
+• Menüde canlı sayaçlar: bugün, bu sayfada ve toplam engellenen, reklam izlemekten kurtulduğun süre
+• Paylaşılabilir aylık rapor
+• Koyu, açık ya da sistem teması; dört vurgu rengi
+• Ayarları dışa/içe aktar ya da Chrome hesabınla senkronla
+• 14 dilde: Türkçe, English, Español, Português, Français, Deutsch, Italiano, Русский, العربية, हिन्दी, Bahasa Indonesia, 日本語, 한국어, 简体中文
+
+🔒 ÖNCE GİZLİLİK
+• AdZero hiçbir kişisel veri toplamaz: hesap yok, analiz yok, telemetri yok
+• Ayarların ve sayaçların sadece senin tarayıcında, senin cihazında tutulur
+• Reklam şirketlerinden para alıp "kabul edilebilir reklam" göstermeyiz
+• Sponsor verisi için SponsorBlock'a videonun kimliği değil, sadece 4 karakterlik bir özet öneki gönderilir
+
+❓ SIK SORULANLAR
+YouTube reklamlarını nasıl engellerim?
+AdZero'yu kur, başka bir şey yapmana gerek yok. YouTube'da video reklamları kendiliğinden gizlenir ve atlanır.
+
+Bazı videolar neden yine birkaç saniye bekliyor?
+YouTube artık reklam süresini kendi sunucusunda zorunlu tutuyor: reklam atlanınca videoyu bir süre bekletebiliyor. Bu sırada AdZero reklamı gösterip sesini çaldırmak yerine "Reklam gizlendi" perdesi gösterir. Reklamı olmayan videolar normal hızda açılır.
+
+Edge'de çalışır mı?
+Evet. Chrome, Edge, Brave, Opera gibi Chromium tabanlı tarayıcılarda çalışır.
+
+Ücretsiz mi?
+Evet, tamamen ücretsiz. Beğenirsen menüden geliştiriciye kahve ısmarlayabilirsin ☕
+
+Bir site bozulursa ne yapmalıyım?
+Menüde "Site bozuk mu?"ya bas: AdZero o sitede 1 saat durur ve sayfa yenilenir.
+
+ℹ️ BİLMENDE FAYDA VAR
+• YouTube reklam sistemini sık değiştirir; bir reklam geçerse genellikle kısa sürede bir güncelleme düzeltir
+• Dislike sayıları Return YouTube Dislike projesinin tahminleridir
+• "Kazanılan süre" tahminidir (YouTube reklamı başına yaklaşık 15 saniye + atlanan sponsor süresi)
+• Sponsor verisi © SponsorBlock katkıcıları, CC BY-NC-SA 4.0. Filtre listeleri EasyList yazarlarına aittir (easylist.to, GPLv3 / CC BY-SA 3.0)
+• YouTube, Google LLC'nin ticari markasıdır. AdZero, YouTube ya da Google ile bağlantılı değildir ve onlar tarafından onaylanmamıştır.

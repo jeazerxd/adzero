@@ -1,0 +1,58 @@
+AdZero is a free, lightweight ad blocker for YouTube and every website. It blocks ads, the trackers that follow you from site to site and cookie consent pop-ups; on YouTube it hides video ads, skips sponsor segments and brings back the hidden dislike count. No account, no data collection, no "Go Premium" pop-ups.
+
+▶️ YOUTUBE AD BLOCKER
+• Video ads are muted, hidden and skipped automatically
+• Ad cards on the home page, in search and in recommendations are removed — no empty gaps left behind
+• Hides the "Ad blockers are not allowed on YouTube" warning
+• Sponsor skipping: skips sponsor segments, self-promotion and "don't forget to subscribe" reminders inside videos, with an "Undo" button. Uses SponsorBlock community data. Off by default
+• Dislike count: shows the dislike count YouTube hides (estimate from Return YouTube Dislike)
+• Focus mode: hide Shorts, comments, end-screen suggestions or the whole home feed — only what you choose
+
+🛡️ AD & TRACKER BLOCKING ON EVERY SITE
+• Uses the EasyList and EasyPrivacy filter lists trusted by millions, plus AdZero's own rules
+• Filter lists update themselves weekly, without waiting for an extension update
+• Hides ad boxes and closes the empty gaps they leave
+• Stops tracking scripts such as Google Analytics, Facebook Pixel and Yandex Metrica
+• Built on the browser's fast, native blocking engine (Manifest V3): pages load quicker and use less data
+
+🍪 COOKIE POP-UP BLOCKER
+• Automatically clicks "Reject" on more than 40 consent tools, including OneTrust, Cookiebot, Didomi and Usercentrics
+• Banners that only offer "Accept" are hidden without accepting anything. AdZero never consents on your behalf
+
+🎯 YOU'RE IN CONTROL
+• "Hide an element": click anything annoying on a page and make it disappear for good
+• Pause AdZero on a site for 1 hour or always; if a site looks broken, fix it in one click with "Site broken?"
+• Live counters: blocked today, on this page and in total, plus the time you didn't spend watching ads
+• Shareable monthly report
+• Dark, light or system theme with four accent colors
+• Export/import your settings or sync them with your Chrome account
+• 14 languages: English, Türkçe, Español, Português, Français, Deutsch, Italiano, Русский, العربية, हिन्दी, Bahasa Indonesia, 日本語, 한국어, 简体中文
+
+🔒 PRIVACY FIRST
+• AdZero collects no personal data: no accounts, no analytics, no telemetry
+• Settings and counters stay in your browser, on your device
+• We never take money from ad companies to show "acceptable ads"
+• For sponsor segments, only a 4-character hash prefix is sent to SponsorBlock — never the video ID
+
+❓ FAQ
+How do I block YouTube ads?
+Install AdZero — that's it. Video ads on YouTube are hidden and skipped automatically.
+
+Why do some videos still wait a few seconds?
+YouTube now enforces the ad length on its own servers and may hold a video for a while when an ad is skipped. During that time AdZero shows an "Ad hidden" screen instead of playing the ad and its sound. Videos without ads open at normal speed.
+
+Does it work in Edge, Brave or Opera?
+Yes — it works in Chrome and other Chromium-based browsers.
+
+Is it free?
+Yes, completely. If you like it, you can buy the developer a coffee from the menu ☕
+
+What if a site breaks?
+Click "Site broken?" in the menu: AdZero pauses on that site for an hour and reloads the page.
+
+ℹ️ GOOD TO KNOW
+• YouTube changes its ad system often; if an ad gets through, an update usually fixes it soon
+• Dislike counts are estimates from the Return YouTube Dislike project
+• "Time saved" is an estimate (about 15 seconds per YouTube ad plus skipped sponsor time)
+• Sponsor data © SponsorBlock contributors, CC BY-NC-SA 4.0. Filter lists by the EasyList authors (easylist.to, GPLv3 / CC BY-SA 3.0)
+• YouTube is a trademark of Google LLC. AdZero is not affiliated with or endorsed by YouTube or Google.
