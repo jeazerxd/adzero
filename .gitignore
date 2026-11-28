@@ -8,3 +8,6 @@ node_modules/
 
 # Mağaza yükleme klasörleri (tools/store-folders.mjs üretir)
 store/yukleme/
+
+# GitHub Pages için ayrı depo (gizlilik sayfası)
+site/
