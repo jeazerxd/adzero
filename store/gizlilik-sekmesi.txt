@@ -63,6 +63,7 @@ VERİ KULLANIMI (onay kutuları)
 ==================================================================
 GİZLİLİK POLİTİKASI URL'Sİ
 ==================================================================
-store/privacy-policy.html dosyasını internete koyduğun adres.
-(Önce içindeki 4 e-posta yer tutucusunu doldur.)
-Örnek: https://<github-kullanici-adin>.github.io/adzero/privacy-policy.html
+https://jeazerxd.github.io/adzero/privacy-policy.html
+
+(Sayfa GitHub'da jeazerxd/adzero deposunda; projedeki site/ klasöründen gönderiliyor.
+ Politika değişirse: store/privacy-policy.html → site/ içine kopyala → git commit + push.)
