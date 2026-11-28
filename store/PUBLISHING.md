@@ -10,6 +10,7 @@ Bu klasörde mağaza için gereken her şey var:
 | `images/` | Ekran görüntüleri, tanıtım kareleri, logolar |
 | `../tools/package.mjs` | Mağazaya yüklenecek zip'i üretir |
 | `../tools/store-assets.mjs` | `images/` içindeki görselleri yeniden üretir |
+| `../tools/store-folders.mjs` | `yukleme/` klasörünü hazırlar: her dil için ayrı klasör (açıklama + görseller + NEREYE-NE.txt), zip ve ortak simgeler |
 
 ---
 

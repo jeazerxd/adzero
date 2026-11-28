@@ -5,3 +5,6 @@ _metadata/
 dist/
 tools/lists/
 node_modules/
+
+# Mağaza yükleme klasörleri (tools/store-folders.mjs üretir)
+store/yukleme/
