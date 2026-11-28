@@ -5,7 +5,10 @@
   "protection": "Schutz",
   "today_blocked": "Heute blockiert",
   "time_saved_line": "≈ {time} Werbung, die du nicht sehen musstest",
-  "today_trackers": { "one": "{n} Tracker konnte dir nicht folgen", "other": "{n} Tracker konnten dir nicht folgen" },
+  "today_trackers": {
+    "one": "{n} Tracker konnte dir nicht folgen",
+    "other": "{n} Tracker konnten dir nicht folgen"
+  },
   "today_empty": "Füllt sich, während du surfst",
   "this_page": "Diese Seite",
   "page_unsupported": "Läuft nicht auf Browserseiten",
@@ -14,11 +17,26 @@
   "btn_pause_site": "Auf dieser Website pausieren",
   "btn_resume_site": "Auf dieser Website fortsetzen",
   "page_clean": "Diese Seite ist sauber: keine Werbung, keine Tracker",
-  "unit_ads": { "one": "Anzeige", "other": "Anzeigen" },
-  "unit_trackers": { "one": "Tracker", "other": "Tracker" },
-  "unit_boxes": { "one": "Werbefläche ausgeblendet", "other": "Werbeflächen ausgeblendet" },
-  "unit_yt_ads": { "one": "YouTube-Anzeige", "other": "YouTube-Anzeigen" },
-  "unit_sponsors": { "one": "Sponsor-Abschnitt", "other": "Sponsor-Abschnitte" },
+  "unit_ads": {
+    "one": "Anzeige",
+    "other": "Anzeigen"
+  },
+  "unit_trackers": {
+    "one": "Tracker",
+    "other": "Tracker"
+  },
+  "unit_boxes": {
+    "one": "Werbefläche ausgeblendet",
+    "other": "Werbeflächen ausgeblendet"
+  },
+  "unit_yt_ads": {
+    "one": "YouTube-Anzeige",
+    "other": "YouTube-Anzeigen"
+  },
+  "unit_sponsors": {
+    "one": "Sponsor-Abschnitt",
+    "other": "Sponsor-Abschnitte"
+  },
   "stat_time_saved": "Zeit gespart",
   "extra_sponsor": "Sponsoren überspringen",
   "extra_sponsor_desc": "Sponsoren in YouTube-Videos",
@@ -33,7 +51,6 @@
   "time_s": "{n} s",
   "time_m": "{n} min",
   "time_hm": "{h} h {m} min",
-
   "opt_title": "AdZero-Einstellungen",
   "opt_version": "Version {v}",
   "sec_protection": "Schutz",
@@ -88,7 +105,6 @@
   "reset_confirm": "Alle Zähler und Monatsberichte löschen? Das kann nicht rückgängig gemacht werden.",
   "toast_reset": "Statistiken zurückgesetzt",
   "toast_saved": "Gespeichert ✓",
-
   "report_title": "AdZero-Monatsbericht",
   "prev_month": "Vorheriger Monat",
   "next_month": "Nächster Monat",
@@ -98,19 +114,87 @@
   "report_no_saved": "Noch keine Zeit gespart",
   "delta_more": "{n} % mehr als letzten Monat",
   "delta_less": "{n} % weniger als letzten Monat",
-  "fact_movies": { "one": "Das ist ungefähr {n} Film 🎬", "other": "Das sind ungefähr {n} Filme 🎬" },
-  "fact_episodes": { "one": "Das ist ungefähr {n} Serienfolge 📺", "other": "Das sind ungefähr {n} Serienfolgen 📺" },
-  "fact_songs": { "one": "Das reicht für {n} Song 🎵", "other": "Das reicht für {n} Songs 🎵" },
-  "fact_trackers": { "one": "{n}-mal hat ein Skript versucht, dich zu tracken, und wurde gestoppt 👁️‍🗨️", "other": "{n}-mal hat ein Skript versucht, dich zu tracken, und wurde gestoppt 👁️‍🗨️" },
-  "fact_sponsors": { "one": "{n} Sponsor-Abschnitt übersprungen, insgesamt {time} ⏭️", "other": "{n} Sponsor-Abschnitte übersprungen, insgesamt {time} ⏭️" },
+  "fact_movies": {
+    "one": "Das ist ungefähr {n} Film 🎬",
+    "other": "Das sind ungefähr {n} Filme 🎬"
+  },
+  "fact_episodes": {
+    "one": "Das ist ungefähr {n} Serienfolge 📺",
+    "other": "Das sind ungefähr {n} Serienfolgen 📺"
+  },
+  "fact_songs": {
+    "one": "Das reicht für {n} Song 🎵",
+    "other": "Das reicht für {n} Songs 🎵"
+  },
+  "fact_trackers": {
+    "one": "{n}-mal hat ein Skript versucht, dich zu tracken, und wurde gestoppt 👁️‍🗨️",
+    "other": "{n}-mal hat ein Skript versucht, dich zu tracken, und wurde gestoppt 👁️‍🗨️"
+  },
+  "fact_sponsors": {
+    "one": "{n} Sponsor-Abschnitt übersprungen, insgesamt {time} ⏭️",
+    "other": "{n} Sponsor-Abschnitte übersprungen, insgesamt {time} ⏭️"
+  },
   "btn_copy": "Zum Teilen kopieren",
   "copied": "Kopiert ✓",
   "report_empty": "Für diesen Monat gibt es noch keine Daten. Der Bericht füllt sich, während du surfst.",
   "share_text": "🛡️ Mit AdZero habe ich im {month} {n} Anzeigen und Tracker blockiert",
   "share_saved": " und mir ≈ {time} Werbung erspart!",
-
   "yt_skipped": "{cat} übersprungen · {n} s",
   "yt_undo": "Rückgängig",
   "yt_dislike_title": "„Mag ich nicht“-Anzahl: Schätzung von Return YouTube Dislike",
-  "yt_home_hidden": "AdZero-Fokusmodus: Der Startseiten-Feed ist ausgeblendet. Suche oben nach dem Video, das du willst."
+  "yt_home_hidden": "AdZero-Fokusmodus: Der Startseiten-Feed ist ausgeblendet. Suche oben nach dem Video, das du willst.",
+  "btn_pause_menu": "Pausieren ▾",
+  "pause_1h": "1 Stunde pausieren",
+  "pause_forever": "Auf dieser Website immer pausieren",
+  "page_paused_until": "Pausiert bis {time}",
+  "btn_picker": "🎯 Element ausblenden",
+  "btn_broken": "🛠 Website kaputt?",
+  "unit_cookies": {
+    "one": "Cookie-Banner abgelehnt",
+    "other": "Cookie-Banner abgelehnt"
+  },
+  "picker_hint": "Klicke auf das Element, das du ausblenden willst · Esc zum Abbrechen",
+  "picker_selected": "Ausgewählt: {name}",
+  "picker_wider": "Größer",
+  "picker_narrower": "Kleiner",
+  "picker_hide": "Ausblenden",
+  "picker_cancel": "Abbrechen",
+  "picker_saved": "Auf dieser Website ausgeblendet ✓",
+  "cookies_title": "Cookie-Banner ablehnen",
+  "cookies_desc": "Klickt bei Cookie-Einwilligungsfenstern automatisch auf „Ablehnen“. Bietet eine Website nur „Akzeptieren“ an, wird das Banner einfach ausgeblendet — es wird nichts akzeptiert.",
+  "sec_lists": "Filterlisten",
+  "lists_desc": "EasyList und EasyPrivacy, genutzt von Millionen Menschen. Sie aktualisieren sich einmal pro Woche von selbst.",
+  "lists_updated": "Zuletzt aktualisiert: {date}",
+  "lists_builtin": "Mit der Erweiterung gelieferte Version",
+  "btn_update_lists": "Jetzt aktualisieren",
+  "lists_updating": "Wird aktualisiert…",
+  "lists_done": "Aktualisiert: {n} Regeln",
+  "lists_failed": "Aktualisierung fehlgeschlagen. Prüfe deine Internetverbindung.",
+  "sec_custom": "Von dir ausgeblendete Elemente",
+  "custom_empty": "Noch nichts. Nutze „🎯 Element ausblenden“ im Menü, um welche hinzuzufügen.",
+  "custom_count": {
+    "one": "{n} Element",
+    "other": "{n} Elemente"
+  },
+  "btn_remove": "Entfernen",
+  "paused_until": "bis {time}",
+  "sec_backup": "Sicherung & Synchronisierung",
+  "sync_title": "Mit meinem Chrome-Konto synchronisieren",
+  "sync_desc": "Deine Einstellungen begleiten dich auf andere Computer, die mit demselben Chrome-Konto angemeldet sind (Zähler werden nicht synchronisiert).",
+  "btn_export": "Einstellungen exportieren",
+  "btn_import": "Importieren",
+  "toast_imported": "Einstellungen importiert",
+  "toast_import_failed": "Diese Datei konnte nicht gelesen werden",
+  "fact_cookies": {
+    "one": "{n} Cookie-Banner abgelehnt 🍪",
+    "other": "{n} Cookie-Banner abgelehnt 🍪"
+  },
+  "about_lists": "Filterlisten für Werbung und Tracker: {el} und {ep} (GPLv3 / CC BY-SA 3.0).",
+  "welcome_title": "AdZero ist installiert 🎉",
+  "welcome_sub": "Werbung, Tracker und YouTube-Werbung werden jetzt blockiert. Zwei kurze Schritte:",
+  "welcome_pin_title": "1. Symbol anheften",
+  "welcome_pin_desc": "Klicke oben rechts im Browser auf das Puzzle-Symbol 🧩 und dann auf die Stecknadel 📌 neben AdZero.",
+  "welcome_choose": "2. Schalte ein, was du magst",
+  "welcome_done": "Los geht's",
+  "welcome_later": "Du kannst alles später unter ⚙️ Einstellungen ändern."
 }

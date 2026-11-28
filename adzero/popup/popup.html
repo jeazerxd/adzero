@@ -31,9 +31,19 @@
         <b id="site"></b>
         <small id="siteState"></small>
       </div>
-      <button id="siteBtn" type="button"></button>
+      <div class="pause">
+        <button id="siteBtn" type="button" aria-haspopup="menu"></button>
+        <div id="pauseMenu" class="menu" role="menu" hidden>
+          <button type="button" role="menuitem" data-pause="hour" data-i18n="pause_1h"></button>
+          <button type="button" role="menuitem" data-pause="forever" data-i18n="pause_forever"></button>
+        </div>
+      </div>
     </div>
     <div id="pageStats" class="chips"></div>
+    <div class="tools">
+      <button type="button" id="picker" data-i18n="btn_picker"></button>
+      <button type="button" id="broken" data-i18n="btn_broken"></button>
+    </div>
   </section>
 
   <section class="stats">
@@ -44,14 +54,14 @@
   </section>
 
   <section class="extras">
-    <div class="row">
-      <span><b data-i18n="extra_sponsor"></b><small data-i18n="extra_sponsor_desc"></small></span>
-      <label class="switch sm"><input type="checkbox" id="sponsor" data-i18n-aria="extra_sponsor"><span></span></label>
-    </div>
-    <div class="row">
-      <span><b data-i18n="extra_dislikes"></b><small data-i18n="extra_dislikes_desc"></small></span>
-      <label class="switch sm"><input type="checkbox" id="dislikes" data-i18n-aria="extra_dislikes"><span></span></label>
-    </div>
+    <label class="mini">
+      <span data-i18n="extra_sponsor"></span>
+      <span class="switch sm"><input type="checkbox" id="sponsor" data-i18n-aria="extra_sponsor"><span></span></span>
+    </label>
+    <label class="mini">
+      <span data-i18n="extra_dislikes"></span>
+      <span class="switch sm"><input type="checkbox" id="dislikes" data-i18n-aria="extra_dislikes"><span></span></span>
+    </label>
   </section>
 
   <footer id="reloadBar" class="reload" hidden>

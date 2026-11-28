@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AdZero</title>
+  <link rel="stylesheet" href="../shared/theme.css">
+  <link rel="stylesheet" href="welcome.css">
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <img src="../icons/icon128.png" alt="" class="logo">
+      <h1 data-i18n="welcome_title"></h1>
+      <p data-i18n="welcome_sub"></p>
+      <label class="lang">
+        <span data-i18n="language"></span>
+        <select id="lang"></select>
+      </label>
+    </header>
+
+    <section class="card">
+      <h2 data-i18n="welcome_pin_title"></h2>
+      <p class="muted" data-i18n="welcome_pin_desc"></p>
+      <div class="pin-demo" aria-hidden="true">
+        <span class="bar">
+          <span class="puzzle">🧩</span>
+          <span class="item"><img src="../icons/icon16.png" alt=""> AdZero <span class="pin">📌</span></span>
+        </span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="welcome_choose"></h2>
+      <div class="row">
+        <div><b data-i18n="cookies_title"></b><small data-i18n="cookies_desc"></small></div>
+        <label class="switch"><input type="checkbox" id="cookies" data-i18n-aria="cookies_title"><span></span></label>
+      </div>
+      <div class="row">
+        <div><b data-i18n="sponsor_title"></b><small data-i18n="sponsor_desc"></small></div>
+        <label class="switch"><input type="checkbox" id="sponsor" data-i18n-aria="sponsor_title"><span></span></label>
+      </div>
+      <div class="row">
+        <div><b data-i18n="dislikes_title"></b><small data-i18n="dislikes_desc"></small></div>
+        <label class="switch"><input type="checkbox" id="dislikes" data-i18n-aria="dislikes_title"><span></span></label>
+      </div>
+      <div class="row">
+        <div><b data-i18n="focus_shorts"></b><small data-i18n="focus_shorts_desc"></small></div>
+        <label class="switch"><input type="checkbox" id="hideShorts" data-i18n-aria="focus_shorts"><span></span></label>
+      </div>
+    </section>
+
+    <footer class="done">
+      <button type="button" id="done" class="primary" data-i18n="welcome_done"></button>
+      <p class="muted" data-i18n="welcome_later"></p>
+    </footer>
+  </main>
+
+  <script src="../shared/locales.js"></script>
+  <script src="../shared/i18n.js"></script>
+  <script src="../shared/common.js"></script>
+  <script src="welcome.js"></script>
+</body>
+</html>

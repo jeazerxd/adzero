@@ -1,4 +1,4 @@
-# AdZero 1.1
+# AdZero 1.3
 
 Reklamsız, hızlı ve temiz internet. Chrome ve Edge (Manifest V3) için.
 
@@ -15,51 +15,53 @@ Güncellemeden sonra: `chrome://extensions` → AdZero kartındaki **↻** → t
 
 | Özellik | Varsayılan | Nerede |
 |---|---|---|
-| Reklam engelleme (44 reklam sunucusu + reklam kutuları) | Açık | `rules/ads.json`, `content/cosmetic.js` |
+| EasyList + EasyPrivacy (≈13 bin ağ kuralı, ≈22 bin gizleme kuralı) | Açık | `rules/easylist.json`, `rules/easyprivacy.json`, `rules/cosmetic.json` |
+| Listelerin haftalık kendiliğinden güncellenmesi (mağaza güncellemesi beklemeden) | Açık | `background.js`, `shared/abp.js` |
+| Kendi ek listemiz (Türkiye'de yaygın reklam ağları dahil) | Açık | `rules/ads.json`, `rules/trackers.json` |
 | Engellenen reklamın bıraktığı boş kutuyu kapatma | Açık | `content/cosmetic.js` |
-| Takipçi engelleme (29 analiz/izleme servisi) | Açık | `rules/trackers.json` |
-| YouTube reklamları | Hep açık | `content/youtube-main.js`, `content/youtube-ui.js` |
-| Sponsor atlama (SponsorBlock), "Geri al" düğmesiyle | **Kapalı** | `content/youtube-ui.js` |
+| YouTube reklamları + "reklam engelleyici yasak" uyarısını kaldırma | Hep açık | `content/youtube-main.js`, `content/youtube-ui.js` |
+| Çerez pencerelerini otomatik reddetme | Açık | `content/cookies.js` |
+| "Bu öğeyi gizle" seçici | | `content/picker.js` |
+| Süreli durdurma (1 saat / her zaman) ve "Site bozuk mu?" | | `popup/` |
+| Sponsor atlama (SponsorBlock), "Geri al" düğmesiyle | Kapalı | `content/youtube-ui.js` |
 | Dislike sayısı (Return YouTube Dislike) | Açık | `content/youtube-ui.js` |
 | YouTube odak modu: Shorts, yorumlar, video sonu, ana sayfa | Kapalı | `content/youtube-ui.js` |
-| Sayaçlar: bugün, bu sayfa, toplam, kazanılan süre | | `background.js`, `popup/` |
-| Aylık rapor ve paylaşma | | `report/` |
-| Tema: koyu / açık / sistem, 4 vurgu rengi | Koyu, kırmızı | `shared/theme.css` |
-| Kahve ısmarla | | `shared/common.js` içindeki `DONATE_URL` |
-| 14 dil, tarayıcı diline göre otomatik (Ayarlar → Görünüm → Dil) | Otomatik | `shared/i18n.js`, `shared/locales.js` |
+| Sayaçlar, aylık rapor, paylaşma | | `background.js`, `popup/`, `report/` |
+| Tema, 14 dil (otomatik), hoş geldin sayfası | | `shared/`, `welcome/` |
+| Ayar yedekleme (dışa/içe aktar) ve Chrome hesabıyla senkron | Senkron kapalı | `options/`, `background.js` |
+
+## Gizli çalışma
+
+Sayfa içi gizleme stilleri sayfaya `<style>` olarak eklenmez. `chrome.scripting.insertCSS` ile tarayıcı seviyesinde "kullanıcı stili" olarak eklenir, bu yüzden site DOM'da göremez. YouTube'da sarılan fonksiyonların `toString()` çıktısı orijinaliyle aynıdır. Sayfaya global değişken ya da `adzero` adlı iz bırakılmaz.
 
 ## Sayım nasıl yapılıyor?
 
-Ağ engellemeleri (reklam ve takipçi istekleri) tarayıcının kendi engelleme kaydından okunur, bu yüzden ikondaki rozetle menüdeki sayı tutar. Paketlenmemiş yüklemede kayıt anında gelir. Mağaza sürümünde dakikada bir ve menü açıldığında güncellenir. Gizlenen reklam kutuları, YouTube reklamları ve sponsorlar ayrıca sayılır.
+Ağ engellemeleri tarayıcının kendi engelleme kaydından okunur, bu yüzden ikondaki rozetle menüdeki sayı tutar. Paketlenmemiş yüklemede kayıt anında gelir, mağaza sürümünde dakikada bir ve menü açıldığında güncellenir. İzin (istisna) kuralları sayılmaz. Gizlenen kutular, YouTube reklamları, sponsorlar ve çerez pencereleri ayrıca sayılır.
+
+## Geliştirme komutları (proje klasöründe)
+
+| Komut | Ne yapar |
+|---|---|
+| `node tools/build-lists.mjs --update` | EasyList/EasyPrivacy'yi indirip gömülü listeleri yeniden üretir |
+| `node tools/build-rules.mjs` | Kendi ek listemizi (`ads`, `trackers`) üretir |
+| `node tools/build-locales.mjs` | `tools/locales/*.json` çevirilerini derler |
+| `node tools/package.mjs` | Mağaza için `dist/adzero-<sürüm>.zip` üretir (`_metadata` hariç) |
+| `node tools/store-assets.mjs` | Mağaza ekran görüntülerini üretir (`--lang tr`) |
+
+Mağazaya yükleme adımları: `../store/PUBLISHING.md`.
 
 ## Diller
 
-Desteklenen diller: English, Türkçe, Español, Português, Français, Deutsch, Italiano, Русский, العربية, हिन्दी, Bahasa Indonesia, 日本語, 한국어, 简体中文.
+English, Türkçe, Español, Português, Français, Deutsch, Italiano, Русский, العربية, हिन्दी, Bahasa Indonesia, 日本語, 한국어, 简体中文. Yeni dil eklerken `shared/i18n.js` içindeki `AZ_LANGS` listesine de ekle.
 
-Metinler `../tools/locales/*.json` içinde. Değiştirdikten ya da yeni dil ekledikten sonra:
+## Lisanslar ve kaynaklar
 
-```
-node tools/build-locales.mjs
-```
-
-Yeni dil eklerken `shared/i18n.js` içindeki `AZ_LANGS` listesine de dilin adını ekle.
-
-## Engelleme listesini değiştirmek
-
-Listeler `../tools/build-rules.mjs` içinde. Değiştirdikten sonra proje klasöründe şunu çalıştır:
-
-```
-node tools/build-rules.mjs
-```
-
-## Mağazaya yüklerken
-
-- Zip'e `_metadata` klasörünü koyma. Chrome/Edge bunu kendisi oluşturur, mağaza reddeder.
-- Sponsor verisi (SponsorBlock) ticari kullanıma kapalı (CC BY-NC-SA). Sponsor atlama ücretli özellik yapılamaz.
-- `DONATE_URL` boşsa "Kahve ısmarla" düğmesi "yakında" notu gösterir.
+- EasyList / EasyPrivacy: GPLv3 / CC BY-SA 3.0, https://easylist.to
+- SponsorBlock verisi: CC BY-NC-SA 4.0, ticari (ücretli) kullanıma kapalı
+- Return YouTube Dislike: https://returnyoutubedislike.com
 
 ## Bilinen sınırlar
 
-- YouTube reklam sistemini sık değiştiriyor; zamanla seçicilerin güncellenmesi gerekebilir.
-- Sayfanın kendi `fetch` ile yaptığı engellenen istekler sayaca girmez (sadece script, görsel ve stil dosyaları sayılır).
+- YouTube reklam ve uyarı sistemini sık değiştiriyor; zamanla güncelleme gerekebilir.
 - Kazanılan süre tahminidir: YouTube reklamı başına 15 sn + atlanan sponsor süresi.
+- `declarativeNetRequestFeedback` izni mağazada "tarama geçmişini okuma" uyarısı gösterir (sayım için gerekli).

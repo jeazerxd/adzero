@@ -1,0 +1,66 @@
+body { font-size: 15px; }
+
+main {
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 40px 16px 64px;
+}
+
+.muted { color: var(--muted); margin: 6px 0 0; }
+
+.hero { text-align: center; margin-bottom: 24px; }
+.hero .logo { width: 88px; height: 88px; }
+.hero h1 { margin: 12px 0 6px; font-size: clamp(26px, 6vw, 34px); }
+.hero p { margin: 0 auto; max-width: 460px; color: var(--muted); }
+
+.lang { display: inline-flex; align-items: center; gap: 10px; margin-top: 16px; font-weight: 600; }
+select {
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card-2);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 18px 20px;
+  margin-bottom: 14px;
+}
+h2 { margin: 0; font-size: 17px; }
+
+.pin-demo { margin-top: 14px; }
+.bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--card-2);
+}
+.puzzle { font-size: 18px; }
+.item { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
+.item img { width: 16px; height: 16px; }
+.pin { animation: nudge 1.6s ease-in-out infinite; }
+@keyframes nudge { 50% { transform: translateY(-3px) rotate(-12deg); } }
+@media (prefers-reduced-motion: reduce) { .pin { animation: none; } }
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+h2 + .row { margin-top: 6px; }
+.row b { display: block; }
+.row small { display: block; color: var(--muted); margin-top: 2px; }
+
+.done { text-align: center; margin-top: 22px; }
+.done button { padding: 12px 28px; font-size: 16px; border-radius: 12px; }

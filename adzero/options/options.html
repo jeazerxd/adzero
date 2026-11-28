@@ -26,6 +26,25 @@
         </div>
         <label class="switch"><input type="checkbox" id="trackers" data-i18n-aria="trackers_title"><span></span></label>
       </div>
+      <div class="row">
+        <div>
+          <b data-i18n="cookies_title"></b>
+          <small data-i18n="cookies_desc"></small>
+        </div>
+        <label class="switch"><input type="checkbox" id="cookies" data-i18n-aria="cookies_title"><span></span></label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="sec_lists"></h2>
+      <div class="row">
+        <div>
+          <b>EasyList · EasyPrivacy</b>
+          <small data-i18n="lists_desc"></small>
+          <small id="listsStatus" class="status"></small>
+        </div>
+        <button type="button" id="updateLists" data-i18n="btn_update_lists"></button>
+      </div>
     </section>
 
     <section class="card">
@@ -105,6 +124,28 @@
       <ul id="allowlist" class="list"></ul>
     </section>
 
+    <section class="card">
+      <h2 data-i18n="sec_custom"></h2>
+      <p class="muted" id="customEmpty" data-i18n="custom_empty"></p>
+      <ul id="customList" class="list"></ul>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="sec_backup"></h2>
+      <div class="row">
+        <div>
+          <b data-i18n="sync_title"></b>
+          <small data-i18n="sync_desc"></small>
+        </div>
+        <label class="switch"><input type="checkbox" id="syncSettings" data-i18n-aria="sync_title"><span></span></label>
+      </div>
+      <div class="row buttons">
+        <button type="button" id="export" data-i18n="btn_export"></button>
+        <button type="button" id="import" data-i18n="btn_import"></button>
+        <input type="file" id="importFile" accept="application/json,.json" hidden>
+      </div>
+    </section>
+
     <section class="card actions">
       <button type="button" id="openReport" class="primary" data-i18n="btn_open_report"></button>
       <button type="button" id="donate" data-i18n="btn_donate"></button>
@@ -114,6 +155,7 @@
     <section class="card">
       <h2 data-i18n="sec_about"></h2>
       <p class="muted" id="about"></p>
+      <p class="muted" id="aboutLists"></p>
       <ul class="promise">
         <li data-i18n="promise_1"></li>
         <li data-i18n="promise_2"></li>

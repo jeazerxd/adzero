@@ -51,6 +51,7 @@ function render() {
   if (tf) facts.push(tf);
   if (m.trackers > 0) facts.push(t('fact_trackers', { n: fmt(m.trackers), count: m.trackers }));
   if (m.sponsor > 0) facts.push(t('fact_sponsors', { n: fmt(m.sponsor), count: m.sponsor, time: fmtTime(m.sponsorSec) }));
+  if (m.cookies > 0) facts.push(t('fact_cookies', { n: fmt(m.cookies), count: m.cookies }));
   const box = $('facts');
   box.textContent = '';
   for (const f of facts) {

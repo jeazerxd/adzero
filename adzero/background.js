@@ -1,34 +1,68 @@
-// AdZero arka plan servisi: ayarları uygular, sayaçları tutar,
-// SponsorBlock ve Return YouTube Dislike verilerini çeker.
+// AdZero arka plan servisi:
+//  - ayarları uygular (engelleme listeleri, durdurulan siteler, YouTube scripti)
+//  - sayaçları tutar (tarayıcının engelleme kaydı + içerik scriptleri)
+//  - sayfa içi gizleme stillerini sayfaya görünmeden (kullanıcı stili olarak) ekler
+//  - EasyList/EasyPrivacy'yi haftalık kendisi günceller
+//  - SponsorBlock ve Return YouTube Dislike verilerini çeker
+//  - isteğe bağlı: ayarları Chrome hesabıyla senkronlar
+importScripts('shared/abp.js');
 
 const DEFAULTS = {
   enabled: true,
   youtube: true,
-  allowlist: [],
+  allowlist: [], // kalıcı durdurulan siteler
+  pauses: {}, // süreli durdurulan siteler: { host: bitiş zamanı (ms) }
   trackers: true, // Takipçi engelleme: varsayılan açık
+  cookies: true, // Çerez pencerelerini reddetme: varsayılan açık
   sponsor: false, // Sponsor atlama: varsayılan kapalı
   sponsorCats: ['sponsor', 'selfpromo', 'interaction'],
   dislikes: true, // Dislike sayısı: varsayılan açık
-  theme: 'dark',
+  customHides: {}, // "Bu öğeyi gizle" ile seçilenler: { host: [seçiciler] }
   accent: 'red',
+  syncSettings: false,
+  listsDynamic: false, // true: güncel listeler dinamik kurallarda, gömülü olanlar kapalı
+  listsUpdatedAt: 0,
 };
-// cosmetic: gizlenen reklam kutusu, network: engellenen reklam isteği,
-// trackers: engellenen takipçi, youtube: YouTube reklamı, sponsor: atlanan sponsor kısmı
-const ZERO = { cosmetic: 0, network: 0, trackers: 0, youtube: 0, sponsor: 0, sponsorSec: 0 };
+// cosmetic: gizlenen reklam kutusu, network: engellenen reklam isteği, trackers: engellenen takipçi,
+// youtube: YouTube reklamı, sponsor: atlanan sponsor kısmı, cookies: reddedilen çerez penceresi
+const ZERO = { cosmetic: 0, network: 0, trackers: 0, youtube: 0, sponsor: 0, sponsorSec: 0, cookies: 0 };
 const STATS_DEFAULT = {
   stats: { ...ZERO },
   today: { date: '', ...ZERO },
   months: {},
   installedAt: 0,
 };
+// Chrome hesabıyla senkronlanan ayarlar (sayaçlar ve büyük veriler hariç)
+const SYNC_KEYS = ['trackers', 'cookies', 'sponsor', 'sponsorCats', 'dislikes', 'hideShorts', 'hideComments',
+  'hideEndscreen', 'hideHome', 'theme', 'accent', 'lang', 'allowlist'];
+
 const YT_MAIN_ID = 'adzero-yt-main';
 const MAX_MONTHS = 24;
+const WEEK = 7 * 24 * 60 * 60 * 1000;
+const { ALLOW_ID_BASE } = self.AZ_ABP;
+
+// Dinamik kural numaraları
+const DYN = {
+  pauseMax: 9999, // 1..9999: durdurulan siteler
+  easylist: { block: 100001, allow: ALLOW_ID_BASE + 100001 },
+  easyprivacy: { block: 200001, allow: ALLOW_ID_BASE + 200001 },
+};
+const LIST_URLS = {
+  easylist: 'https://easylist.to/easylist/easylist.txt',
+  easyprivacy: 'https://easylist.to/easylist/easyprivacy.txt',
+};
 
 const isYouTubeHost = (h) => h === 'youtube.com' || h.endsWith('.youtube.com');
 const todayStr = () => new Date().toLocaleDateString('sv'); // YYYY-MM-DD, yerel saat
 const monthStr = () => todayStr().slice(0, 7); // YYYY-MM
+const matchesHost = (host, entry) => host === entry || host.endsWith('.' + entry);
 
-// --- Ayarlar ---------------------------------------------------------------
+function pausedHosts(s, now = Date.now()) {
+  return [...s.allowlist, ...Object.entries(s.pauses || {}).filter(([, until]) => until > now).map(([h]) => h)];
+}
+const isPaused = (s, host) => !!host && pausedHosts(s).some((e) => matchesHost(host, e));
+
+// --- Ayarları uygula --------------------------------------------------------
 
 let applyChain = Promise.resolve();
 function applySettings() {
@@ -37,29 +71,53 @@ function applySettings() {
 }
 
 async function doApply() {
-  const { enabled, youtube, trackers, allowlist } = await chrome.storage.local.get(DEFAULTS);
+  const s = await chrome.storage.local.get(DEFAULTS);
+  const { enabled, youtube, trackers, listsDynamic } = s;
+  const paused = pausedHosts(s);
 
-  // 1) Ağ seviyesinde engelleme listeleri
-  const on = [], off = [];
-  (enabled ? on : off).push('ads');
-  (enabled && trackers ? on : off).push('trackers');
-  (enabled && youtube ? on : off).push('youtube');
-  await chrome.declarativeNetRequest.updateEnabledRulesets({ enableRulesetIds: on, disableRulesetIds: off });
-
-  // 2) İzin verilen siteler: o sitede hiçbir şeyi engelleme
-  const existing = await chrome.declarativeNetRequest.getDynamicRules();
-  await chrome.declarativeNetRequest.updateDynamicRules({
-    removeRuleIds: existing.map((r) => r.id),
-    addRules: allowlist.map((host, i) => ({
-      id: i + 1,
-      priority: 100,
-      action: { type: 'allowAllRequests' },
-      condition: { requestDomains: [host], resourceTypes: ['main_frame', 'sub_frame'] },
-    })),
+  // 1) Gömülü engelleme listeleri
+  const want = {
+    ads: enabled,
+    youtube: enabled && youtube,
+    trackers: enabled && trackers,
+    easylist: enabled && !listsDynamic,
+    easyprivacy: enabled && trackers && !listsDynamic,
+  };
+  await chrome.declarativeNetRequest.updateEnabledRulesets({
+    enableRulesetIds: Object.keys(want).filter((k) => want[k]),
+    disableRulesetIds: Object.keys(want).filter((k) => !want[k]),
   });
 
+  // 2) Dinamik kurallar: durdurulan siteler + güncellenmiş listeler
+  const existing = await chrome.declarativeNetRequest.getDynamicRules();
+  const has = new Set(existing.map((r) => r.id));
+  const remove = existing.filter((r) => r.id <= DYN.pauseMax).map((r) => r.id);
+  const add = paused.slice(0, DYN.pauseMax).map((host, i) => ({
+    id: i + 1,
+    priority: 100,
+    action: { type: 'allowAllRequests' },
+    condition: { requestDomains: [host], resourceTypes: ['main_frame', 'sub_frame'] },
+  }));
+  const dynWant = {
+    easylist: enabled && listsDynamic,
+    easyprivacy: enabled && trackers && listsDynamic,
+  };
+  let stored = null;
+  for (const name of ['easylist', 'easyprivacy']) {
+    const inRange = (id) => (id >= DYN[name].block && id < DYN[name].block + 100000)
+      || (id >= DYN[name].allow && id < DYN[name].allow + 100000);
+    const present = existing.some((r) => inRange(r.id));
+    if (dynWant[name] && !present) {
+      stored ??= (await chrome.storage.local.get({ dynRules: {} })).dynRules;
+      add.push(...(stored[name] || []).filter((r) => !has.has(r.id)));
+    } else if (!dynWant[name] && present) {
+      remove.push(...existing.filter((r) => inRange(r.id)).map((r) => r.id));
+    }
+  }
+  await addDynamicRules(remove, add);
+
   // 3) YouTube oynatıcısına reklam verisi ulaşmadan ayıklayan script
-  const ytOn = enabled && youtube && !allowlist.some(isYouTubeHost);
+  const ytOn = enabled && youtube && !isPaused(s, 'youtube.com');
   const registered = await chrome.scripting.getRegisteredContentScripts({ ids: [YT_MAIN_ID] });
   if (ytOn && registered.length === 0) {
     await chrome.scripting.registerContentScripts([{
@@ -74,9 +132,34 @@ async function doApply() {
     await chrome.scripting.unregisterContentScripts({ ids: [YT_MAIN_ID] });
   }
 
-  // 4) İkon üstündeki sayaç (bu sekmede engellenen istek sayısı)
+  // 4) İkon üstündeki sayaç
   await chrome.declarativeNetRequest.setExtensionActionOptions({ displayActionCountAsBadgeText: enabled });
   if (!enabled) await chrome.action.setBadgeText({ text: '' });
+
+  // 5) Süreli durdurmaların bitişi için alarm
+  const next = Object.values(s.pauses || {}).filter((u) => u > Date.now()).sort((a, b) => a - b)[0];
+  if (next) chrome.alarms.create('adzero-pause', { when: next + 500 });
+  else chrome.alarms.clear('adzero-pause');
+
+  cssCache.clear();
+}
+
+// Dinamik kuralları ekle. Chrome hatalı bir kural görürse tüm isteği reddeder;
+// o durumda hatalı kuralı atıp yeniden dener (listelerden gelen nadir hatalar için).
+async function addDynamicRules(removeRuleIds, addRules) {
+  for (let attempt = 0; attempt < 25; attempt++) {
+    try {
+      await chrome.declarativeNetRequest.updateDynamicRules({ removeRuleIds, addRules });
+      return true;
+    } catch (e) {
+      const m = String(e.message).match(/\bid (\d+)|Rule with id (\d+)|rule (\d+)/i);
+      const bad = m && Number(m[1] || m[2] || m[3]);
+      if (!bad || !addRules.some((r) => r.id === bad)) throw e;
+      console.warn('[AdZero] hatalı kural atlandı', bad, e.message);
+      addRules = addRules.filter((r) => r.id !== bad);
+    }
+  }
+  return false;
 }
 
 const ACCENT_HEX = { red: '#E63946', blue: '#2F7BF6', green: '#16A34A', purple: '#8B5CF6' };
@@ -85,25 +168,33 @@ async function applyBadgeColor() {
   await chrome.action.setBadgeBackgroundColor({ color: ACCENT_HEX[accent] || ACCENT_HEX.red });
 }
 
-chrome.runtime.onInstalled.addListener(async () => {
+chrome.runtime.onInstalled.addListener(async (details) => {
   const cur = await chrome.storage.local.get({ ...DEFAULTS, ...STATS_DEFAULT });
   if (!cur.installedAt) cur.installedAt = Date.now();
   cur.youtube = true; // YouTube engelleme hep açık
   cur.stats = { ...ZERO, ...cur.stats };
   cur.today = { date: '', ...ZERO, ...cur.today };
-  // İlk sürümden gelen sayıları bu ayın raporuna da yansıt.
   if (!cur.months[monthStr()]) cur.months[monthStr()] = { ...ZERO };
   await chrome.storage.local.set(cur); // eksik varsayılanları yaz, mevcutları koru
   await applySettings();
   await applyBadgeColor();
+  chrome.alarms.create('adzero-lists', { periodInMinutes: 24 * 60 });
+  if (details.reason === 'install') chrome.tabs.create({ url: chrome.runtime.getURL('welcome/welcome.html') });
 });
 
-chrome.runtime.onStartup.addListener(() => { applySettings(); applyBadgeColor(); });
+chrome.runtime.onStartup.addListener(() => {
+  applySettings();
+  applyBadgeColor();
+  maybeUpdateLists();
+});
 
 chrome.storage.onChanged.addListener((changes, area) => {
+  if (area === 'sync') return pullSync(changes);
   if (area !== 'local') return;
-  if ('enabled' in changes || 'youtube' in changes || 'trackers' in changes || 'allowlist' in changes) applySettings();
+  if (['enabled', 'youtube', 'trackers', 'allowlist', 'pauses', 'listsDynamic'].some((k) => k in changes)) applySettings();
+  if ('customHides' in changes) cssCache.clear();
   if ('accent' in changes) applyBadgeColor();
+  pushSync(changes);
 });
 
 // --- Sayaçlar --------------------------------------------------------------
@@ -111,10 +202,20 @@ chrome.storage.onChanged.addListener((changes, area) => {
 // Ağ engellemeleri tarayıcının kendi kaydından okunur (declarativeNetRequestFeedback):
 //  - paketlenmemiş yüklemede onRuleMatchedDebug ile anında,
 //  - mağaza sürümünde getMatchedRules ile dakikada bir ve menü açılınca.
-// Böylece sayfanın fetch/XHR/ping istekleri de sayılır ve ikondaki rozetle tutar.
 
-const RULESET_KIND = { ads: 'network', youtube: 'network', trackers: 'trackers' };
 const LIVE = !!chrome.declarativeNetRequest.onRuleMatchedDebug;
+
+// Eşleşen kural reklam mı, takipçi mi? İzin kuralları sayılmaz.
+function ruleKind(rulesetId, ruleId) {
+  if (ruleId > ALLOW_ID_BASE) return null;
+  if (rulesetId === 'ads' || rulesetId === 'youtube' || rulesetId === 'easylist') return 'network';
+  if (rulesetId === 'trackers' || rulesetId === 'easyprivacy') return 'trackers';
+  if (rulesetId === '_dynamic') {
+    if (ruleId >= DYN.easylist.block && ruleId < DYN.easylist.block + 100000) return 'network';
+    if (ruleId >= DYN.easyprivacy.block && ruleId < DYN.easyprivacy.block + 100000) return 'trackers';
+  }
+  return null;
+}
 
 const pending = { ...ZERO };
 const pendingTabs = new Map(); // tabId -> [{ add, ts }]
@@ -178,7 +279,7 @@ function flushStats() {
   });
 }
 
-// İçerik scriptlerinden gelenler: gizlenen kutu, YouTube reklamı, sponsor
+// İçerik scriptlerinden gelenler: gizlenen kutu, YouTube reklamı, sponsor, çerez penceresi
 function countMessage(msg, sender) {
   if (msg.kind === 'network' || msg.kind === 'trackers') return; // bunlar tarayıcı kaydından
   const n = Math.min(Number(msg.n) || 0, 500);
@@ -188,15 +289,14 @@ function countMessage(msg, sender) {
   record(sender.tab?.id, add);
 }
 
-// Tarayıcının engelleme kaydı
-function recordMatch(tabId, rulesetId, ts) {
-  const kind = RULESET_KIND[rulesetId];
+function recordMatch(tabId, rulesetId, ruleId, ts) {
+  const kind = ruleKind(rulesetId, ruleId);
   if (kind) record(tabId, { [kind]: 1 }, ts);
 }
 
 if (LIVE) {
   chrome.declarativeNetRequest.onRuleMatchedDebug.addListener((info) => {
-    recordMatch(info.request.tabId, info.rule.rulesetId, Date.now());
+    recordMatch(info.request.tabId, info.rule.rulesetId, info.rule.ruleId, Date.now());
   });
 }
 
@@ -216,7 +316,7 @@ function pollMatches() {
     for (const m of info.rulesMatchedInfo) {
       if (m.timeStamp <= lastPoll) continue;
       newest = Math.max(newest, m.timeStamp);
-      recordMatch(m.tabId, m.rule.rulesetId, m.timeStamp);
+      recordMatch(m.tabId, m.rule.rulesetId, m.rule.ruleId, m.timeStamp);
     }
     await chrome.storage.session.set({ lastPoll: newest });
   }).catch((e) => console.error('[AdZero]', e));
@@ -224,7 +324,18 @@ function pollMatches() {
 }
 
 chrome.alarms.create('adzero-poll', { periodInMinutes: 1 });
-chrome.alarms.onAlarm.addListener((a) => { if (a.name === 'adzero-poll') pollMatches(); });
+chrome.alarms.onAlarm.addListener(async (a) => {
+  if (a.name === 'adzero-poll') pollMatches();
+  if (a.name === 'adzero-lists') maybeUpdateLists();
+  if (a.name === 'adzero-pause') {
+    // Süresi dolan durdurmaları temizle (storage değişimi ayarları yeniden uygular).
+    const { pauses } = await chrome.storage.local.get({ pauses: {} });
+    const now = Date.now();
+    const left = Object.fromEntries(Object.entries(pauses).filter(([, u]) => u > now));
+    if (Object.keys(left).length !== Object.keys(pauses).length) await chrome.storage.local.set({ pauses: left });
+    else applySettings();
+  }
+});
 
 // Sekmede sayfa yüklenince/yenilenince "bu sayfada" sayacını sıfırla.
 chrome.tabs.onUpdated.addListener((tabId, info) => {
@@ -236,6 +347,201 @@ chrome.tabs.onRemoved.addListener((tabId) => {
   pendingTabs.delete(tabId);
   serial(() => chrome.storage.session.remove(`tab:${tabId}`));
 });
+
+// --- Sayfa içi gizleme -------------------------------------------------------
+// Stiller chrome.scripting.insertCSS ile "kullanıcı stili" olarak eklenir:
+// sayfanın DOM'unda görünmez, siteler eklentiyi buradan fark edemez.
+
+// Kendi listemiz (EasyList'e ek)
+const OWN_SELECTORS = [
+  'ins.adsbygoogle', '.adsbygoogle', '[id^="google_ads_iframe"]', 'iframe[id^="google_ads_"]',
+  '[id^="div-gpt-ad"]', '[id^="gpt-ad-"]', '[data-google-query-id]', '[id^="taboola-"]',
+  '.trc_related_container', '.OUTBRAIN', '.ob-widget', 'amp-ad', 'amp-embed[type="taboola"]',
+  'amp-embed[type="outbrain"]',
+];
+
+let cosmeticData = null;
+const cssCache = new Map(); // host -> { css, count }
+
+async function getCosmeticData() {
+  if (cosmeticData) return cosmeticData;
+  const { cosmeticData: updated } = await chrome.storage.local.get({ cosmeticData: null });
+  if (updated) cosmeticData = updated;
+  else cosmeticData = await (await fetch(chrome.runtime.getURL('rules/cosmetic.json'))).json();
+  cosmeticData.generic = [...OWN_SELECTORS, ...cosmeticData.generic];
+  return cosmeticData;
+}
+
+// a.b.example.com -> [a.b.example.com, b.example.com, example.com]
+function hostChain(host) {
+  const parts = host.split('.');
+  const out = [];
+  for (let i = 0; i < parts.length - 1; i++) out.push(parts.slice(i).join('.'));
+  return out;
+}
+
+// Seçicileri :is() içinde paketle: geçersiz bir seçici yalnızca kendisini düşürür.
+function toCss(selectors) {
+  let css = '';
+  for (let i = 0; i < selectors.length; i += 400) {
+    css += `:is(${selectors.slice(i, i + 400).join(',')}){display:none!important}\n`;
+  }
+  return css;
+}
+
+let genericCss = null;
+async function cssFor(host, customForPage) {
+  const key = `${host}|${customForPage.join('\u0001')}`;
+  if (cssCache.has(key)) return cssCache.get(key);
+  const d = await getCosmeticData();
+  const chain = hostChain(host);
+  let css = '';
+  let count = [...customForPage];
+  if (!chain.some((h) => d.elemhide.includes(h))) {
+    const exc = new Set(chain.flatMap((h) => d.exceptions[h] || []));
+    const specific = [...new Set(chain.flatMap((h) => d.specific[h] || []))].filter((s) => !exc.has(s));
+    if (!chain.some((h) => d.generichide.includes(h))) {
+      if (exc.size) css += toCss(d.generic.filter((s) => !exc.has(s)));
+      else css += (genericCss ??= toCss(d.generic));
+    }
+    css += toCss(specific);
+    count = [...OWN_SELECTORS, ...specific, ...customForPage];
+  }
+  css += toCss(customForPage);
+  const out = { css, count };
+  cssCache.set(key, out);
+  if (cssCache.size > 100) cssCache.delete(cssCache.keys().next().value);
+  return out;
+}
+
+async function handleCosmetic(msg, sender) {
+  const s = await chrome.storage.local.get(DEFAULTS);
+  const top = String(msg.topHost || '').replace(/^www\./, '');
+  if (!s.enabled || isPaused(s, top)) return { active: false };
+  const host = String(msg.host || '').toLowerCase();
+  // "Bu öğeyi gizle" ile seçilenler sadece o sitenin ana sayfasında uygulanır.
+  const custom = sender.frameId === 0 ? (s.customHides[host.replace(/^www\./, '')] || []) : [];
+  const { css, count } = await cssFor(host, custom);
+  if (css && sender.tab?.id != null) {
+    await chrome.scripting.insertCSS({
+      target: { tabId: sender.tab.id, frameIds: [sender.frameId] }, css, origin: 'USER',
+    }).catch(() => {});
+  }
+  return { active: true, count };
+}
+
+// YouTube scripti gibi içerik scriptlerinin istediği stiller (görünmez kullanıcı stili)
+async function handleCss(msg, sender) {
+  if (sender.tab?.id == null || typeof msg.css !== 'string' || !msg.css) return false;
+  const target = { tabId: sender.tab.id, frameIds: [sender.frameId] };
+  const fn = msg.type === 'insertCss' ? chrome.scripting.insertCSS : chrome.scripting.removeCSS;
+  await fn({ target, css: msg.css, origin: 'USER' }).catch(() => {});
+  return true;
+}
+
+// --- Liste güncelleme (EasyList, EasyPrivacy) ---------------------------------
+
+async function maybeUpdateLists() {
+  const { listsUpdatedAt, installedAt } = await chrome.storage.local.get({ listsUpdatedAt: 0, installedAt: 0 });
+  const last = listsUpdatedAt || installedAt; // gömülü listeler kurulumda tazedir
+  if (Date.now() - last > WEEK) await updateLists();
+}
+
+let updating = null;
+function updateLists() {
+  updating ??= doUpdateLists().finally(() => { updating = null; });
+  return updating;
+}
+
+async function doUpdateLists() {
+  const texts = {};
+  for (const [name, url] of Object.entries(LIST_URLS)) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 60000);
+    try {
+      const res = await fetch(url, { signal: ctrl.signal, cache: 'no-cache' });
+      if (!res.ok) throw new Error(`${name}: ${res.status}`);
+      const text = await res.text();
+      if (!/^\[Adblock/.test(text) || text.length < 10000) throw new Error(`${name}: geçersiz liste`);
+      texts[name] = text;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  const dynRules = {};
+  const cosmetic = { generic: new Set(), specific: {}, exceptions: {}, generichide: new Set(), elemhide: new Set() };
+  for (const [name, text] of Object.entries(texts)) {
+    const r = self.AZ_ABP.convert([text], {
+      blockIdStart: DYN[name].block, allowIdStart: DYN[name].allow, maxRules: 13500,
+    });
+    dynRules[name] = r.rules;
+    r.cosmetic.generic.forEach((x) => cosmetic.generic.add(x));
+    r.cosmetic.generichide.forEach((x) => cosmetic.generichide.add(x));
+    r.cosmetic.elemhide.forEach((x) => cosmetic.elemhide.add(x));
+    for (const key of ['specific', 'exceptions']) {
+      for (const [h, sels] of Object.entries(r.cosmetic[key])) {
+        cosmetic[key][h] = [...new Set([...(cosmetic[key][h] || []), ...sels])];
+      }
+    }
+  }
+
+  // Eski dinamik liste kurallarını kaldırıp yenilerini ekle.
+  const existing = await chrome.declarativeNetRequest.getDynamicRules();
+  const remove = existing.filter((r) => r.id > DYN.pauseMax).map((r) => r.id);
+  const { trackers, enabled } = await chrome.storage.local.get(DEFAULTS);
+  const add = enabled ? [...dynRules.easylist, ...(trackers ? dynRules.easyprivacy : [])] : [];
+  await addDynamicRules(remove, add);
+
+  cosmeticData = null;
+  genericCss = null;
+  cssCache.clear();
+  await chrome.storage.local.set({
+    dynRules,
+    cosmeticData: {
+      generic: [...cosmetic.generic],
+      specific: cosmetic.specific,
+      exceptions: cosmetic.exceptions,
+      generichide: [...cosmetic.generichide],
+      elemhide: [...cosmetic.elemhide],
+    },
+    listsDynamic: true,
+    listsUpdatedAt: Date.now(),
+  });
+  return {
+    ok: true,
+    rules: dynRules.easylist.length + dynRules.easyprivacy.length,
+    version: (texts.easylist.match(/^! Version: (\d+)/m) || [])[1] || '',
+  };
+}
+
+// --- Ayar senkronu (Chrome hesabı) ------------------------------------------
+
+async function pushSync(changes) {
+  const keys = SYNC_KEYS.filter((k) => k in changes);
+  const { syncSettings } = await chrome.storage.local.get({ syncSettings: false });
+  if ('syncSettings' in changes && changes.syncSettings.newValue) {
+    // Senkron yeni açıldı: bu cihazın ayarlarını hesaba yaz.
+    const all = await chrome.storage.local.get(SYNC_KEYS);
+    return chrome.storage.sync.set(all).catch((e) => console.warn('[AdZero] sync', e));
+  }
+  if (!syncSettings || !keys.length) return;
+  const out = {};
+  for (const k of keys) if (changes[k].newValue !== undefined) out[k] = changes[k].newValue;
+  await chrome.storage.sync.set(out).catch((e) => console.warn('[AdZero] sync', e));
+}
+
+async function pullSync(changes) {
+  const { syncSettings } = await chrome.storage.local.get({ syncSettings: false });
+  if (!syncSettings) return;
+  const cur = await chrome.storage.local.get(SYNC_KEYS);
+  const out = {};
+  for (const k of SYNC_KEYS) {
+    if (!(k in changes) || changes[k].newValue === undefined) continue;
+    if (JSON.stringify(cur[k]) !== JSON.stringify(changes[k].newValue)) out[k] = changes[k].newValue;
+  }
+  if (Object.keys(out).length) await chrome.storage.local.set(out);
+}
 
 // --- Dış veriler (SponsorBlock, Return YouTube Dislike) ----------------------
 
@@ -288,23 +594,33 @@ async function getDislikes(videoId) {
   });
 }
 
+// --- Mesajlar -------------------------------------------------------------
+
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
-  if (msg?.type === 'sync') {
-    pollMatches().then(() => sendResponse(true), () => sendResponse(false));
-    return true;
-  }
-  if (msg?.type === 'count' && msg.kind in ZERO) {
-    countMessage(msg, sender);
-    return;
-  }
-  if (msg?.type === 'sponsor' && VIDEO_ID.test(msg.videoId)) {
-    chrome.storage.local.get(DEFAULTS)
-      .then((s) => (s.sponsor ? getSponsorSegments(msg.videoId, s.sponsorCats) : []))
-      .then((segments) => sendResponse({ segments }), () => sendResponse({ segments: [] }));
-    return true;
-  }
-  if (msg?.type === 'dislikes' && VIDEO_ID.test(msg.videoId)) {
-    getDislikes(msg.videoId).then((dislikes) => sendResponse({ dislikes }), () => sendResponse({ dislikes: null }));
-    return true;
+  const reply = (p, fallback) => { p.then(sendResponse, () => sendResponse(fallback)); return true; };
+  switch (msg?.type) {
+    case 'sync':
+      return reply(pollMatches().then(() => true), false);
+    case 'count':
+      if (msg.kind in ZERO) countMessage(msg, sender);
+      return;
+    case 'cosmetic':
+      return reply(handleCosmetic(msg, sender), { active: false });
+    case 'insertCss':
+    case 'removeCss':
+      return reply(handleCss(msg, sender), false);
+    case 'apply':
+      return reply(applySettings().then(() => true), false);
+    case 'updateLists':
+      return reply(updateLists().catch((e) => ({ ok: false, error: String(e?.message || e) })), { ok: false });
+    case 'sponsor':
+      if (!VIDEO_ID.test(msg.videoId)) return;
+      return reply(chrome.storage.local.get(DEFAULTS)
+        .then((s) => (s.sponsor ? getSponsorSegments(msg.videoId, s.sponsorCats) : []))
+        .then((segments) => ({ segments })), { segments: [] });
+    case 'dislikes':
+      if (!VIDEO_ID.test(msg.videoId)) return;
+      return reply(getDislikes(msg.videoId).then((dislikes) => ({ dislikes })), { dislikes: null });
+    default:
   }
 });

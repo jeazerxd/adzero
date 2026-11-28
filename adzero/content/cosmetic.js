@@ -1,47 +1,19 @@
 // AdZero (tüm siteler):
-//  - reklam kutularını gizler
-//  - engellenen reklam iframe/görsellerinin bıraktığı boş alanları kapatır
-//  - engellenenleri "reklam" ve "takipçi" olarak ayrı sayar
+//  - gizleme stillerini arka plandan ister (EasyList + kendi listemiz + "Bu öğeyi gizle")
+//    Stiller sayfaya <style> olarak değil, tarayıcı seviyesinde eklenir: site göremez.
+//  - engellenen reklam görsel/çerçevelerinin bıraktığı boş alanları kapatır
+//  - gizlenen reklam kutularını sayar
 // ADZERO_BLOCKLIST, content/blocklist.js'ten gelir (aynı script ortamı).
 (() => {
-  if (window.__adzeroCosmetic) return;
-  window.__adzeroCosmetic = true;
-
-  const SELECTORS = [
-    'ins.adsbygoogle',
-    '.adsbygoogle',
-    '[id^="google_ads_iframe"]',
-    'iframe[id^="google_ads_"]',
-    '[id^="div-gpt-ad"]',
-    '[id^="gpt-ad-"]',
-    '[data-google-query-id]',
-    '[id^="taboola-"]',
-    '.trc_related_container',
-    '.OUTBRAIN',
-    '.ob-widget',
-    'amp-ad',
-    'amp-embed[type="taboola"]',
-    'amp-embed[type="outbrain"]',
-  ];
-  // Reklam sunucusundan yüklenen iframe'ler de reklamdır: gizle (boş kutu kalmasın).
-  const AD_HOSTS = ADZERO_BLOCKLIST.ads.filter((e) => !e.includes('/'));
-  const FRAME_SELECTORS = AD_HOSTS.map((h) => `iframe[src*="${h}"]`);
-  const JOINED = [...SELECTORS, ...FRAME_SELECTORS].join(',');
-
-  // Adresin hangi listeye girdiğini bul: 'ads' | 'trackers' | null
-  const ENTRIES = Object.entries(ADZERO_BLOCKLIST).flatMap(([cat, list]) =>
-    list.map((e) => {
-      const i = e.indexOf('/');
-      return { cat, host: i < 0 ? e : e.slice(0, i), path: i < 0 ? '' : e.slice(i) };
-    }));
-  function classify(url) {
+  const AD_ENTRIES = ADZERO_BLOCKLIST.ads.map((e) => {
+    const i = e.indexOf('/');
+    return { host: i < 0 ? e : e.slice(0, i), path: i < 0 ? '' : e.slice(i) };
+  });
+  function isAdUrl(url) {
     let u;
-    try { u = new URL(url, location.href); } catch { return null; }
+    try { u = new URL(url, location.href); } catch { return false; }
     const h = u.hostname;
-    for (const { cat, host, path } of ENTRIES) {
-      if ((h === host || h.endsWith('.' + host)) && (!path || u.pathname.startsWith(path))) return cat;
-    }
-    return null;
+    return AD_ENTRIES.some(({ host, path }) => (h === host || h.endsWith('.' + host)) && (!path || u.pathname.startsWith(path)));
   }
 
   function topHost() {
@@ -55,44 +27,45 @@
       return location.hostname;
     }
   }
-  const matchesHost = (host, entry) => host === entry || host.endsWith('.' + entry);
 
-  chrome.storage.local.get({ enabled: true, trackers: true, allowlist: [] }, (s) => {
-    if (!s.enabled) return;
-    if (s.allowlist.some((e) => matchesHost(topHost(), e))) return;
+  if (!/^https?:$/.test(location.protocol)) return;
 
-    const style = document.createElement('style');
-    style.id = 'adzero-cosmetic';
-    style.textContent = `${JOINED}{display:none!important;visibility:hidden!important}
-      .adzero-collapsed{display:none!important}`;
-    (document.head || document.documentElement).appendChild(style);
+  let active = false;
 
-    const send = (kind, n) => {
-      if (n > 0) try { chrome.runtime.sendMessage({ type: 'count', kind, n }); } catch { /* eklenti yenilendi */ }
-    };
+  // Engellenen reklam görseli/çerçevesi yerinde boş kutu bırakmasın.
+  // (Sayfaya sınıf ya da stil etiketi eklemeden, öğenin kendi stiliyle gizlenir.)
+  window.addEventListener('error', (e) => {
+    const el = e.target;
+    if (!active || !(el instanceof Element) || (el.tagName !== 'IMG' && el.tagName !== 'IFRAME')) return;
+    if (isAdUrl(el.src)) el.style.setProperty('display', 'none', 'important');
+  }, true);
 
-    // 1) Engellenen reklam görseli/çerçevesi yerinde boş kutu bırakmasın.
-    //    (Sayım tarayıcının engelleme kaydından yapılır, burada sadece gizlenir.)
-    window.addEventListener('error', (e) => {
-      const el = e.target;
-      if (!(el instanceof Element) || (el.tagName !== 'IMG' && el.tagName !== 'IFRAME')) return;
-      if (classify(el.src) === 'ads') el.classList.add('adzero-collapsed');
-    }, true);
+  chrome.runtime.sendMessage({ type: 'cosmetic', host: location.hostname, topHost: topHost() }, (res) => {
+    void chrome.runtime.lastError;
+    if (!res?.active) return;
+    active = true;
 
-    // 2) Gizlenen reklam kutuları: her birini bir kez say.
+    // Sayaç için geçerli seçicileri ayıkla (geçersiz biri tüm sorguyu bozmasın).
+    const selectors = (res.count || []).filter((sel) => {
+      try { document.querySelector(sel); return true; } catch { return false; }
+    });
+    if (!selectors.length) return;
+    const joined = selectors.join(',');
+
     const seen = new WeakSet();
     let timer = null;
     function count() {
       timer = null;
       let n = 0;
-      for (const el of document.querySelectorAll(JOINED)) {
-        if (seen.has(el) || (el.parentElement && el.parentElement.closest(JOINED))) continue;
+      for (const el of document.querySelectorAll(joined)) {
+        // İç içe eşleşmeleri tek reklam say.
+        if (seen.has(el) || (el.parentElement && el.parentElement.closest(joined))) continue;
         seen.add(el);
         n++;
       }
-      send('cosmetic', n);
+      if (n > 0) try { chrome.runtime.sendMessage({ type: 'count', kind: 'cosmetic', n }); } catch { /* eklenti yenilendi */ }
     }
-    const schedule = () => { if (!timer) timer = setTimeout(count, 800); };
+    const schedule = () => { if (!timer) timer = setTimeout(count, 1000); };
     new MutationObserver(schedule).observe(document.documentElement, { childList: true, subtree: true });
     schedule();
   });

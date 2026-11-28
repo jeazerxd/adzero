@@ -7,11 +7,17 @@ const DONATE_URL = '';
 const VERSION = chrome.runtime.getManifest().version;
 const SECONDS_PER_YT_AD = 15; // YouTube reklamı başına ortalama tahmini süre
 
-const ZERO = { cosmetic: 0, network: 0, trackers: 0, youtube: 0, sponsor: 0, sponsorSec: 0 };
+const ZERO = { cosmetic: 0, network: 0, trackers: 0, youtube: 0, sponsor: 0, sponsorSec: 0, cookies: 0 };
 const DEFAULTS = {
   enabled: true,
   trackers: true,
+  cookies: true,
   allowlist: [],
+  pauses: {},
+  customHides: {},
+  syncSettings: false,
+  listsDynamic: false,
+  listsUpdatedAt: 0,
   sponsor: false,
   sponsorCats: ['sponsor', 'selfpromo', 'interaction'],
   dislikes: true,
@@ -32,7 +38,7 @@ const $ = (id) => document.getElementById(id);
 const todayStr = () => new Date().toLocaleDateString('sv');
 const monthStr = () => todayStr().slice(0, 7);
 const adsOf = (o) => (o?.cosmetic || 0) + (o?.network || 0);
-const blockedOf = (o) => adsOf(o) + (o?.trackers || 0) + (o?.youtube || 0) + (o?.sponsor || 0);
+const blockedOf = (o) => adsOf(o) + (o?.trackers || 0) + (o?.youtube || 0) + (o?.sponsor || 0) + (o?.cookies || 0);
 const savedOf = (o) => (o?.youtube || 0) * SECONDS_PER_YT_AD + (o?.sponsorSec || 0);
 
 const fmt = (n) => Math.round(n).toLocaleString(AZ_LANG);

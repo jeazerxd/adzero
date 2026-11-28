@@ -1,25 +1,25 @@
 // AdZero (YouTube sayfası):
 //  - reklam kutularını gizler, kaçan video reklamlarını sessize alıp geçer
+//  - "Reklam engelleyiciler yasak" uyarısını kapatır, videoyu devam ettirir
 //  - Sponsor atlama (SponsorBlock verisiyle, varsayılan kapalı)
 //  - Dislike sayısını gösterir (Return YouTube Dislike verisiyle, varsayılan açık)
+//  - Odak modu: Shorts / yorumlar / video sonu / ana sayfa akışı gizleme
+// Gizli çalışır: stiller sayfaya <style> ya da <html> özelliği olarak eklenmez,
+// arka plan tarafından tarayıcı seviyesinde (kullanıcı stili) eklenir; sayfa göremez.
 (() => {
   const DEFAULTS = {
-    enabled: true, youtube: true, allowlist: [],
+    enabled: true, youtube: true, allowlist: [], pauses: {},
     sponsor: false, sponsorCats: ['sponsor', 'selfpromo', 'interaction'], dislikes: true,
     hideShorts: false, hideComments: false, hideEndscreen: false, hideHome: false,
     lang: 'auto',
-  };
-  // Dikkat dağıtıcı gizleme: <html> üzerine özellik koyulur, CSS ona göre gizler.
-  const DISTRACTIONS = {
-    hideShorts: 'data-az-shorts',
-    hideComments: 'data-az-comments',
-    hideEndscreen: 'data-az-endscreen',
-    hideHome: 'data-az-home',
   };
   // Metinler shared/locales.js + shared/i18n.js'ten (t fonksiyonu)
   const CATS = ['sponsor', 'selfpromo', 'interaction', 'intro', 'outro'];
   const catName = (c) => t(`cat_${CATS.includes(c) ? c : 'sponsor'}`);
   const isYouTube = (h) => h === 'youtube.com' || h.endsWith('.youtube.com');
+  // Sayfaya eklediğimiz öğelerin sınıf adları (nötr, eklentiyi ele vermesin)
+  const C = { dl: 'zq-dl', dlBtn: 'zq-dlb', toast: 'zq-t', show: 'zq-on' };
+  const STRIPPED_EVENT = 'zqpr'; // youtube-main.js ile aynı olmalı
 
   let s = null; // ayarlar
   const st = {
@@ -35,7 +35,11 @@
   });
   const report = (kind, n = 1, extra = {}) => { send({ type: 'count', kind, n, ...extra }); };
 
-  const adblockOn = () => s.enabled && s.youtube && !s.allowlist.some(isYouTube);
+  const ytPaused = () => {
+    const now = Date.now();
+    return s.allowlist.some(isYouTube) || Object.entries(s.pauses || {}).some(([h, u]) => u > now && isYouTube(h));
+  };
+  const adblockOn = () => s.enabled && s.youtube && !ytPaused();
 
   function currentVideoId() {
     if (location.pathname !== '/watch') return null;
@@ -43,65 +47,54 @@
     return v && /^[A-Za-z0-9_-]{11}$/.test(v) ? v : null;
   }
 
-  // --- Stil -------------------------------------------------------------
-  const HIDE = [
-    '#masthead-ad', '#player-ads', 'ytd-ad-slot-renderer', 'ytd-in-feed-ad-layout-renderer',
-    'ytd-banner-promo-renderer', 'ytd-statement-banner-renderer', 'ytd-promoted-sparkles-web-renderer',
-    'ytd-promoted-video-renderer', 'ytd-compact-promoted-video-renderer', 'ytd-display-ad-renderer',
-    'ytd-action-companion-ad-renderer', 'ytd-companion-slot-renderer',
-    'ytd-player-legacy-desktop-watch-ads-renderer', 'ytd-search-pyv-renderer',
-    'ytd-rich-item-renderer:has(ytd-ad-slot-renderer)',
-    'ytd-rich-section-renderer:has(ytd-statement-banner-renderer)',
-    '.ytp-ad-overlay-container', '.ytp-ad-overlay-slot',
-    'ytm-promoted-sparkles-web-renderer', 'ytm-companion-ad-renderer', 'ad-slot-renderer',
-  ];
-  const EXTRA_CSS = `
-    .adzero-has-dislikes{width:auto!important;padding:0 14px 0 12px!important}
-    .adzero-dislikes{margin-left:6px;font-size:14px;font-weight:500;line-height:1;white-space:nowrap}
-    .adzero-toast{position:absolute;left:12px;bottom:64px;z-index:70;display:flex;align-items:center;gap:10px;
+  // --- Stiller (arka plan aracılığıyla görünmez eklenir) --------------------
+  const AD_CSS = `:is(#masthead-ad, #player-ads, ytd-ad-slot-renderer, ytd-in-feed-ad-layout-renderer,
+    ytd-banner-promo-renderer, ytd-statement-banner-renderer, ytd-promoted-sparkles-web-renderer,
+    ytd-promoted-video-renderer, ytd-compact-promoted-video-renderer, ytd-display-ad-renderer,
+    ytd-action-companion-ad-renderer, ytd-companion-slot-renderer, ytd-player-legacy-desktop-watch-ads-renderer,
+    ytd-search-pyv-renderer, ytd-rich-item-renderer:has(ytd-ad-slot-renderer),
+    ytd-rich-section-renderer:has(ytd-statement-banner-renderer), .ytp-ad-overlay-container, .ytp-ad-overlay-slot,
+    ytm-promoted-sparkles-web-renderer, ytm-companion-ad-renderer, ad-slot-renderer,
+    ytd-enforcement-message-view-model, tp-yt-paper-dialog:has(ytd-enforcement-message-view-model)){display:none!important}
+    body:has(ytd-enforcement-message-view-model) tp-yt-iron-overlay-backdrop{display:none!important}`;
+  const UI_CSS = `.${C.dlBtn}{width:auto!important;padding:0 14px 0 12px!important}
+    .${C.dl}{margin-inline-start:6px;font-size:14px;font-weight:500;line-height:1;white-space:nowrap}
+    .${C.toast}{position:absolute;left:12px;bottom:64px;z-index:70;display:flex;align-items:center;gap:10px;
       padding:8px 10px 8px 12px;border-radius:10px;background:rgba(18,18,20,.92);color:#fff;
       font:500 13px/1.3 Roboto,Arial,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.35);
       opacity:0;transform:translateY(6px);transition:opacity .2s,transform .2s;pointer-events:auto}
-    .adzero-toast.show{opacity:1;transform:none}
-    .adzero-toast b{color:#e63946}
-    .adzero-toast button{border:0;border-radius:6px;padding:5px 9px;background:#3a3a42;color:#fff;
-      font:inherit;font-weight:600;cursor:pointer}
-    .adzero-toast button:hover{background:#4a4a54}
-    html[data-az-shorts] :is(ytd-reel-shelf-renderer, ytd-rich-shelf-renderer[is-shorts],
+    .${C.toast}.${C.show}{opacity:1;transform:none}
+    .${C.toast} b{color:#e63946}
+    .${C.toast} button{border:0;border-radius:6px;padding:5px 9px;background:#3a3a42;color:#fff;font:inherit;font-weight:600;cursor:pointer}
+    .${C.toast} button:hover{background:#4a4a54}`;
+  const FOCUS_CSS = {
+    hideShorts: `:is(ytd-reel-shelf-renderer, ytd-rich-shelf-renderer[is-shorts],
       ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]),
       grid-shelf-view-model:has(a[href^="/shorts/"]), ytd-rich-item-renderer:has(a[href^="/shorts/"]),
       ytd-video-renderer:has(a[href^="/shorts/"]), ytd-grid-video-renderer:has(a[href^="/shorts/"]),
       ytd-guide-entry-renderer:has(a[title="Shorts"]), ytd-mini-guide-entry-renderer[aria-label="Shorts"],
-      yt-chip-cloud-chip-renderer:has(yt-formatted-string[title="Shorts"])){display:none!important}
-    html[data-az-comments] :is(ytd-comments#comments, ytd-item-section-renderer#sections[section-identifier="comment-item-section"]){display:none!important}
-    html[data-az-endscreen] :is(.ytp-ce-element, .ytp-endscreen-content, .videowall-endscreen, .ytp-fullscreen-grid){display:none!important}
-    html[data-az-home] ytd-browse[page-subtype="home"] :is(#contents, #header, #chips-wrapper){display:none!important}
-    html[data-az-home] ytd-browse[page-subtype="home"] #primary::before{content:var(--az-home-msg);
-      display:block;margin:80px auto;max-width:420px;text-align:center;color:var(--yt-spec-text-secondary,#aaa);font:400 16px/1.5 Roboto,Arial,sans-serif}`;
+      yt-chip-cloud-chip-renderer:has(yt-formatted-string[title="Shorts"])){display:none!important}`,
+    hideComments: ':is(ytd-comments#comments, ytd-item-section-renderer#sections[section-identifier="comment-item-section"]){display:none!important}',
+    hideEndscreen: ':is(.ytp-ce-element, .ytp-endscreen-content, .videowall-endscreen, .ytp-fullscreen-grid){display:none!important}',
+    hideHome: () => `ytd-browse[page-subtype="home"] :is(#contents, #header, #chips-wrapper){display:none!important}
+      ytd-browse[page-subtype="home"] #primary::before{content:${JSON.stringify(t('yt_home_hidden'))};
+      display:block;margin:80px auto;max-width:420px;text-align:center;color:var(--yt-spec-text-secondary,#aaa);font:400 16px/1.5 Roboto,Arial,sans-serif}`,
+  };
 
-  function syncDistractions() {
-    for (const [key, attr] of Object.entries(DISTRACTIONS)) {
-      document.documentElement.toggleAttribute(attr, !!(s.enabled && s[key]));
-    }
+  const applied = new Map(); // ad -> css
+  function setCss(name, css) {
+    const prev = applied.get(name) || '';
+    if (prev === (css || '')) return;
+    if (prev) send({ type: 'removeCss', css: prev });
+    if (css) send({ type: 'insertCss', css });
+    if (css) applied.set(name, css); else applied.delete(name);
   }
 
-  let adStyle = null;
   function syncStyles() {
-    syncDistractions();
-    if (!document.getElementById('adzero-yt-extra')) {
-      const extra = document.createElement('style');
-      extra.id = 'adzero-yt-extra';
-      extra.textContent = EXTRA_CSS;
-      (document.head || document.documentElement).appendChild(extra);
-    }
-    if (adblockOn() && !adStyle) {
-      adStyle = document.createElement('style');
-      adStyle.id = 'adzero-youtube';
-      adStyle.textContent = `${HIDE.join(',')}{display:none!important}`;
-      (document.head || document.documentElement).appendChild(adStyle);
-    } else if (!adblockOn() && adStyle) {
-      adStyle.remove();
-      adStyle = null;
+    setCss('ui', s.enabled ? UI_CSS : '');
+    setCss('ads', adblockOn() ? AD_CSS : '');
+    for (const [key, css] of Object.entries(FOCUS_CSS)) {
+      setCss(key, s.enabled && s[key] ? (typeof css === 'function' ? css() : css) : '');
     }
   }
 
@@ -132,6 +125,18 @@
     }
   }
 
+  // "Reklam engelleyiciler YouTube'da yasak" uyarısı: veriden ayıklanamadıysa
+  // pencereyi kaldır ve duraklatılan videoyu devam ettir.
+  function handleEnforcement(video) {
+    const msg = document.querySelector('ytd-enforcement-message-view-model');
+    if (!msg || !adblockOn()) return;
+    const dialog = msg.closest('tp-yt-paper-dialog');
+    (dialog || msg).remove();
+    document.querySelectorAll('tp-yt-iron-overlay-backdrop').forEach((b) => b.remove());
+    document.body.style.removeProperty('overflow');
+    if (video && video.paused && !video.ended) video.play().catch(() => {});
+  }
+
   // --- Sponsor atlama ----------------------------------------------------
   async function loadSegments(videoId) {
     st.segments = [];
@@ -148,32 +153,31 @@
   function showToast(seg, video) {
     const player = document.getElementById('movie_player');
     if (!player) return;
-    let box = player.querySelector('.adzero-toast');
+    let box = player.querySelector(`.${C.toast}`);
     if (!box) {
       box = document.createElement('div');
-      box.className = 'adzero-toast';
+      box.className = C.toast;
       const label = document.createElement('span');
       const undo = document.createElement('button');
       undo.type = 'button';
-      undo.textContent = t('yt_undo');
       box.append(label, undo);
       player.appendChild(box);
     }
-    const secs = Math.round(seg.end - seg.start);
     const label = box.querySelector('span');
     label.textContent = '';
     const b = document.createElement('b');
     b.textContent = '⏭ ';
-    label.append(b, t('yt_skipped', { cat: catName(seg.category), n: secs }));
-    box.querySelector('button').textContent = t('yt_undo');
-    box.querySelector('button').onclick = (e) => {
+    label.append(b, t('yt_skipped', { cat: catName(seg.category), n: Math.round(seg.end - seg.start) }));
+    const undo = box.querySelector('button');
+    undo.textContent = t('yt_undo');
+    undo.onclick = (e) => {
       e.stopPropagation();
       video.currentTime = seg.start;
-      box.classList.remove('show');
+      box.classList.remove(C.show);
     };
-    requestAnimationFrame(() => box.classList.add('show'));
+    requestAnimationFrame(() => box.classList.add(C.show));
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => box.classList.remove('show'), 5000);
+    toastTimer = setTimeout(() => box.classList.remove(C.show), 5000);
   }
 
   function onTimeUpdate(e) {
@@ -181,14 +185,14 @@
     if (!s.enabled || !s.sponsor || st.segVideo !== st.videoId || !st.segments.length) return;
     const player = document.getElementById('movie_player');
     if (player && player.classList.contains('ad-showing')) return;
-    const t = video.currentTime;
+    const now = video.currentTime;
     for (const seg of st.segments) {
       const key = `${seg.start}-${seg.end}`;
-      if (t >= seg.start && t < seg.end - 0.3 && !st.skipped.has(key)) {
+      if (now >= seg.start && now < seg.end - 0.3 && !st.skipped.has(key)) {
         st.skipped.add(key);
         video.currentTime = Math.min(seg.end, (video.duration || seg.end) - 0.1);
         showToast(seg, video);
-        report('sponsor', 1, { sec: Math.round(seg.end - t) });
+        report('sponsor', 1, { sec: Math.round(seg.end - now) });
         break;
       }
     }
@@ -202,7 +206,7 @@
   }
 
   // --- Dislike sayısı ----------------------------------------------------
-  const compact = new Intl.NumberFormat(document.documentElement.lang || navigator.language || 'tr', {
+  const compact = new Intl.NumberFormat(document.documentElement.lang || navigator.language || 'en', {
     notation: 'compact', maximumFractionDigits: 1,
   });
 
@@ -244,8 +248,8 @@
   }
 
   function removeDislikes() {
-    document.querySelectorAll('.adzero-dislikes').forEach((el) => el.remove());
-    document.querySelectorAll('.adzero-has-dislikes').forEach((el) => el.classList.remove('adzero-has-dislikes'));
+    document.querySelectorAll(`.${C.dl}`).forEach((el) => el.remove());
+    document.querySelectorAll(`.${C.dlBtn}`).forEach((el) => el.classList.remove(C.dlBtn));
   }
 
   function renderDislikes() {
@@ -253,14 +257,14 @@
     if (!show) { removeDislikes(); return; }
     const btn = findDislikeButton();
     if (!btn) return;
-    let span = btn.querySelector('.adzero-dislikes');
+    let span = btn.querySelector(`.${C.dl}`);
     if (!span) {
       removeDislikes();
       span = document.createElement('span');
-      span.className = 'adzero-dislikes';
+      span.className = C.dl;
       span.title = t('yt_dislike_title');
       btn.appendChild(span);
-      btn.classList.add('adzero-has-dislikes');
+      btn.classList.add(C.dlBtn);
     }
     const text = compact.format(st.dislikes);
     if (span.textContent !== text) span.textContent = text;
@@ -279,24 +283,20 @@
     const player = document.querySelector('.html5-video-player');
     const video = player && player.querySelector('video');
     handleAds(player, video);
+    handleEnforcement(video);
     hookVideo(video);
     const vid = currentVideoId();
     if (vid !== st.videoId) onVideoChange(vid);
     if (++tick % 4 === 0) renderDislikes(); // YouTube butonları yeniden çizerse geri ekle
   }
 
-  function applyLang() {
-    azSetLang(azResolveLang(s.lang));
-    document.documentElement.style.setProperty('--az-home-msg', JSON.stringify(t('yt_home_hidden')));
-  }
-
   chrome.storage.local.get(DEFAULTS, (settings) => {
     s = settings;
-    applyLang();
+    azSetLang(azResolveLang(s.lang));
     syncStyles();
 
     // Oynatıcı verisinden silinen reklamları say (youtube-main.js'ten gelir).
-    window.addEventListener('adzero:yt-stripped', () => { if (adblockOn()) report('youtube'); });
+    window.addEventListener(STRIPPED_EVENT, () => { if (adblockOn()) report('youtube'); });
 
     // Ayar değişince sayfayı yenilemeden uygula.
     chrome.storage.onChanged.addListener((changes, area) => {
@@ -306,7 +306,10 @@
         if (k in changes) { s[k] = changes[k].newValue ?? DEFAULTS[k]; relevant = true; }
       }
       if (!relevant) return;
-      if ('lang' in changes) applyLang();
+      if ('lang' in changes) {
+        azSetLang(azResolveLang(s.lang));
+        setCss('hideHome', ''); // metni yeni dille yeniden ekle
+      }
       syncStyles();
       if ('enabled' in changes || 'sponsor' in changes || 'sponsorCats' in changes) loadSegments(st.videoId);
       if ('enabled' in changes || 'dislikes' in changes) loadDislikes(st.videoId);

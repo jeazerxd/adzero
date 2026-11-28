@@ -5,7 +5,10 @@
   "protection": "Protection",
   "today_blocked": "Blocked today",
   "time_saved_line": "≈ {time} of ads you didn't have to watch",
-  "today_trackers": { "one": "{n} tracker couldn't follow you", "other": "{n} trackers couldn't follow you" },
+  "today_trackers": {
+    "one": "{n} tracker couldn't follow you",
+    "other": "{n} trackers couldn't follow you"
+  },
   "today_empty": "This fills up as you browse",
   "this_page": "This page",
   "page_unsupported": "Doesn't run on browser pages",
@@ -14,11 +17,26 @@
   "btn_pause_site": "Pause on this site",
   "btn_resume_site": "Resume on this site",
   "page_clean": "This page is clean, no ads or trackers found",
-  "unit_ads": { "one": "ad", "other": "ads" },
-  "unit_trackers": { "one": "tracker", "other": "trackers" },
-  "unit_boxes": { "one": "ad box hidden", "other": "ad boxes hidden" },
-  "unit_yt_ads": { "one": "YouTube ad", "other": "YouTube ads" },
-  "unit_sponsors": { "one": "sponsor segment", "other": "sponsor segments" },
+  "unit_ads": {
+    "one": "ad",
+    "other": "ads"
+  },
+  "unit_trackers": {
+    "one": "tracker",
+    "other": "trackers"
+  },
+  "unit_boxes": {
+    "one": "ad box hidden",
+    "other": "ad boxes hidden"
+  },
+  "unit_yt_ads": {
+    "one": "YouTube ad",
+    "other": "YouTube ads"
+  },
+  "unit_sponsors": {
+    "one": "sponsor segment",
+    "other": "sponsor segments"
+  },
   "stat_time_saved": "time saved",
   "extra_sponsor": "Sponsor skipping",
   "extra_sponsor_desc": "In-video sponsors on YouTube",
@@ -33,7 +51,6 @@
   "time_s": "{n} s",
   "time_m": "{n} min",
   "time_hm": "{h} h {m} min",
-
   "opt_title": "AdZero Settings",
   "opt_version": "Version {v}",
   "sec_protection": "Protection",
@@ -88,7 +105,6 @@
   "reset_confirm": "Delete all counters and monthly reports? This cannot be undone.",
   "toast_reset": "Statistics reset",
   "toast_saved": "Saved ✓",
-
   "report_title": "AdZero Monthly Report",
   "prev_month": "Previous month",
   "next_month": "Next month",
@@ -98,19 +114,87 @@
   "report_no_saved": "No time saved yet",
   "delta_more": "{n}% more than last month",
   "delta_less": "{n}% less than last month",
-  "fact_movies": { "one": "That's about {n} movie's worth of time 🎬", "other": "That's about {n} movies' worth of time 🎬" },
-  "fact_episodes": { "one": "That's about {n} TV episode 📺", "other": "That's about {n} TV episodes 📺" },
-  "fact_songs": { "one": "That's enough time for {n} song 🎵", "other": "That's enough time for {n} songs 🎵" },
-  "fact_trackers": { "one": "{n} time a script tried to track you and was stopped 👁️‍🗨️", "other": "{n} times a script tried to track you and was stopped 👁️‍🗨️" },
-  "fact_sponsors": { "one": "{n} sponsor segment skipped, {time} in total ⏭️", "other": "{n} sponsor segments skipped, {time} in total ⏭️" },
+  "fact_movies": {
+    "one": "That's about {n} movie's worth of time 🎬",
+    "other": "That's about {n} movies' worth of time 🎬"
+  },
+  "fact_episodes": {
+    "one": "That's about {n} TV episode 📺",
+    "other": "That's about {n} TV episodes 📺"
+  },
+  "fact_songs": {
+    "one": "That's enough time for {n} song 🎵",
+    "other": "That's enough time for {n} songs 🎵"
+  },
+  "fact_trackers": {
+    "one": "{n} time a script tried to track you and was stopped 👁️‍🗨️",
+    "other": "{n} times a script tried to track you and was stopped 👁️‍🗨️"
+  },
+  "fact_sponsors": {
+    "one": "{n} sponsor segment skipped, {time} in total ⏭️",
+    "other": "{n} sponsor segments skipped, {time} in total ⏭️"
+  },
   "btn_copy": "Copy to share",
   "copied": "Copied ✓",
   "report_empty": "No data for this month yet. The report fills up as you browse.",
   "share_text": "🛡️ With AdZero I blocked {n} ads and trackers in {month}",
   "share_saved": " and skipped ≈ {time} of ads!",
-
   "yt_skipped": "{cat} skipped · {n} s",
   "yt_undo": "Undo",
   "yt_dislike_title": "Dislike count: estimate from Return YouTube Dislike",
-  "yt_home_hidden": "AdZero focus mode: the home feed is hidden. Search for the video you want above."
+  "yt_home_hidden": "AdZero focus mode: the home feed is hidden. Search for the video you want above.",
+  "btn_pause_menu": "Pause ▾",
+  "pause_1h": "Pause for 1 hour",
+  "pause_forever": "Always pause on this site",
+  "page_paused_until": "Paused until {time}",
+  "btn_picker": "🎯 Hide an element",
+  "btn_broken": "🛠 Site broken?",
+  "unit_cookies": {
+    "one": "cookie banner rejected",
+    "other": "cookie banners rejected"
+  },
+  "picker_hint": "Click the element you want to hide · Esc to cancel",
+  "picker_selected": "Selected: {name}",
+  "picker_wider": "Wider",
+  "picker_narrower": "Narrower",
+  "picker_hide": "Hide",
+  "picker_cancel": "Cancel",
+  "picker_saved": "Hidden on this site ✓",
+  "cookies_title": "Reject cookie banners",
+  "cookies_desc": "Automatically clicks \"Reject\" on cookie consent pop-ups. If a site only offers \"Accept\", the banner is just hidden — nothing is accepted.",
+  "sec_lists": "Filter lists",
+  "lists_desc": "EasyList and EasyPrivacy, used by millions of people. They update themselves once a week.",
+  "lists_updated": "Last updated: {date}",
+  "lists_builtin": "Version bundled with the extension",
+  "btn_update_lists": "Update now",
+  "lists_updating": "Updating…",
+  "lists_done": "Updated: {n} rules",
+  "lists_failed": "Couldn't update. Check your internet connection.",
+  "sec_custom": "Elements you hid",
+  "custom_empty": "Nothing yet. Use \"🎯 Hide an element\" in the menu to add some.",
+  "custom_count": {
+    "one": "{n} element",
+    "other": "{n} elements"
+  },
+  "btn_remove": "Remove",
+  "paused_until": "until {time}",
+  "sec_backup": "Backup & sync",
+  "sync_title": "Sync with my Chrome account",
+  "sync_desc": "Your settings follow you to other computers signed in to the same Chrome account (counters are not synced).",
+  "btn_export": "Export settings",
+  "btn_import": "Import",
+  "toast_imported": "Settings imported",
+  "toast_import_failed": "Couldn't read that file",
+  "fact_cookies": {
+    "one": "{n} cookie banner rejected 🍪",
+    "other": "{n} cookie banners rejected 🍪"
+  },
+  "about_lists": "Ad and tracker filter lists: {el} and {ep} (GPLv3 / CC BY-SA 3.0).",
+  "welcome_title": "AdZero is installed 🎉",
+  "welcome_sub": "Ads, trackers and YouTube ads are now blocked. Two quick steps:",
+  "welcome_pin_title": "1. Pin the icon",
+  "welcome_pin_desc": "Click the 🧩 puzzle icon at the top right of your browser, then the 📌 pin next to AdZero.",
+  "welcome_choose": "2. Turn on what you like",
+  "welcome_done": "I'm ready",
+  "welcome_later": "You can change everything later in ⚙️ Settings."
 }

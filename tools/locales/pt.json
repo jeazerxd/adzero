@@ -5,7 +5,11 @@
   "protection": "Proteção",
   "today_blocked": "Bloqueados hoje",
   "time_saved_line": "≈ {time} de anúncios que você não precisou ver",
-  "today_trackers": { "one": "{n} rastreador não conseguiu te seguir", "many": "{n} rastreadores não conseguiram te seguir", "other": "{n} rastreadores não conseguiram te seguir" },
+  "today_trackers": {
+    "one": "{n} rastreador não conseguiu te seguir",
+    "many": "{n} rastreadores não conseguiram te seguir",
+    "other": "{n} rastreadores não conseguiram te seguir"
+  },
   "today_empty": "Isso vai enchendo enquanto você navega",
   "this_page": "Esta página",
   "page_unsupported": "Não funciona em páginas do navegador",
@@ -14,11 +18,31 @@
   "btn_pause_site": "Pausar neste site",
   "btn_resume_site": "Retomar neste site",
   "page_clean": "Esta página está limpa: nenhum anúncio ou rastreador encontrado",
-  "unit_ads": { "one": "anúncio", "many": "anúncios", "other": "anúncios" },
-  "unit_trackers": { "one": "rastreador", "many": "rastreadores", "other": "rastreadores" },
-  "unit_boxes": { "one": "bloco de anúncio oculto", "many": "blocos de anúncio ocultos", "other": "blocos de anúncio ocultos" },
-  "unit_yt_ads": { "one": "anúncio do YouTube", "many": "anúncios do YouTube", "other": "anúncios do YouTube" },
-  "unit_sponsors": { "one": "trecho patrocinado", "many": "trechos patrocinados", "other": "trechos patrocinados" },
+  "unit_ads": {
+    "one": "anúncio",
+    "many": "anúncios",
+    "other": "anúncios"
+  },
+  "unit_trackers": {
+    "one": "rastreador",
+    "many": "rastreadores",
+    "other": "rastreadores"
+  },
+  "unit_boxes": {
+    "one": "bloco de anúncio oculto",
+    "many": "blocos de anúncio ocultos",
+    "other": "blocos de anúncio ocultos"
+  },
+  "unit_yt_ads": {
+    "one": "anúncio do YouTube",
+    "many": "anúncios do YouTube",
+    "other": "anúncios do YouTube"
+  },
+  "unit_sponsors": {
+    "one": "trecho patrocinado",
+    "many": "trechos patrocinados",
+    "other": "trechos patrocinados"
+  },
   "stat_time_saved": "tempo economizado",
   "extra_sponsor": "Pular patrocínios",
   "extra_sponsor_desc": "Patrocínios dentro dos vídeos do YouTube",
@@ -33,7 +57,6 @@
   "time_s": "{n} s",
   "time_m": "{n} min",
   "time_hm": "{h} h {m} min",
-
   "opt_title": "Configurações do AdZero",
   "opt_version": "Versão {v}",
   "sec_protection": "Proteção",
@@ -88,7 +111,6 @@
   "reset_confirm": "Apagar todos os contadores e relatórios mensais? Isso não pode ser desfeito.",
   "toast_reset": "Estatísticas redefinidas",
   "toast_saved": "Salvo ✓",
-
   "report_title": "Relatório mensal do AdZero",
   "prev_month": "Mês anterior",
   "next_month": "Próximo mês",
@@ -98,19 +120,95 @@
   "report_no_saved": "Nenhum tempo economizado ainda",
   "delta_more": "{n}% a mais que no mês passado",
   "delta_less": "{n}% a menos que no mês passado",
-  "fact_movies": { "one": "Isso dá mais ou menos {n} filme 🎬", "many": "Isso dá uns {n} filmes 🎬", "other": "Isso dá uns {n} filmes 🎬" },
-  "fact_episodes": { "one": "Isso dá mais ou menos {n} episódio de série 📺", "many": "Isso dá uns {n} episódios de série 📺", "other": "Isso dá uns {n} episódios de série 📺" },
-  "fact_songs": { "one": "Dá tempo de ouvir {n} música 🎵", "many": "Dá tempo de ouvir {n} músicas 🎵", "other": "Dá tempo de ouvir {n} músicas 🎵" },
-  "fact_trackers": { "one": "{n} vez um script tentou te rastrear e foi barrado 👁️‍🗨️", "many": "{n} vezes um script tentou te rastrear e foi barrado 👁️‍🗨️", "other": "{n} vezes um script tentou te rastrear e foi barrado 👁️‍🗨️" },
-  "fact_sponsors": { "one": "{n} trecho patrocinado pulado, {time} no total ⏭️", "many": "{n} trechos patrocinados pulados, {time} no total ⏭️", "other": "{n} trechos patrocinados pulados, {time} no total ⏭️" },
+  "fact_movies": {
+    "one": "Isso dá mais ou menos {n} filme 🎬",
+    "many": "Isso dá uns {n} filmes 🎬",
+    "other": "Isso dá uns {n} filmes 🎬"
+  },
+  "fact_episodes": {
+    "one": "Isso dá mais ou menos {n} episódio de série 📺",
+    "many": "Isso dá uns {n} episódios de série 📺",
+    "other": "Isso dá uns {n} episódios de série 📺"
+  },
+  "fact_songs": {
+    "one": "Dá tempo de ouvir {n} música 🎵",
+    "many": "Dá tempo de ouvir {n} músicas 🎵",
+    "other": "Dá tempo de ouvir {n} músicas 🎵"
+  },
+  "fact_trackers": {
+    "one": "{n} vez um script tentou te rastrear e foi barrado 👁️‍🗨️",
+    "many": "{n} vezes um script tentou te rastrear e foi barrado 👁️‍🗨️",
+    "other": "{n} vezes um script tentou te rastrear e foi barrado 👁️‍🗨️"
+  },
+  "fact_sponsors": {
+    "one": "{n} trecho patrocinado pulado, {time} no total ⏭️",
+    "many": "{n} trechos patrocinados pulados, {time} no total ⏭️",
+    "other": "{n} trechos patrocinados pulados, {time} no total ⏭️"
+  },
   "btn_copy": "Copiar para compartilhar",
   "copied": "Copiado ✓",
   "report_empty": "Ainda não há dados deste mês. O relatório vai enchendo enquanto você navega.",
   "share_text": "🛡️ Com o AdZero bloqueei {n} anúncios e rastreadores em {month}",
   "share_saved": " e pulei ≈ {time} de anúncios!",
-
   "yt_skipped": "{cat} pulado · {n} s",
   "yt_undo": "Desfazer",
   "yt_dislike_title": "\"Não gostei\": estimativa do Return YouTube Dislike",
-  "yt_home_hidden": "Modo foco do AdZero: o feed inicial está oculto. Pesquise acima o vídeo que você quer."
+  "yt_home_hidden": "Modo foco do AdZero: o feed inicial está oculto. Pesquise acima o vídeo que você quer.",
+  "btn_pause_menu": "Pausar ▾",
+  "pause_1h": "Pausar por 1 hora",
+  "pause_forever": "Sempre pausar neste site",
+  "page_paused_until": "Pausado até {time}",
+  "btn_picker": "🎯 Ocultar um elemento",
+  "btn_broken": "🛠 Site com problema?",
+  "unit_cookies": {
+    "one": "aviso de cookies rejeitado",
+    "many": "avisos de cookies rejeitados",
+    "other": "avisos de cookies rejeitados"
+  },
+  "picker_hint": "Clique no elemento que você quer ocultar · Esc para cancelar",
+  "picker_selected": "Selecionado: {name}",
+  "picker_wider": "Ampliar",
+  "picker_narrower": "Reduzir",
+  "picker_hide": "Ocultar",
+  "picker_cancel": "Cancelar",
+  "picker_saved": "Oculto neste site ✓",
+  "cookies_title": "Rejeitar avisos de cookies",
+  "cookies_desc": "Clica automaticamente em \"Rejeitar\" nos pop-ups de consentimento de cookies. Se um site só oferece \"Aceitar\", o aviso é apenas ocultado — nada é aceito.",
+  "sec_lists": "Listas de filtros",
+  "lists_desc": "EasyList e EasyPrivacy, usadas por milhões de pessoas. Elas se atualizam sozinhas uma vez por semana.",
+  "lists_updated": "Última atualização: {date}",
+  "lists_builtin": "Versão incluída na extensão",
+  "btn_update_lists": "Atualizar agora",
+  "lists_updating": "Atualizando…",
+  "lists_done": "Atualizado: {n} regras",
+  "lists_failed": "Não foi possível atualizar. Verifique sua conexão com a internet.",
+  "sec_custom": "Elementos que você ocultou",
+  "custom_empty": "Nada ainda. Use \"🎯 Ocultar um elemento\" no menu para adicionar.",
+  "custom_count": {
+    "one": "{n} elemento",
+    "many": "{n} elementos",
+    "other": "{n} elementos"
+  },
+  "btn_remove": "Remover",
+  "paused_until": "até {time}",
+  "sec_backup": "Backup e sincronização",
+  "sync_title": "Sincronizar com minha conta do Chrome",
+  "sync_desc": "Suas configurações acompanham você em outros computadores conectados à mesma conta do Chrome (os contadores não são sincronizados).",
+  "btn_export": "Exportar configurações",
+  "btn_import": "Importar",
+  "toast_imported": "Configurações importadas",
+  "toast_import_failed": "Não foi possível ler esse arquivo",
+  "fact_cookies": {
+    "one": "{n} aviso de cookies rejeitado 🍪",
+    "many": "{n} avisos de cookies rejeitados 🍪",
+    "other": "{n} avisos de cookies rejeitados 🍪"
+  },
+  "about_lists": "Listas de filtros de anúncios e rastreadores: {el} e {ep} (GPLv3 / CC BY-SA 3.0).",
+  "welcome_title": "O AdZero foi instalado 🎉",
+  "welcome_sub": "Anúncios, rastreadores e anúncios do YouTube agora estão bloqueados. Dois passos rápidos:",
+  "welcome_pin_title": "1. Fixe o ícone",
+  "welcome_pin_desc": "Clique no ícone de quebra-cabeça 🧩 no canto superior direito do navegador e depois no alfinete 📌 ao lado do AdZero.",
+  "welcome_choose": "2. Ative o que quiser",
+  "welcome_done": "Tudo pronto",
+  "welcome_later": "Você pode mudar tudo depois em ⚙️ Configurações."
 }

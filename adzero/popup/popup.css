@@ -38,7 +38,27 @@ body.disabled #status { color: var(--muted); }
 }
 .page-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .page-title { min-width: 0; flex: 1; }
-.page-head button { flex: 0 1 auto; max-width: 52%; white-space: normal; line-height: 1.25; text-align: center; }
+.pause { position: relative; flex: 0 1 auto; max-width: 52%; }
+.pause > button { width: 100%; white-space: normal; line-height: 1.25; text-align: center; }
+.menu {
+  position: absolute;
+  inset-inline-end: 0;
+  top: calc(100% + 4px);
+  z-index: 10;
+  display: grid;
+  min-width: 190px;
+  padding: 4px;
+  border-radius: 10px;
+  background: var(--card-2);
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .35);
+}
+.menu[hidden] { display: none; }
+.menu button { background: transparent; text-align: start; white-space: normal; }
+.menu button:hover { background: var(--accent-soft); filter: none; }
+
+.tools { display: flex; gap: 6px; margin-top: 8px; }
+.tools button { flex: 1 1 0; font-size: 12px; padding: 6px 8px; white-space: normal; line-height: 1.2; }
 .page-title b { display: block; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .page-title small { color: var(--muted); }
 body.paused .page-title small { color: var(--warn); }
@@ -75,17 +95,20 @@ body.paused .page-title small { color: var(--warn); }
 .stat strong { font-size: 18px; font-variant-numeric: tabular-nums; }
 .stat span { color: var(--muted); font-size: 12px; }
 
-.extras { margin: 8px 16px 0; padding: 2px 12px; background: var(--card); border-radius: 12px; }
-.extras .row {
+.extras { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 16px 0; }
+.mini {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  padding: 5px 0;
+  gap: 8px;
+  padding: 7px 10px 7px 12px;
+  border-radius: 12px;
+  background: var(--card);
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 1.2;
+  cursor: pointer;
 }
-.extras .row + .row { border-top: 1px solid var(--line); }
-.extras b { display: block; font-weight: 600; }
-.extras small { color: var(--muted); font-size: 11px; }
 
 body.disabled .hero,
 body.disabled .page,

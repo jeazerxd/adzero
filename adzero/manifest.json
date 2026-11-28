@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "AdZero",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "__MSG_ext_desc__",
   "icons": {
     "16": "icons/icon16.png",
@@ -28,6 +28,7 @@
     "declarativeNetRequest",
     "declarativeNetRequestFeedback",
     "storage",
+    "unlimitedStorage",
     "scripting",
     "alarms"
   ],
@@ -50,6 +51,16 @@
         "id": "youtube",
         "enabled": true,
         "path": "rules/youtube.json"
+      },
+      {
+        "id": "easylist",
+        "enabled": true,
+        "path": "rules/easylist.json"
+      },
+      {
+        "id": "easyprivacy",
+        "enabled": true,
+        "path": "rules/easyprivacy.json"
       }
     ]
   },

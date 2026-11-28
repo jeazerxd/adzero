@@ -5,7 +5,11 @@
   "protection": "Protection",
   "today_blocked": "Bloqués aujourd'hui",
   "time_saved_line": "≈ {time} de pubs que vous n'avez pas eu à regarder",
-  "today_trackers": { "one": "{n} traqueur n'a pas pu vous suivre", "many": "{n} de traqueurs n'ont pas pu vous suivre", "other": "{n} traqueurs n'ont pas pu vous suivre" },
+  "today_trackers": {
+    "one": "{n} traqueur n'a pas pu vous suivre",
+    "many": "{n} de traqueurs n'ont pas pu vous suivre",
+    "other": "{n} traqueurs n'ont pas pu vous suivre"
+  },
   "today_empty": "Se remplit au fil de votre navigation",
   "this_page": "Cette page",
   "page_unsupported": "Ne fonctionne pas sur les pages du navigateur",
@@ -14,11 +18,31 @@
   "btn_pause_site": "Pause sur ce site",
   "btn_resume_site": "Reprendre sur ce site",
   "page_clean": "Cette page est propre : aucune pub ni aucun traqueur",
-  "unit_ads": { "one": "pub", "many": "de pubs", "other": "pubs" },
-  "unit_trackers": { "one": "traqueur", "many": "de traqueurs", "other": "traqueurs" },
-  "unit_boxes": { "one": "bloc pub masqué", "many": "de blocs pub masqués", "other": "blocs pub masqués" },
-  "unit_yt_ads": { "one": "pub YouTube", "many": "de pubs YouTube", "other": "pubs YouTube" },
-  "unit_sponsors": { "one": "segment sponsorisé", "many": "de segments sponsorisés", "other": "segments sponsorisés" },
+  "unit_ads": {
+    "one": "pub",
+    "many": "de pubs",
+    "other": "pubs"
+  },
+  "unit_trackers": {
+    "one": "traqueur",
+    "many": "de traqueurs",
+    "other": "traqueurs"
+  },
+  "unit_boxes": {
+    "one": "bloc pub masqué",
+    "many": "de blocs pub masqués",
+    "other": "blocs pub masqués"
+  },
+  "unit_yt_ads": {
+    "one": "pub YouTube",
+    "many": "de pubs YouTube",
+    "other": "pubs YouTube"
+  },
+  "unit_sponsors": {
+    "one": "segment sponsorisé",
+    "many": "de segments sponsorisés",
+    "other": "segments sponsorisés"
+  },
   "stat_time_saved": "temps gagné",
   "extra_sponsor": "Saut des sponsors",
   "extra_sponsor_desc": "Sponsors intégrés aux vidéos YouTube",
@@ -33,7 +57,6 @@
   "time_s": "{n} s",
   "time_m": "{n} min",
   "time_hm": "{h} h {m} min",
-
   "opt_title": "Paramètres d'AdZero",
   "opt_version": "Version {v}",
   "sec_protection": "Protection",
@@ -88,7 +111,6 @@
   "reset_confirm": "Supprimer tous les compteurs et rapports mensuels ? Cette action est irréversible.",
   "toast_reset": "Statistiques réinitialisées",
   "toast_saved": "Enregistré ✓",
-
   "report_title": "Rapport mensuel AdZero",
   "prev_month": "Mois précédent",
   "next_month": "Mois suivant",
@@ -98,19 +120,95 @@
   "report_no_saved": "Aucun temps gagné pour l'instant",
   "delta_more": "{n} % de plus que le mois dernier",
   "delta_less": "{n} % de moins que le mois dernier",
-  "fact_movies": { "one": "Soit environ {n} film 🎬", "many": "Soit environ {n} de films 🎬", "other": "Soit environ {n} films 🎬" },
-  "fact_episodes": { "one": "Soit environ {n} épisode de série 📺", "many": "Soit environ {n} d'épisodes de série 📺", "other": "Soit environ {n} épisodes de série 📺" },
-  "fact_songs": { "one": "De quoi écouter {n} chanson 🎵", "many": "De quoi écouter {n} de chansons 🎵", "other": "De quoi écouter {n} chansons 🎵" },
-  "fact_trackers": { "one": "{n} fois, un script a tenté de vous pister et a été bloqué 👁️‍🗨️", "many": "{n} de fois, un script a tenté de vous pister et a été bloqué 👁️‍🗨️", "other": "{n} fois, un script a tenté de vous pister et a été bloqué 👁️‍🗨️" },
-  "fact_sponsors": { "one": "{n} segment sponsorisé sauté, {time} au total ⏭️", "many": "{n} de segments sponsorisés sautés, {time} au total ⏭️", "other": "{n} segments sponsorisés sautés, {time} au total ⏭️" },
+  "fact_movies": {
+    "one": "Soit environ {n} film 🎬",
+    "many": "Soit environ {n} de films 🎬",
+    "other": "Soit environ {n} films 🎬"
+  },
+  "fact_episodes": {
+    "one": "Soit environ {n} épisode de série 📺",
+    "many": "Soit environ {n} d'épisodes de série 📺",
+    "other": "Soit environ {n} épisodes de série 📺"
+  },
+  "fact_songs": {
+    "one": "De quoi écouter {n} chanson 🎵",
+    "many": "De quoi écouter {n} de chansons 🎵",
+    "other": "De quoi écouter {n} chansons 🎵"
+  },
+  "fact_trackers": {
+    "one": "{n} fois, un script a tenté de vous pister et a été bloqué 👁️‍🗨️",
+    "many": "{n} de fois, un script a tenté de vous pister et a été bloqué 👁️‍🗨️",
+    "other": "{n} fois, un script a tenté de vous pister et a été bloqué 👁️‍🗨️"
+  },
+  "fact_sponsors": {
+    "one": "{n} segment sponsorisé sauté, {time} au total ⏭️",
+    "many": "{n} de segments sponsorisés sautés, {time} au total ⏭️",
+    "other": "{n} segments sponsorisés sautés, {time} au total ⏭️"
+  },
   "btn_copy": "Copier pour partager",
   "copied": "Copié ✓",
   "report_empty": "Pas encore de données pour ce mois. Le rapport se remplit au fil de votre navigation.",
   "share_text": "🛡️ Avec AdZero, j'ai bloqué {n} pubs et traqueurs en {month}",
   "share_saved": " et évité ≈ {time} de pubs !",
-
   "yt_skipped": "{cat} sauté · {n} s",
   "yt_undo": "Annuler",
   "yt_dislike_title": "« Je n'aime pas » : estimation de Return YouTube Dislike",
-  "yt_home_hidden": "Mode concentration AdZero : le fil d'accueil est masqué. Recherchez la vidéo voulue ci-dessus."
+  "yt_home_hidden": "Mode concentration AdZero : le fil d'accueil est masqué. Recherchez la vidéo voulue ci-dessus.",
+  "btn_pause_menu": "Pause ▾",
+  "pause_1h": "Pause pendant 1 heure",
+  "pause_forever": "Toujours en pause sur ce site",
+  "page_paused_until": "En pause jusqu'à {time}",
+  "btn_picker": "🎯 Masquer un élément",
+  "btn_broken": "🛠 Site cassé ?",
+  "unit_cookies": {
+    "one": "bannière cookies refusée",
+    "many": "de bannières cookies refusées",
+    "other": "bannières cookies refusées"
+  },
+  "picker_hint": "Cliquez sur l'élément à masquer · Échap pour annuler",
+  "picker_selected": "Sélection : {name}",
+  "picker_wider": "Élargir",
+  "picker_narrower": "Affiner",
+  "picker_hide": "Masquer",
+  "picker_cancel": "Annuler",
+  "picker_saved": "Masqué sur ce site ✓",
+  "cookies_title": "Refuser les bannières cookies",
+  "cookies_desc": "Clique automatiquement sur « Refuser » dans les fenêtres de consentement aux cookies. Si un site ne propose que « Accepter », la bannière est simplement masquée — rien n'est accepté.",
+  "sec_lists": "Listes de filtres",
+  "lists_desc": "EasyList et EasyPrivacy, utilisées par des millions de personnes. Elles se mettent à jour toutes seules une fois par semaine.",
+  "lists_updated": "Dernière mise à jour : {date}",
+  "lists_builtin": "Version fournie avec l'extension",
+  "btn_update_lists": "Mettre à jour",
+  "lists_updating": "Mise à jour…",
+  "lists_done": "Mis à jour : {n} règles",
+  "lists_failed": "Échec de la mise à jour. Vérifiez votre connexion Internet.",
+  "sec_custom": "Éléments que vous avez masqués",
+  "custom_empty": "Rien pour l'instant. Utilisez « 🎯 Masquer un élément » dans le menu pour en ajouter.",
+  "custom_count": {
+    "one": "{n} élément",
+    "many": "{n} d'éléments",
+    "other": "{n} éléments"
+  },
+  "btn_remove": "Retirer",
+  "paused_until": "jusqu'à {time}",
+  "sec_backup": "Sauvegarde et synchronisation",
+  "sync_title": "Synchroniser avec mon compte Chrome",
+  "sync_desc": "Vos paramètres vous suivent sur les autres ordinateurs connectés au même compte Chrome (les compteurs ne sont pas synchronisés).",
+  "btn_export": "Exporter les paramètres",
+  "btn_import": "Importer",
+  "toast_imported": "Paramètres importés",
+  "toast_import_failed": "Impossible de lire ce fichier",
+  "fact_cookies": {
+    "one": "{n} bannière cookies refusée 🍪",
+    "many": "{n} de bannières cookies refusées 🍪",
+    "other": "{n} bannières cookies refusées 🍪"
+  },
+  "about_lists": "Listes de filtres pubs et traqueurs : {el} et {ep} (GPLv3 / CC BY-SA 3.0).",
+  "welcome_title": "AdZero est installé 🎉",
+  "welcome_sub": "Les pubs, les traqueurs et les pubs YouTube sont désormais bloqués. Deux étapes rapides :",
+  "welcome_pin_title": "1. Épinglez l'icône",
+  "welcome_pin_desc": "Cliquez sur l'icône puzzle 🧩 en haut à droite du navigateur, puis sur l'épingle 📌 à côté d'AdZero.",
+  "welcome_choose": "2. Activez ce qui vous plaît",
+  "welcome_done": "C'est parti",
+  "welcome_later": "Vous pourrez tout modifier plus tard dans ⚙️ Paramètres."
 }

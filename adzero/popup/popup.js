@@ -1,6 +1,19 @@
 let tab = null;
 let host = null;
+let settings = null;
 const tabKey = () => `tab:${tab?.id}`;
+const HOUR = 60 * 60 * 1000;
+
+const matchesHost = (h, entry) => h === entry || h.endsWith('.' + entry);
+// Bu site durdurulmuş mu? { forever, until } ya da null
+function pauseState(s) {
+  if (!host) return null;
+  if (s.allowlist.some((e) => matchesHost(host, e))) return { forever: true };
+  const now = Date.now();
+  const until = Math.max(0, ...Object.entries(s.pauses || {})
+    .filter(([e, u]) => u > now && matchesHost(host, e)).map(([, u]) => u));
+  return until ? { until } : null;
+}
 
 function chip(text, value, cls = '') {
   const el = document.createElement('span');
@@ -14,7 +27,7 @@ function chip(text, value, cls = '') {
 function renderPage(s, p) {
   const box = $('pageStats');
   box.textContent = '';
-  if (!host || !s.enabled || s.allowlist.includes(host)) return;
+  if (!host || !s.enabled || pauseState(s)) return;
   p = { ...ZERO, ...p };
   const parts = [
     ['unit_ads', p.network],
@@ -22,6 +35,7 @@ function renderPage(s, p) {
     ['unit_boxes', p.cosmetic],
     ['unit_yt_ads', p.youtube],
     ['unit_sponsors', p.sponsor],
+    ['unit_cookies', p.cookies],
   ].filter(([, v]) => v > 0);
   if (parts.length === 0) {
     box.append(chip(t('page_clean'), '✓', 'clean'));
@@ -31,7 +45,7 @@ function renderPage(s, p) {
 }
 
 function render(s, tabStats) {
-  // Ayarlar
+  settings = s;
   $('enabled').checked = s.enabled;
   $('sponsor').checked = s.sponsor;
   $('dislikes').checked = s.dislikes;
@@ -59,17 +73,21 @@ function render(s, tabStats) {
   $('saved').textContent = fmtTime(savedOf(tot));
 
   // Bu sayfa
+  const paused = pauseState(s);
+  document.body.classList.toggle('paused', !!paused);
   if (!host) {
     $('site').textContent = t('this_page');
     $('siteState').textContent = t('page_unsupported');
-    $('siteBtn').textContent = t('btn_pause_site');
-    $('siteBtn').disabled = true;
+    $('siteBtn').textContent = t('btn_pause_menu');
+    for (const id of ['siteBtn', 'picker', 'broken']) $(id).disabled = true;
   } else {
-    const paused = s.allowlist.includes(host);
-    document.body.classList.toggle('paused', paused);
     $('site').textContent = host;
-    $('siteState').textContent = t(paused ? 'page_paused' : 'page_protected');
-    $('siteBtn').textContent = t(paused ? 'btn_resume_site' : 'btn_pause_site');
+    $('siteState').textContent = !paused ? t('page_protected')
+      : paused.forever ? t('page_paused')
+        : t('page_paused_until', { time: new Date(paused.until).toLocaleTimeString(AZ_LANG, { hour: '2-digit', minute: '2-digit' }) });
+    $('siteBtn').textContent = t(paused ? 'btn_resume_site' : 'btn_pause_menu');
+    $('picker').disabled = !!paused || !s.enabled;
+    $('broken').disabled = !!paused || !s.enabled;
   }
   renderPage(s, tabStats);
 }
@@ -81,6 +99,23 @@ async function refresh() {
 }
 
 const askReload = () => { if (host) $('reloadBar').hidden = false; };
+const closeMenu = () => { $('pauseMenu').hidden = true; $('siteBtn').setAttribute('aria-expanded', 'false'); };
+
+async function setPause(kind) {
+  const { allowlist, pauses } = await chrome.storage.local.get({ allowlist: [], pauses: {} });
+  if (kind === 'resume') {
+    await chrome.storage.local.set({
+      allowlist: allowlist.filter((e) => !matchesHost(host, e)),
+      pauses: Object.fromEntries(Object.entries(pauses).filter(([e]) => !matchesHost(host, e))),
+    });
+  } else if (kind === 'forever') {
+    await chrome.storage.local.set({ allowlist: [...new Set([...allowlist, host])] });
+  } else {
+    await chrome.storage.local.set({ pauses: { ...pauses, [host]: Date.now() + HOUR } });
+  }
+  // Arka planın kuralları uygulamasını bekle (yenilemeden önce hazır olsun).
+  await chrome.runtime.sendMessage({ type: 'apply' }).catch(() => {});
+}
 
 async function init() {
   await azReady;
@@ -104,10 +139,39 @@ async function init() {
   }
 
   $('siteBtn').addEventListener('click', async () => {
-    const { allowlist } = await chrome.storage.local.get({ allowlist: [] });
-    const next = allowlist.includes(host) ? allowlist.filter((h) => h !== host) : [...allowlist, host];
-    await chrome.storage.local.set({ allowlist: next });
+    if (pauseState(settings)) {
+      await setPause('resume');
+      askReload();
+      return;
+    }
+    const open = $('pauseMenu').hidden;
+    $('pauseMenu').hidden = !open;
+    $('siteBtn').setAttribute('aria-expanded', String(open));
+  });
+  $('pauseMenu').addEventListener('click', async (e) => {
+    const kind = e.target.closest('[data-pause]')?.dataset.pause;
+    if (!kind) return;
+    closeMenu();
+    await setPause(kind);
     askReload();
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
+  document.addEventListener('click', (e) => { if (!e.target.closest('.pause')) closeMenu(); });
+
+  // "Bu öğeyi gizle": seçiciyi sayfaya yükle, menüyü kapat.
+  $('picker').addEventListener('click', async () => {
+    await chrome.scripting.executeScript({
+      target: { tabId: tab.id },
+      files: ['shared/locales.js', 'shared/i18n.js', 'content/picker.js'],
+    }).catch(() => {});
+    window.close();
+  });
+
+  // "Site bozuk mu?": bu siteyi 1 saat durdur ve sayfayı yenile.
+  $('broken').addEventListener('click', async () => {
+    await setPause('hour');
+    chrome.tabs.reload(tab.id);
+    window.close();
   });
 
   $('reload').addEventListener('click', () => {
@@ -121,7 +185,7 @@ async function init() {
 
   // Menü açıkken sayaçlar ve ayarlar canlı güncellensin.
   chrome.storage.onChanged.addListener((changes) => {
-    if (changes.stats || changes.today || changes.enabled || changes.allowlist
+    if (changes.stats || changes.today || changes.enabled || changes.allowlist || changes.pauses
       || changes.sponsor || changes.dislikes || changes[tabKey()]) refresh();
   });
 }
