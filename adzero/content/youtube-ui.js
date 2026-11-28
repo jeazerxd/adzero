@@ -57,7 +57,9 @@
     ytm-promoted-sparkles-web-renderer, ytm-companion-ad-renderer, ad-slot-renderer,
     ytd-enforcement-message-view-model, tp-yt-paper-dialog:has(ytd-enforcement-message-view-model)){display:none!important}
     body:has(ytd-enforcement-message-view-model) tp-yt-iron-overlay-backdrop{display:none!important}`;
-  const UI_CSS = `.${C.dlBtn}{width:auto!important;padding:0 14px 0 12px!important}
+  // Kullanıcı stilleri sitenin stillerine yenilir; !important olmayan her bildirimi güçlendir.
+  const important = (css) => css.replace(/([^;{}]+:[^;{}!]+)(;|})/g, '$1!important$2');
+  const UI_CSS = important(`.${C.dlBtn}{width:auto!important;padding:0 14px 0 12px!important}
     .${C.dl}{margin-inline-start:6px;font-size:14px;font-weight:500;line-height:1;white-space:nowrap}
     .${C.toast}{position:absolute;left:12px;bottom:64px;z-index:70;display:flex;align-items:center;gap:10px;
       padding:8px 10px 8px 12px;border-radius:10px;background:rgba(18,18,20,.92);color:#fff;
@@ -70,7 +72,7 @@
     .${C.ov}{position:absolute;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;
       gap:6px;padding:16px;background:#0f0f0f;color:#f1f1f1;font:500 15px/1.4 Roboto,Arial,sans-serif;text-align:center;pointer-events:none}
     .${C.ov} b{font-size:18px;font-weight:600}
-    .${C.ov} span{opacity:.72;font-size:13px;font-variant-numeric:tabular-nums}`;
+    .${C.ov} span{opacity:.72;font-size:13px;font-variant-numeric:tabular-nums}`);
   const FOCUS_CSS = {
     hideShorts: `:is(ytd-reel-shelf-renderer, ytd-rich-shelf-renderer[is-shorts],
       ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]),
@@ -228,6 +230,13 @@
     if (!video || hooked.has(video)) return;
     hooked.add(video);
     video.addEventListener('timeupdate', onTimeUpdate);
+    // Reklamdan reklama geçerken YouTube sesi bir anlığına açabilir: yeni reklam
+    // videosu yüklenir yüklenmez (döngüyü beklemeden) sessize al.
+    const muteIfAd = () => {
+      const player = video.closest('.html5-video-player');
+      if (player && player.classList.contains('ad-showing') && s && adblockOn()) video.muted = true;
+    };
+    for (const ev of ['loadstart', 'loadeddata', 'playing', 'volumechange']) video.addEventListener(ev, muteIfAd);
   }
 
   // --- Dislike sayısı ----------------------------------------------------
