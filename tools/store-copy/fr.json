@@ -1,0 +1,79 @@
+{
+  "shots": {
+    "youtube": {
+      "headline": "YouTube.<br><em>Sans les pubs.</em>",
+      "sub": "Les pubs vidéo sont masquées et passées automatiquement. Sautez les sponsors, revoyez les « Je n'aime pas » et masquez les Shorts si vous voulez.",
+      "chips": [
+        "Vidéos sans pub",
+        "Saut des sponsors",
+        "Compteur de « Je n'aime pas »",
+        "Masquer les Shorts"
+      ]
+    },
+    "popup": {
+      "headline": "Pubs bloquées.<br><em>Pages plus rapides.</em>",
+      "sub": "Bloque pubs et traqueurs sur tous les sites grâce au moteur intégré du navigateur, et vous montre exactement ce qu'il a stoppé.",
+      "chips": [
+        "EasyList + EasyPrivacy",
+        "Bloque les traqueurs",
+        "Pause sur un site en un clic"
+      ]
+    },
+    "cookies": {
+      "headline": "Bandeaux cookies ?<br><em>Refusés pour vous.</em>",
+      "sub": "AdZero clique automatiquement sur « Refuser » dans les bandeaux de consentement, et n'accepte jamais rien à votre place.",
+      "chips": [
+        "40+ outils de consentement",
+        "N'accepte jamais",
+        "Fonctionne en 14 langues"
+      ]
+    },
+    "report": {
+      "headline": "Tout ce que vous<br><em>n'avez pas</em> subi.",
+      "sub": "Un rapport mensuel des pubs et traqueurs bloqués et du temps gagné. Vos statistiques ne quittent jamais votre appareil.",
+      "chips": [
+        "Rapport mensuel",
+        "Résumé à partager",
+        "Aucune donnée collectée"
+      ]
+    },
+    "options": {
+      "headline": "Vos règles.<br><em>14 langues.</em>",
+      "sub": "Thème sombre ou clair, mode concentration pour YouTube, sites en pause, éléments masqués et sauvegarde des paramètres.",
+      "chips": [
+        "Thèmes",
+        "Mode concentration",
+        "14 langues",
+        "Sauvegarde des paramètres"
+      ]
+    }
+  },
+  "mock": {
+    "toast": "Segment sponsorisé sauté · 42 s",
+    "undo": "Annuler",
+    "videoTitle": "Votre vidéo préférée, sans interruption",
+    "channel": "Nom de la chaîne",
+    "likes": "36 k",
+    "dislikes": "1,8 k",
+    "adsBlocked": "0 pub",
+    "site": "actu-du-jour.example",
+    "cookieText": "Nous utilisons des cookies pour améliorer votre expérience et vous proposer des publicités personnalisées.",
+    "accept": "Tout accepter",
+    "reject": "Tout refuser",
+    "settings": "Paramétrer",
+    "rejected": "AdZero a refusé les cookies"
+  },
+  "promo": "Bloqueur de pub pour YouTube et le Web.",
+  "promoChips": [
+    "Gratuit",
+    "Aucune donnée collectée"
+  ],
+  "marquee": {
+    "headline": "Bloqueur de pub pour<br><em>YouTube et le Web.</em>",
+    "sub": "Bloque pubs et traqueurs, masque les pubs YouTube, saute les sponsors et refuse les bandeaux cookies. Gratuit, léger et respectueux de votre vie privée."
+  },
+  "win": [
+    "Rapport mensuel",
+    "Paramètres"
+  ]
+}

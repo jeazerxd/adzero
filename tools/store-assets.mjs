@@ -20,7 +20,7 @@
 // Not: Chrome, eklenti klasörüne _metadata/ yazabilir; bu script onu (önceden yoksa) siler.
 
 import { spawn, execSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -45,93 +45,15 @@ const CHROME_CANDIDATES = [
   '/usr/bin/google-chrome',
 ].filter(Boolean);
 
-// --- Metinler ---------------------------------------------------------------
-// Görseller arama niyetine göre sıralı: YouTube (en çok aranan) → menü → çerez → rapor → ayarlar.
-const COPY = {
-  en: {
-    shots: {
-      youtube: {
-        headline: 'YouTube.<br><em>Without the ads.</em>',
-        sub: 'Video ads are hidden and skipped automatically. Skip sponsor segments, see the dislike count again and hide Shorts if you like.',
-        chips: ['Ad-free videos', 'Sponsor skipping', 'Dislike count', 'Hide Shorts'],
-      },
-      popup: {
-        headline: 'Ads gone.<br><em>Pages faster.</em>',
-        sub: 'Blocks ads and trackers on every site with the browser\'s built-in engine — and shows you exactly what it stopped.',
-        chips: ['EasyList + EasyPrivacy', 'Blocks trackers', 'Pause any site in one click'],
-      },
-      cookies: {
-        headline: 'Cookie pop-ups?<br><em>Rejected for you.</em>',
-        sub: 'AdZero clicks "Reject" on cookie consent banners automatically — and never accepts anything on your behalf.',
-        chips: ['40+ consent tools', 'Never accepts', 'Works in 14 languages'],
-      },
-      report: {
-        headline: 'See what you<br><em>didn\'t</em> have to watch.',
-        sub: 'A monthly report of blocked ads, trackers and the time you saved. Your stats never leave your device.',
-        chips: ['Monthly report', 'Shareable summary', 'No data collected'],
-      },
-      options: {
-        headline: 'Your rules.<br><em>14 languages.</em>',
-        sub: 'Dark or light theme, focus mode for YouTube, paused sites, hidden elements and settings backup.',
-        chips: ['Themes', 'Focus mode', '14 languages', 'Settings backup'],
-      },
-    },
-    mock: {
-      toast: 'Sponsor segment skipped · 42 s', undo: 'Undo', videoTitle: 'Your favourite video, without interruptions',
-      channel: 'Channel name', likes: '36K', dislikes: '1.8K', adsBlocked: '0 ads',
-      site: 'daily-news.example', cookieText: 'We use cookies to improve your experience and show you personalised ads.',
-      accept: 'Accept all', reject: 'Reject all', settings: 'Settings', rejected: 'AdZero rejected the cookies',
-    },
-    promo: 'Ad blocker for YouTube & the web.',
-    promoChips: ['Free', 'No data collected'],
-    marquee: { headline: 'Ad blocker for<br><em>YouTube & the web.</em>', sub: 'Blocks ads and trackers, hides YouTube ads, skips sponsors and rejects cookie pop-ups — free, light and private.' },
-    win: ['Monthly report', 'Settings'],
-  },
-  tr: {
-    shots: {
-      youtube: {
-        headline: 'YouTube.<br><em>Reklamsız.</em>',
-        sub: 'Video reklamları kendiliğinden gizlenir ve atlanır. Sponsor kısımlarını atla, dislike sayısını gör, istersen Shorts\'u gizle.',
-        chips: ['Reklamsız video', 'Sponsor atlama', 'Dislike sayısı', 'Shorts gizleme'],
-      },
-      popup: {
-        headline: 'Reklamlar gitti.<br><em>Sayfalar hızlandı.</em>',
-        sub: 'Tarayıcının yerleşik motoruyla her sitede reklam ve takipçileri engeller, neyi durdurduğunu da gösterir.',
-        chips: ['EasyList + EasyPrivacy', 'Takipçi engelleme', 'Tek tıkla sitede durdur'],
-      },
-      cookies: {
-        headline: 'Çerez pencereleri?<br><em>Senin yerine reddedildi.</em>',
-        sub: 'Çerez izin pencerelerinde "Reddet"e kendiliğinden basar; senin adına asla bir şeyi kabul etmez.',
-        chips: ['40+ çerez sistemi', 'Asla kabul etmez', '14 dilde çalışır'],
-      },
-      report: {
-        headline: 'Nelerden<br><em>kurtulduğunu</em> gör.',
-        sub: 'Engellenen reklamlar, takipçiler ve kazandığın süre her ay raporda. İstatistiklerin cihazından çıkmaz.',
-        chips: ['Aylık rapor', 'Paylaşılabilir özet', 'Veri toplanmaz'],
-      },
-      options: {
-        headline: 'Kurallar senin.<br><em>14 dilde.</em>',
-        sub: 'Koyu ya da açık tema, YouTube odak modu, durdurulan siteler, gizlenen öğeler ve ayar yedekleme.',
-        chips: ['Temalar', 'Odak modu', '14 dil', 'Ayar yedekleme'],
-      },
-    },
-    mock: {
-      toast: 'Sponsor kısmı atlandı · 42 sn', undo: 'Geri al', videoTitle: 'En sevdiğin video, kesintisiz',
-      channel: 'Kanal adı', likes: '36 B', dislikes: '1,8 B', adsBlocked: '0 reklam',
-      site: 'gunluk-haber.example', cookieText: 'Deneyiminizi iyileştirmek ve size özel reklamlar göstermek için çerezler kullanıyoruz.',
-      accept: 'Tümünü kabul et', reject: 'Tümünü reddet', settings: 'Ayarlar', rejected: 'AdZero çerezleri reddetti',
-    },
-    promo: 'YouTube ve web için reklam engelleyici.',
-    promoChips: ['Ücretsiz', 'Veri toplamaz'],
-    marquee: { headline: 'YouTube ve web için<br><em>reklam engelleyici.</em>', sub: 'Reklam ve takipçileri engeller, YouTube reklamlarını gizler, sponsorları atlar, çerez pencerelerini reddeder. Ücretsiz ve hafif.' },
-    win: ['Aylık rapor', 'Ayarlar'],
-  },
-};
-if (!COPY[LANG]) {
-  console.error(`Desteklenmeyen dil: ${LANG}. Seçenekler: ${Object.keys(COPY).join(', ')}`);
+// Metinler tools/store-copy/<dil>.json dosyalarında. Yeni dil = yeni dosya (en.json'ı örnek al).
+const COPY_DIR = join(ROOT, 'tools', 'store-copy');
+const COPY_LANGS = readdirSync(COPY_DIR).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5));
+if (!COPY_LANGS.includes(LANG)) {
+  console.error(`Desteklenmeyen dil: ${LANG}. Seçenekler: ${COPY_LANGS.join(', ')}`);
   process.exit(1);
 }
-const T = COPY[LANG];
+const T = JSON.parse(readFileSync(join(COPY_DIR, `${LANG}.json`), 'utf8'));
+const DIR = ['ar'].includes(LANG) ? 'rtl' : 'ltr';
 
 // --- Chrome (CDP, --remote-debugging-pipe) --------------------------------
 async function launchChrome({ exe, ext, profile, tag }) {
@@ -445,13 +367,14 @@ function shotHtml({ headline, sub, chips }, shot) {
          <div class="bar"><i></i><i></i><i></i><span><img src="${LOGO}">AdZero · ${shot.title}</span></div>
          <div class="view" style="height:${shot.viewH}px"><img src="${shot.src}" style="width:${shot.w}px"></div>
        </div>`;
-  return `<!doctype html><html lang="${LANG}"><head><meta charset="utf-8"><style>${BASE_CSS}${YT_CSS}${COOKIE_CSS}
+  return `<!doctype html><html lang="${LANG}" dir="${DIR}"><head><meta charset="utf-8"><style>${BASE_CSS}${YT_CSS}${COOKIE_CSS}
     body { width: 1280px; height: 800px; ${DARK_BG} }
     .left { position: absolute; left: 84px; top: 0; bottom: 0; width: ${shot.kind === 'popup' ? 560 : 470}px;
       display: flex; flex-direction: column; justify-content: center; }
     h1 { font-size: ${shot.kind === 'popup' ? 60 : 54}px; line-height: 1.07; font-weight: 800; letter-spacing: -1px; margin: 40px 0 22px; }
     p.sub { font-size: 22px; line-height: 1.5; color: #c4c4cd; margin: 0 0 30px; max-width: 470px; }
     .right { position: absolute; right: ${shot.kind === 'popup' ? 130 : 64}px; top: 50%; transform: translateY(-50%); }
+    ${DIR === 'rtl' ? `.left { left: auto; right: 84px; } .right { right: auto; left: ${shot.kind === 'popup' ? 130 : 64}px; }` : ''}
   </style></head><body>
     <div class="left">
       <div class="brand"><img src="${LOGO}">AdZero</div>
@@ -464,11 +387,12 @@ function shotHtml({ headline, sub, chips }, shot) {
 }
 
 function promoHtml() {
-  return `<!doctype html><html lang="${LANG}"><head><meta charset="utf-8"><style>${BASE_CSS}
+  return `<!doctype html><html lang="${LANG}" dir="${DIR}"><head><meta charset="utf-8"><style>${BASE_CSS}
     body { width: 440px; height: 280px; position: relative;
       background: radial-gradient(320px 260px at 100% 0%, rgba(255,255,255,.18), transparent 70%),
                   linear-gradient(135deg, #ee4452 0%, #e63946 45%, #a81c28 100%); }
     .ghost { position: absolute; right: -46px; top: -44px; width: 200px; opacity: .14; filter: grayscale(1) brightness(3); transform: rotate(-12deg); }
+    ${DIR === 'rtl' ? '.ghost { right: auto; left: -46px; transform: rotate(12deg); }' : ''}
     .wrap { position: absolute; inset: 0; padding: 34px 34px; display: flex; flex-direction: column; justify-content: center; }
     .logo { width: 76px; height: 76px; background: #fff; border-radius: 20px; padding: 10px;
       box-shadow: 0 10px 26px rgba(80,0,10,.35); }
@@ -489,13 +413,14 @@ function promoHtml() {
 }
 
 function marqueeHtml(popup, report) {
-  return `<!doctype html><html lang="${LANG}"><head><meta charset="utf-8"><style>${BASE_CSS}
+  return `<!doctype html><html lang="${LANG}" dir="${DIR}"><head><meta charset="utf-8"><style>${BASE_CSS}
     body { width: 1400px; height: 560px; position: relative; ${DARK_BG} }
     .left { position: absolute; left: 90px; top: 0; bottom: 0; width: 600px; display: flex; flex-direction: column; justify-content: center; }
     h1 { font-size: 54px; line-height: 1.08; font-weight: 800; letter-spacing: -1px; margin: 28px 0 18px; }
     p.sub { font-size: 21px; line-height: 1.5; color: #c4c4cd; margin: 0; max-width: 560px; }
     .report { position: absolute; right: 250px; top: 70px; opacity: .92; }
     .popup { position: absolute; right: 90px; top: 40px; }
+    ${DIR === 'rtl' ? '.left { left: auto; right: 90px; } .report { right: auto; left: 250px; } .popup { right: auto; left: 90px; }' : ''}
   </style></head><body>
     <div class="left">
       <div class="brand"><img src="${LOGO}">AdZero</div>

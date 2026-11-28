@@ -1,0 +1,79 @@
+{
+  "shots": {
+    "youtube": {
+      "headline": "YouTube.<br><em>Reklamsız.</em>",
+      "sub": "Video reklamları kendiliğinden gizlenir ve atlanır. Sponsor kısımlarını atla, dislike sayısını gör, istersen Shorts'u gizle.",
+      "chips": [
+        "Reklamsız video",
+        "Sponsor atlama",
+        "Dislike sayısı",
+        "Shorts gizleme"
+      ]
+    },
+    "popup": {
+      "headline": "Reklamlar gitti.<br><em>Sayfalar hızlandı.</em>",
+      "sub": "Tarayıcının yerleşik motoruyla her sitede reklam ve takipçileri engeller, neyi durdurduğunu da gösterir.",
+      "chips": [
+        "EasyList + EasyPrivacy",
+        "Takipçi engelleme",
+        "Tek tıkla sitede durdur"
+      ]
+    },
+    "cookies": {
+      "headline": "Çerez pencereleri?<br><em>Senin yerine reddedildi.</em>",
+      "sub": "Çerez izin pencerelerinde \"Reddet\"e kendiliğinden basar; senin adına asla bir şeyi kabul etmez.",
+      "chips": [
+        "40+ çerez sistemi",
+        "Asla kabul etmez",
+        "14 dilde çalışır"
+      ]
+    },
+    "report": {
+      "headline": "Nelerden<br><em>kurtulduğunu</em> gör.",
+      "sub": "Engellenen reklamlar, takipçiler ve kazandığın süre her ay raporda. İstatistiklerin cihazından çıkmaz.",
+      "chips": [
+        "Aylık rapor",
+        "Paylaşılabilir özet",
+        "Veri toplanmaz"
+      ]
+    },
+    "options": {
+      "headline": "Kurallar senin.<br><em>14 dilde.</em>",
+      "sub": "Koyu ya da açık tema, YouTube odak modu, durdurulan siteler, gizlenen öğeler ve ayar yedekleme.",
+      "chips": [
+        "Temalar",
+        "Odak modu",
+        "14 dil",
+        "Ayar yedekleme"
+      ]
+    }
+  },
+  "mock": {
+    "toast": "Sponsor kısmı atlandı · 42 sn",
+    "undo": "Geri al",
+    "videoTitle": "En sevdiğin video, kesintisiz",
+    "channel": "Kanal adı",
+    "likes": "36 B",
+    "dislikes": "1,8 B",
+    "adsBlocked": "0 reklam",
+    "site": "gunluk-haber.example",
+    "cookieText": "Deneyiminizi iyileştirmek ve size özel reklamlar göstermek için çerezler kullanıyoruz.",
+    "accept": "Tümünü kabul et",
+    "reject": "Tümünü reddet",
+    "settings": "Ayarlar",
+    "rejected": "AdZero çerezleri reddetti"
+  },
+  "promo": "YouTube ve web için reklam engelleyici.",
+  "promoChips": [
+    "Ücretsiz",
+    "Veri toplamaz"
+  ],
+  "marquee": {
+    "headline": "YouTube ve web için<br><em>reklam engelleyici.</em>",
+    "sub": "Reklam ve takipçileri engeller, YouTube reklamlarını gizler, sponsorları atlar, çerez pencerelerini reddeder. Ücretsiz ve hafif."
+  },
+  "win": [
+    "Aylık rapor",
+    "Ayarlar"
+  ]
+}

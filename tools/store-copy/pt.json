@@ -1,0 +1,79 @@
+{
+  "shots": {
+    "youtube": {
+      "headline": "YouTube.<br><em>Sem anúncios.</em>",
+      "sub": "Os anúncios em vídeo são ocultados e pulados automaticamente. Pule patrocínios, veja de novo os \"Não gostei\" e oculte os Shorts, se quiser.",
+      "chips": [
+        "Vídeos sem anúncios",
+        "Pular patrocínios",
+        "Contagem de \"Não gostei\"",
+        "Ocultar Shorts"
+      ]
+    },
+    "popup": {
+      "headline": "Sem anúncios.<br><em>Sites mais rápidos.</em>",
+      "sub": "Bloqueia anúncios e rastreadores em todos os sites com o motor nativo do navegador, e mostra exatamente o que foi barrado.",
+      "chips": [
+        "EasyList + EasyPrivacy",
+        "Bloqueia rastreadores",
+        "Pause qualquer site em um clique"
+      ]
+    },
+    "cookies": {
+      "headline": "Avisos de cookies?<br><em>Rejeitados por você.</em>",
+      "sub": "O AdZero clica em \"Rejeitar\" nos avisos de cookies automaticamente, e nunca aceita nada em seu nome.",
+      "chips": [
+        "40+ plataformas de cookies",
+        "Nunca aceita",
+        "Funciona em 14 idiomas"
+      ]
+    },
+    "report": {
+      "headline": "Veja o que você<br><em>não</em> precisou ver.",
+      "sub": "Um relatório mensal de anúncios e rastreadores bloqueados e do tempo que você economizou. Suas estatísticas não saem do seu dispositivo.",
+      "chips": [
+        "Relatório mensal",
+        "Resumo para compartilhar",
+        "Nenhum dado coletado"
+      ]
+    },
+    "options": {
+      "headline": "Suas regras.<br><em>14 idiomas.</em>",
+      "sub": "Tema escuro ou claro, modo foco no YouTube, sites pausados, elementos ocultos e backup das configurações.",
+      "chips": [
+        "Temas",
+        "Modo foco",
+        "14 idiomas",
+        "Backup das configurações"
+      ]
+    }
+  },
+  "mock": {
+    "toast": "Trecho patrocinado pulado · 42 s",
+    "undo": "Desfazer",
+    "videoTitle": "Seu vídeo favorito, sem interrupções",
+    "channel": "Nome do canal",
+    "likes": "36 mil",
+    "dislikes": "1,8 mil",
+    "adsBlocked": "0 anúncios",
+    "site": "noticias-do-dia.example",
+    "cookieText": "Usamos cookies para melhorar sua experiência e mostrar anúncios personalizados.",
+    "accept": "Aceitar todos",
+    "reject": "Rejeitar todos",
+    "settings": "Personalizar",
+    "rejected": "O AdZero rejeitou os cookies"
+  },
+  "promo": "Bloqueador de anúncios para YouTube e a web.",
+  "promoChips": [
+    "Grátis",
+    "Não coleta dados"
+  ],
+  "marquee": {
+    "headline": "Sem anúncios no<br><em>YouTube e na web.</em>",
+    "sub": "Bloqueador de anúncios e rastreadores: oculta anúncios do YouTube, pula patrocínios e rejeita avisos de cookies. Grátis, leve e privado."
+  },
+  "win": [
+    "Relatório mensal",
+    "Configurações"
+  ]
+}

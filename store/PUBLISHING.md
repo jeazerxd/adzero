@@ -5,7 +5,7 @@ Bu klasörde mağaza için gereken her şey var:
 | Dosya | Ne işe yarar |
 |---|---|
 | `listing-en.md` | İngilizce mağaza metni, tek amaç ve izin gerekçeleri (inceleme ekibi bunu okur) |
-| `listing-tr.md` | Türkçe mağaza metni |
+| `listing-<dil>.md` | Diğer 13 dilin mağaza metni (tr, es, pt, fr, de, it, ru, ar, hi, id, ja, ko, zh) |
 | `privacy-policy.html` | İki dilli gizlilik politikası (internette yayınlanmalı) |
 | `images/` | Ekran görüntüleri, tanıtım kareleri, logolar |
 | `../tools/package.mjs` | Mağazaya yüklenecek zip'i üretir |
@@ -21,8 +21,7 @@ Bu klasörde mağaza için gereken her şey var:
    - **Netlify Drop** (app.netlify.com/drop): `store` klasörünü sürükle-bırak, anında adres verir.
    - Kendi alan adın varsa oraya koy.
    Adresi tarayıcıda açıp çalıştığını kontrol et.
-3. **Kısa açıklamayı kısalt (zorunlu):** Chrome Web Store, manifest'teki açıklamanın (`ext_desc`) **her dilde en fazla 132 karakter** olmasını ister. Şu an **Türkçe 148**, **Hintçe (hi) 134** karakter. `tools/locales/tr.json` ve `tools/locales/hi.json` içindeki `ext_desc` değerini kısalt, sonra `node tools/build-locales.mjs` çalıştır. Türkçe için hazır öneri (124 karakter):
-   `Reklam ve takipçileri engeller, YouTube reklamlarını kaldırır, sponsorları atlar, çerez uyarılarını reddeder. Veri toplamaz.`
+3. **Başlık ve kısa açıklama:** ✅ Hazır. Mağaza başlığı (`ext_name`, en fazla 75 karakter) ve kısa açıklama (`ext_desc`, en fazla 132 karakter) 14 dilde `tools/locales/<dil>.json` içinde. `node tools/build-locales.mjs` sınırları kendisi denetler.
 4. **Bağış linki:** `adzero/shared/common.js` içindeki `DONATE_URL` boşsa düğme "yakında" yazar. Ya linki ekle ya da öyle bırak (sorun değil).
 5. **Sürüm numarası:** `adzero/manifest.json` → `"version"`. Mağazaya her yeni yüklemede bu sayı **bir öncekinden büyük** olmalı (ör. `1.2.0` → `1.2.1`).
 6. **Listeler güncel mi:** `node tools/build-lists.mjs --update` (EasyList/EasyPrivacy'yi yeniden indirir), sonra eklentiyi `chrome://extensions` → ↻ ile yenileyip birkaç sitede ve YouTube'da dene.
@@ -43,14 +42,18 @@ node tools/package.mjs
 - `manifest.json` bozuksa, manifest'te adı geçen bir dosya (ikonlar, menü, ayarlar, arka plan, kural dosyaları, içerik scriptleri) eksikse ya da üst klasörde `_locales` dışında `_` ile başlayan bir şey varsa **durur ve nedenini yazar**.
 - Windows'ta zip'i PowerShell `Expand-Archive` ile geçici bir klasöre açıp dosya sayısını ve içeriği birebir karşılaştırır. `✓ Doğrulandı` yazısını görmelisin.
 
+> **Zip mi, CRX mi?** Mağazaya her zaman **zip** yüklenir. Chrome Web Store ve Edge zip'i kendileri imzalayıp kullanıcıya CRX olarak dağıtır. Kendi ürettiğin bir CRX'i mağaza kabul etmez. Chrome da mağaza dışından CRX kurulumunu engellediği için CRX'e ihtiyacın yok.
+
 ## 2. Görselleri (gerekirse) yeniden üret
 
 Arayüz değiştiyse ekran görüntülerini tazele (Chrome kurulu olmalı, ~10 sn sürer):
 
 ```
 node tools/store-assets.mjs              # İngilizce
-node tools/store-assets.mjs --lang tr    # Türkçe
+node tools/store-assets.mjs --lang tr    # Türkçe (es, pt, fr, de, it, ru, ar, hi, id, ja, ko, zh de olur)
 ```
+
+Görsellerdeki yazılar `tools/store-copy/<dil>.json` dosyalarında.
 
 Seçenekler: `--chrome "C:/yol/chrome.exe"` (Chrome başka yerdeyse), `--no-marquee` (büyük tanıtım görselini atla), `--keep-raw` (ham ekran görüntülerini `images/raw/` içine de kaydet).
 
@@ -60,9 +63,11 @@ Script görünmez (headless) bir Chrome açar, eklentiyi yükler, örnek sayaçl
 
 | Dosya | Boyut | Nerede kullanılır |
 |---|---|---|
-| `screenshot-1-popup-<dil>.png` | 1280×800 | Ekran görüntüsü 1 (Chrome + Edge) |
-| `screenshot-2-report-<dil>.png` | 1280×800 | Ekran görüntüsü 2 |
-| `screenshot-3-options-<dil>.png` | 1280×800 | Ekran görüntüsü 3 |
+| `screenshot-1-youtube-<dil>.png` | 1280×800 | Ekran görüntüsü 1 — YouTube (en çok aranan, ilk sıraya koy) |
+| `screenshot-2-popup-<dil>.png` | 1280×800 | Ekran görüntüsü 2 — menü ve sayaçlar |
+| `screenshot-3-cookies-<dil>.png` | 1280×800 | Ekran görüntüsü 3 — çerez pencereleri |
+| `screenshot-4-report-<dil>.png` | 1280×800 | Ekran görüntüsü 4 — aylık rapor |
+| `screenshot-5-options-<dil>.png` | 1280×800 | Ekran görüntüsü 5 — ayarlar, tema, diller |
 | `promo-small-440x280-<dil>.png` | 440×280 | Küçük tanıtım kutusu (Chrome'da **zorunlu**, Edge'de isteğe bağlı) |
 | `promo-marquee-1400x560-<dil>.png` | 1400×560 | Büyük tanıtım (marquee) görseli (isteğe bağlı) |
 | `store-icon-128.png` | 128×128 | Chrome mağaza ikonu |
@@ -89,9 +94,9 @@ Script görünmez (headless) bir Chrome açar, eklentiyi yükler, örnek sayaçl
 
 - **Description:** `listing-en.md` → "Detailed description" bloğu.
 - **Category:** *Make Chrome Yours → Privacy & Security*.
-- **Language:** English. Türkçe için sayfanın üstündeki dil menüsünden **Türkçe ekle** ve `listing-tr.md` metnini + `-tr` görselleri yükle.
+- **Language:** English (varsayılan). Sonra sayfanın üstündeki dil menüsünden **her dili tek tek ekle** (Türkçe, Español, Português (Brasil), Français, Deutsch, Italiano, Русский, العربية, हिन्दी, Bahasa Indonesia, 日本語, 한국어, 中文 (简体)) ve her biri için `listing-<dil>.md` → açıklama + o dilin `-<dil>` görsellerini yükle. Başlık ve kısa açıklama zip'teki `_locales`'ten otomatik gelir. Görsel yüklemediğin dilde mağaza İngilizce görselleri gösterir.
 - **Store icon:** `images/store-icon-128.png`.
-- **Screenshots:** `screenshot-1/2/3-…-en.png` (1280×800).
+- **Screenshots:** `screenshot-1` … `screenshot-5-…-<dil>.png` (1280×800), bu sırayla.
 - **Small promo tile:** `promo-small-440x280-en.png` (zorunlu).
 - **Marquee promo tile:** `promo-marquee-1400x560-en.png` (isteğe bağlı; öne çıkarılırsan kullanılır).
 - **Official URL / Homepage / Support URL:** varsa web sitesi ya da GitHub sayfası. Destek için en azından e-posta.
@@ -145,13 +150,13 @@ Aynı zip dosyası Edge'de de çalışır; değişiklik gerekmez.
    - Privacy policy: *Yes* → gizlilik politikası adresi
    - Website URL / Support contact: web sitesi ya da e-posta
    - Mature content: No
-4. **Store listings:** Önce *English* sonra *Türkçe* ekle. Her dil için:
-   - Description: `listing-en.md` / `listing-tr.md` → ayrıntılı açıklama (en az 250 karakter)
+4. **Store listings:** Önce *English*, sonra diğer 13 dili (Türkçe, Español, …) ekle. Her dil için:
+   - Description: `listing-<dil>.md` → ayrıntılı açıklama (en az 250 karakter). Edge her dil için ayrı sayfa ister: her dili ekleyip o dilin metnini ve görsellerini yükle.
    - Extension logo: `images/logo-300x300.png`
    - Small promotional tile: `promo-small-440x280-<dil>.png`
    - Large promotional tile (isteğe bağlı): `promo-marquee-1400x560-<dil>.png`
    - Screenshots: `screenshot-…-<dil>.png` (1280×800, en fazla 10)
-   - Search terms: `listing-*.md` → "Edge Add-ons extras" (en fazla 7 terim)
+   - Search terms: `listing-<dil>.md` → Edge arama terimleri (her dilde o dilin 7 terimi)
 5. **Submit** → *Notes for certification* kutusuna `listing-en.md` içindeki İngilizce notu yapıştır (test edenlerin işini kolaylaştırır) → **Publish**.
 - **İnceleme süresi:** Microsoft'a göre en fazla 7 iş günü; genelde 2–5 gün.
 

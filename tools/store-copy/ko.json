@@ -1,0 +1,79 @@
+{
+  "shots": {
+    "youtube": {
+      "headline": "YouTube,<br><em>광고 없이.</em>",
+      "sub": "<span style=\"word-break:keep-all\">동영상 광고를 자동으로 숨기고 건너뛰어요. 스폰서 구간 건너뛰기, 싫어요 수 보기, Shorts 숨기기도 원하는 대로.</span>",
+      "chips": [
+        "광고 없는 영상",
+        "스폰서 건너뛰기",
+        "싫어요 수 표시",
+        "Shorts 숨기기"
+      ]
+    },
+    "popup": {
+      "headline": "광고는 끝.<br><em>페이지는 빠르게.</em>",
+      "sub": "<span style=\"word-break:keep-all\">브라우저 내장 엔진으로 모든 사이트의 광고와 추적기를 차단하고, 무엇을 막았는지 정확히 보여줘요.</span>",
+      "chips": [
+        "EasyList + EasyPrivacy",
+        "추적기 차단",
+        "클릭 한 번으로 사이트별 일시정지"
+      ]
+    },
+    "cookies": {
+      "headline": "쿠키 팝업?<br><em>대신 거부해 드려요.</em>",
+      "sub": "<span style=\"word-break:keep-all\">쿠키 동의 배너에서 '거부'를 자동으로 눌러요. 사용자 대신 무언가에 동의하는 일은 절대 없어요.</span>",
+      "chips": [
+        "40개 이상의 동의 도구",
+        "절대 동의하지 않음",
+        "14개 언어 지원"
+      ]
+    },
+    "report": {
+      "headline": "안 봐도 됐던 광고,<br><em>한눈에.</em>",
+      "sub": "<span style=\"word-break:keep-all\">차단한 광고와 추적기, 아낀 시간을 매달 리포트로 보여줘요. 통계는 내 기기 밖으로 나가지 않아요.</span>",
+      "chips": [
+        "월간 리포트",
+        "공유용 요약",
+        "데이터 수집 없음"
+      ]
+    },
+    "options": {
+      "headline": "내 방식대로.<br><em>14개 언어.</em>",
+      "sub": "<span style=\"word-break:keep-all\">다크·라이트 테마, YouTube 집중 모드, 일시정지한 사이트, 숨긴 요소, 설정 백업까지.</span>",
+      "chips": [
+        "테마",
+        "집중 모드",
+        "14개 언어",
+        "설정 백업"
+      ]
+    }
+  },
+  "mock": {
+    "toast": "스폰서 구간 건너뜀 · 42초",
+    "undo": "실행 취소",
+    "videoTitle": "좋아하는 영상, 끊김 없이",
+    "channel": "채널 이름",
+    "likes": "3.6만",
+    "dislikes": "1.8천",
+    "adsBlocked": "광고 0개",
+    "site": "oneul-news.example",
+    "cookieText": "더 나은 서비스와 맞춤형 광고 제공을 위해 쿠키를 사용합니다.",
+    "accept": "모두 허용",
+    "reject": "모두 거부",
+    "settings": "설정",
+    "rejected": "AdZero가 쿠키를 거부했어요"
+  },
+  "promo": "YouTube와 웹을 위한 광고 차단.",
+  "promoChips": [
+    "무료",
+    "데이터 수집 없음"
+  ],
+  "marquee": {
+    "headline": "YouTube도 웹도<br><em>광고 차단.</em>",
+    "sub": "<span style=\"word-break:keep-all\">광고와 추적기를 차단하고, YouTube 광고를 숨기고, 스폰서를 건너뛰고, 쿠키 팝업을 거부해요. 무료이고 가볍고 프라이버시를 지켜요.</span>"
+  },
+  "win": [
+    "월간 리포트",
+    "설정"
+  ]
+}

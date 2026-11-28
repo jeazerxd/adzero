@@ -1,0 +1,79 @@
+{
+  "shots": {
+    "youtube": {
+      "headline": "YouTube.<br><em>Ohne Werbung.</em>",
+      "sub": "Videowerbung wird automatisch ausgeblendet und übersprungen. Überspringe Sponsoren, sieh wieder die Dislikes und blende Shorts aus, wenn du willst.",
+      "chips": [
+        "Werbefreie Videos",
+        "Sponsoren überspringen",
+        "Dislikes sichtbar",
+        "Shorts ausblenden"
+      ]
+    },
+    "popup": {
+      "headline": "Werbung weg.<br><em>Seiten schneller.</em>",
+      "sub": "Blockiert Werbung und Tracker auf jeder Website mit der eingebauten Engine des Browsers – und zeigt dir genau, was gestoppt wurde.",
+      "chips": [
+        "EasyList + EasyPrivacy",
+        "Blockiert Tracker",
+        "Jede Website per Klick pausieren"
+      ]
+    },
+    "cookies": {
+      "headline": "Cookie-Banner?<br><em>Für dich abgelehnt.</em>",
+      "sub": "AdZero klickt bei Cookie-Bannern automatisch auf „Ablehnen“ – und stimmt nie etwas in deinem Namen zu.",
+      "chips": [
+        "40+ Consent-Tools",
+        "Stimmt nie zu",
+        "Funktioniert in 14 Sprachen"
+      ]
+    },
+    "report": {
+      "headline": "Sieh, was du dir<br><em>erspart</em> hast.",
+      "sub": "Ein Monatsbericht über blockierte Werbung, Tracker und gesparte Zeit. Deine Statistiken verlassen nie dein Gerät.",
+      "chips": [
+        "Monatsbericht",
+        "Zum Teilen",
+        "Keine Datensammlung"
+      ]
+    },
+    "options": {
+      "headline": "Deine Regeln.<br><em>14 Sprachen.</em>",
+      "sub": "Dunkles oder helles Design, Fokusmodus für YouTube, pausierte Websites, ausgeblendete Elemente und Einstellungs-Backup.",
+      "chips": [
+        "Designs",
+        "Fokusmodus",
+        "14 Sprachen",
+        "Einstellungs-Backup"
+      ]
+    }
+  },
+  "mock": {
+    "toast": "Sponsor-Abschnitt übersprungen · 42 s",
+    "undo": "Rückgängig",
+    "videoTitle": "Dein Lieblingsvideo – ohne Unterbrechung",
+    "channel": "Kanalname",
+    "likes": "36.000",
+    "dislikes": "1.800",
+    "adsBlocked": "0 Anzeigen",
+    "site": "tagesnachrichten.example",
+    "cookieText": "Wir verwenden Cookies, um dein Erlebnis zu verbessern und dir personalisierte Werbung zu zeigen.",
+    "accept": "Alle akzeptieren",
+    "reject": "Alle ablehnen",
+    "settings": "Einstellungen",
+    "rejected": "AdZero hat die Cookies abgelehnt"
+  },
+  "promo": "Werbeblocker für YouTube & das Web.",
+  "promoChips": [
+    "Kostenlos",
+    "Keine Datensammlung"
+  ],
+  "marquee": {
+    "headline": "Werbeblocker für<br><em>YouTube & das Web.</em>",
+    "sub": "Blockiert Werbung und Tracker, blendet YouTube-Werbung aus, überspringt Sponsoren und lehnt Cookie-Banner ab – kostenlos, schlank und privat."
+  },
+  "win": [
+    "Monatsbericht",
+    "Einstellungen"
+  ]
+}

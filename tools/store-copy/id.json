@@ -1,0 +1,79 @@
+{
+  "shots": {
+    "youtube": {
+      "headline": "YouTube.<br><em>Tanpa iklan.</em>",
+      "sub": "Iklan video disembunyikan dan dilewati otomatis. Lewati sponsor, lihat lagi jumlah dislike, dan sembunyikan Shorts kalau mau.",
+      "chips": [
+        "Video tanpa iklan",
+        "Lewati sponsor",
+        "Jumlah dislike",
+        "Sembunyikan Shorts"
+      ]
+    },
+    "popup": {
+      "headline": "Iklan hilang.<br><em>Web lebih cepat.</em>",
+      "sub": "Memblokir iklan dan pelacak di semua situs dengan mesin bawaan browser — dan menunjukkan apa saja yang dihentikan.",
+      "chips": [
+        "EasyList + EasyPrivacy",
+        "Blokir pelacak",
+        "Jeda situs mana pun sekali klik"
+      ]
+    },
+    "cookies": {
+      "headline": "Pop-up cookie?<br><em>Ditolak otomatis.</em>",
+      "sub": "AdZero otomatis mengeklik \"Tolak\" pada banner persetujuan cookie — dan tidak pernah menyetujui apa pun atas namamu.",
+      "chips": [
+        "40+ platform persetujuan",
+        "Tak pernah menyetujui",
+        "Tersedia dalam 14 bahasa"
+      ]
+    },
+    "report": {
+      "headline": "Lihat iklan yang<br><em>tak perlu</em> kamu tonton.",
+      "sub": "Laporan bulanan iklan dan pelacak yang diblokir serta waktu yang kamu hemat. Statistikmu tidak pernah keluar dari perangkatmu.",
+      "chips": [
+        "Laporan bulanan",
+        "Ringkasan untuk dibagikan",
+        "Tanpa pengumpulan data"
+      ]
+    },
+    "options": {
+      "headline": "Aturanmu.<br><em>14 bahasa.</em>",
+      "sub": "Tema gelap atau terang, mode fokus YouTube, situs yang dijeda, elemen tersembunyi, dan cadangan setelan.",
+      "chips": [
+        "Tema",
+        "Mode fokus",
+        "14 bahasa",
+        "Cadangan setelan"
+      ]
+    }
+  },
+  "mock": {
+    "toast": "Segmen sponsor dilewati · 42 dtk",
+    "undo": "Urungkan",
+    "videoTitle": "Video favoritmu, tanpa gangguan",
+    "channel": "Nama channel",
+    "likes": "36 rb",
+    "dislikes": "1,8 rb",
+    "adsBlocked": "0 iklan",
+    "site": "berita-harian.example",
+    "cookieText": "Kami menggunakan cookie untuk meningkatkan pengalaman Anda dan menampilkan iklan yang dipersonalisasi.",
+    "accept": "Terima semua",
+    "reject": "Tolak semua",
+    "settings": "Pengaturan",
+    "rejected": "AdZero menolak cookie"
+  },
+  "promo": "Pemblokir iklan untuk YouTube & web.",
+  "promoChips": [
+    "Gratis",
+    "Tanpa pengumpulan data"
+  ],
+  "marquee": {
+    "headline": "Pemblokir iklan untuk<br><em>YouTube & web.</em>",
+    "sub": "Blokir iklan dan pelacak, sembunyikan iklan YouTube, lewati sponsor, dan tolak pop-up cookie — gratis, ringan, dan privat."
+  },
+  "win": [
+    "Laporan bulanan",
+    "Setelan"
+  ]
+}

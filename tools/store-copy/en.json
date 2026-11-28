@@ -1,0 +1,79 @@
+{
+  "shots": {
+    "youtube": {
+      "headline": "YouTube.<br><em>Without the ads.</em>",
+      "sub": "Video ads are hidden and skipped automatically. Skip sponsor segments, see the dislike count again and hide Shorts if you like.",
+      "chips": [
+        "Ad-free videos",
+        "Sponsor skipping",
+        "Dislike count",
+        "Hide Shorts"
+      ]
+    },
+    "popup": {
+      "headline": "Ads gone.<br><em>Pages faster.</em>",
+      "sub": "Blocks ads and trackers on every site with the browser's built-in engine — and shows you exactly what it stopped.",
+      "chips": [
+        "EasyList + EasyPrivacy",
+        "Blocks trackers",
+        "Pause any site in one click"
+      ]
+    },
+    "cookies": {
+      "headline": "Cookie pop-ups?<br><em>Rejected for you.</em>",
+      "sub": "AdZero clicks \"Reject\" on cookie consent banners automatically — and never accepts anything on your behalf.",
+      "chips": [
+        "40+ consent tools",
+        "Never accepts",
+        "Works in 14 languages"
+      ]
+    },
+    "report": {
+      "headline": "See what you<br><em>didn't</em> have to watch.",
+      "sub": "A monthly report of blocked ads, trackers and the time you saved. Your stats never leave your device.",
+      "chips": [
+        "Monthly report",
+        "Shareable summary",
+        "No data collected"
+      ]
+    },
+    "options": {
+      "headline": "Your rules.<br><em>14 languages.</em>",
+      "sub": "Dark or light theme, focus mode for YouTube, paused sites, hidden elements and settings backup.",
+      "chips": [
+        "Themes",
+        "Focus mode",
+        "14 languages",
+        "Settings backup"
+      ]
+    }
+  },
+  "mock": {
+    "toast": "Sponsor segment skipped · 42 s",
+    "undo": "Undo",
+    "videoTitle": "Your favourite video, without interruptions",
+    "channel": "Channel name",
+    "likes": "36K",
+    "dislikes": "1.8K",
+    "adsBlocked": "0 ads",
+    "site": "daily-news.example",
+    "cookieText": "We use cookies to improve your experience and show you personalised ads.",
+    "accept": "Accept all",
+    "reject": "Reject all",
+    "settings": "Settings",
+    "rejected": "AdZero rejected the cookies"
+  },
+  "promo": "Ad blocker for YouTube & the web.",
+  "promoChips": [
+    "Free",
+    "No data collected"
+  ],
+  "marquee": {
+    "headline": "Ad blocker for<br><em>YouTube & the web.</em>",
+    "sub": "Blocks ads and trackers, hides YouTube ads, skips sponsors and rejects cookie pop-ups — free, light and private."
+  },
+  "win": [
+    "Monthly report",
+    "Settings"
+  ]
+}

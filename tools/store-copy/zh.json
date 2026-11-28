@@ -1,0 +1,79 @@
+{
+  "shots": {
+    "youtube": {
+      "headline": "YouTube，<br><em>告别广告。</em>",
+      "sub": "自动隐藏并跳过视频广告。还能跳过赞助片段、重新显示“不喜欢”数，并按需隐藏 Shorts。",
+      "chips": [
+        "无广告看视频",
+        "跳过赞助",
+        "显示“不喜欢”数",
+        "隐藏 Shorts"
+      ]
+    },
+    "popup": {
+      "headline": "广告没了，<br><em>网页更快了。</em>",
+      "sub": "使用浏览器内置引擎，在所有网站拦截广告和跟踪器，并清楚显示拦截了什么。",
+      "chips": [
+        "EasyList + EasyPrivacy",
+        "拦截跟踪器",
+        "一键在任意网站暂停"
+      ]
+    },
+    "cookies": {
+      "headline": "Cookie 弹窗？<br><em>替你拒绝。</em>",
+      "sub": "AdZero 会在 Cookie 同意弹窗中自动点“拒绝”，绝不替你同意任何内容。",
+      "chips": [
+        "支持 40+ 种同意工具",
+        "绝不点同意",
+        "支持 14 种语言"
+      ]
+    },
+    "report": {
+      "headline": "那些你<br><em>不用看</em>的广告。",
+      "sub": "每月报告拦截的广告、跟踪器以及为你节省的时间。统计数据始终只保存在你的设备上。",
+      "chips": [
+        "月度报告",
+        "可分享的摘要",
+        "不收集数据"
+      ]
+    },
+    "options": {
+      "headline": "你的规则，<br><em>14 种语言。</em>",
+      "sub": "深色或浅色主题、YouTube 专注模式、已暂停的网站、已隐藏的元素以及设置备份。",
+      "chips": [
+        "主题",
+        "专注模式",
+        "14 种语言",
+        "设置备份"
+      ]
+    }
+  },
+  "mock": {
+    "toast": "已跳过赞助片段 · 42 秒",
+    "undo": "撤销",
+    "videoTitle": "你最爱的视频，不再被打断",
+    "channel": "频道名称",
+    "likes": "3.6万",
+    "dislikes": "1800",
+    "adsBlocked": "0 个广告",
+    "site": "meiri-xinwen.example",
+    "cookieText": "我们使用 Cookie 来改善你的体验，并向你展示个性化广告。",
+    "accept": "全部接受",
+    "reject": "全部拒绝",
+    "settings": "设置",
+    "rejected": "AdZero 已拒绝 Cookie"
+  },
+  "promo": "YouTube 和网页广告拦截。",
+  "promoChips": [
+    "免费",
+    "不收集数据"
+  ],
+  "marquee": {
+    "headline": "YouTube 和全网<br><em>广告拦截。</em>",
+    "sub": "拦截广告和跟踪器，隐藏 YouTube 广告，跳过赞助片段，自动拒绝 Cookie 弹窗。免费、轻量、保护隐私。"
+  },
+  "win": [
+    "月度报告",
+    "设置"
+  ]
+}

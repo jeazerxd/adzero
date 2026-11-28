@@ -1,0 +1,79 @@
+{
+  "shots": {
+    "youtube": {
+      "headline": "YouTube.<br><em>Senza pubblicità.</em>",
+      "sub": "Gli annunci video vengono nascosti e saltati in automatico. Salta gli sponsor, rivedi i Non mi piace e nascondi gli Shorts, se vuoi.",
+      "chips": [
+        "Video senza pubblicità",
+        "Salta sponsor",
+        "Conteggio Non mi piace",
+        "Nascondi Shorts"
+      ]
+    },
+    "popup": {
+      "headline": "Annunci spariti.<br><em>Pagine più veloci.</em>",
+      "sub": "Blocca annunci e tracker su ogni sito con il motore integrato del browser, e ti mostra esattamente cosa ha fermato.",
+      "chips": [
+        "EasyList + EasyPrivacy",
+        "Blocca i tracker",
+        "Pausa su un sito in un clic"
+      ]
+    },
+    "cookies": {
+      "headline": "Banner dei cookie?<br><em>Rifiutati per te.</em>",
+      "sub": "AdZero clicca \"Rifiuta\" sui banner dei cookie in automatico, e non accetta mai nulla al posto tuo.",
+      "chips": [
+        "40+ piattaforme di consenso",
+        "Non accetta mai",
+        "Funziona in 14 lingue"
+      ]
+    },
+    "report": {
+      "headline": "Guarda cosa<br><em>non</em> hai dovuto vedere.",
+      "sub": "Un report mensile di annunci e tracker bloccati e del tempo risparmiato. Le tue statistiche non lasciano mai il tuo dispositivo.",
+      "chips": [
+        "Report mensile",
+        "Riepilogo da condividere",
+        "Nessun dato raccolto"
+      ]
+    },
+    "options": {
+      "headline": "Le tue regole.<br><em>14 lingue.</em>",
+      "sub": "Tema scuro o chiaro, modalità focus per YouTube, siti in pausa, elementi nascosti e backup delle impostazioni.",
+      "chips": [
+        "Temi",
+        "Modalità focus",
+        "14 lingue",
+        "Backup impostazioni"
+      ]
+    }
+  },
+  "mock": {
+    "toast": "Saltato: segmento sponsor · 42 s",
+    "undo": "Annulla",
+    "videoTitle": "Il tuo video preferito, senza interruzioni",
+    "channel": "Nome del canale",
+    "likes": "36.000",
+    "dislikes": "1800",
+    "adsBlocked": "0 annunci",
+    "site": "notizie-del-giorno.example",
+    "cookieText": "Utilizziamo i cookie per migliorare la tua esperienza e mostrarti annunci personalizzati.",
+    "accept": "Accetta tutti",
+    "reject": "Rifiuta tutti",
+    "settings": "Personalizza",
+    "rejected": "AdZero ha rifiutato i cookie"
+  },
+  "promo": "Blocco pubblicità per YouTube e il web.",
+  "promoChips": [
+    "Gratis",
+    "Nessun dato raccolto"
+  ],
+  "marquee": {
+    "headline": "Blocca la pubblicità<br><em>su YouTube e sul web.</em>",
+    "sub": "Blocca annunci e tracker, nasconde la pubblicità su YouTube, salta gli sponsor e rifiuta i banner dei cookie. Gratis, leggero e privato."
+  },
+  "win": [
+    "Report mensile",
+    "Impostazioni"
+  ]
+}
